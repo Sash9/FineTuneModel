@@ -1,0 +1,32 @@
+name: payments_worker
+description: Background worker that captures, refunds and settles card payments.
+metrics:
+  - name: jobs_processed_total
+    type: counter
+    help: Payment jobs processed, by job type and outcome.
+    unit: jobs
+    labels:
+      instance: ["payments-1", "payments-2"]
+      job_type: [capture, refund, settle]
+      outcome: [success, retry, failed]
+  - name: job_duration_seconds
+    type: histogram
+    help: Time taken to process one payment job.
+    unit: seconds
+    buckets: [0.5, 1, 2, 5, 10, 30]
+    labels:
+      instance: ["payments-1", "payments-2"]
+      job_type: [capture, refund, settle]
+  - name: errors_total
+    type: counter
+    help: Errors raised while processing jobs, by type.
+    unit: errors
+    labels:
+      instance: ["payments-1", "payments-2"]
+      type: [gateway_timeout, card_declined, validation]
+  - name: payments_last_success_timestamp_seconds
+    type: gauge
+    help: Unix time of the last successfully processed job.
+    unit: seconds
+    labels:
+      instance: ["payments-1", "payments-2"]

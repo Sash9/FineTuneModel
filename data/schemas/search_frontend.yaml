@@ -1,0 +1,39 @@
+name: search_frontend
+description: Public search page and autocomplete API with an in-memory result cache.
+metrics:
+  - name: http_requests_total
+    type: counter
+    help: Total HTTP requests handled.
+    unit: requests
+    labels:
+      instance: ["search-1:8080", "search-2:8080"]
+      route: [/search, /autocomplete, /health]
+      status: ["200", "404", "500"]
+  - name: http_request_duration_seconds
+    type: histogram
+    help: HTTP request latency.
+    unit: seconds
+    buckets: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1]
+    labels:
+      instance: ["search-1:8080", "search-2:8080"]
+      route: [/search, /autocomplete, /health]
+  - name: cache_hits_total
+    type: counter
+    help: Result cache hits.
+    unit: hits
+    labels:
+      instance: ["search-1:8080", "search-2:8080"]
+      cache: [results, suggestions]
+  - name: cache_misses_total
+    type: counter
+    help: Result cache misses.
+    unit: misses
+    labels:
+      instance: ["search-1:8080", "search-2:8080"]
+      cache: [results, suggestions]
+  - name: process_resident_memory_bytes
+    type: gauge
+    help: Resident memory size of the process.
+    unit: bytes
+    labels:
+      instance: ["search-1:8080", "search-2:8080"]

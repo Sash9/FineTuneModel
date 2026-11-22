@@ -1,0 +1,40 @@
+name: k8s_cluster
+description: Container and pod metrics from a small Kubernetes cluster.
+metrics:
+  - name: container_memory_working_set_bytes
+    type: gauge
+    help: Working set memory of a container.
+    unit: bytes
+    labels:
+      namespace: [shop, platform]
+      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
+      container: [app, sidecar]
+  - name: kube_pod_container_resource_limits
+    type: gauge
+    help: Container resource limit, by resource (memory in bytes, cpu in cores).
+    labels:
+      namespace: [shop, platform]
+      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
+      container: [app, sidecar]
+      resource: [memory, cpu]
+  - name: kube_pod_container_status_restarts_total
+    type: counter
+    help: Number of container restarts.
+    unit: restarts
+    labels:
+      namespace: [shop, platform]
+      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
+      container: [app, sidecar]
+  - name: kube_pod_info
+    type: info
+    help: Pod metadata, including the node it runs on. Value is always 1.
+    labels:
+      namespace: [shop, platform]
+      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
+      node: [node-1, node-2]
+  - name: node_cpu_utilization
+    type: gauge
+    help: Fraction of node CPU in use, from 0 to 1.
+    unit: ratio
+    labels:
+      node: [node-1, node-2]

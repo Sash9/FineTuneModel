@@ -1,0 +1,44 @@
+name: node_exporter
+description: Host-level metrics from node exporter on three Linux machines.
+metrics:
+  - name: node_cpu_seconds_total
+    type: counter
+    help: Seconds each CPU spent in each mode.
+    unit: seconds
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+      cpu: ["0", "1"]
+      mode: [idle, user, system, iowait]
+  - name: node_memory_MemAvailable_bytes
+    type: gauge
+    help: Memory available for new processes.
+    unit: bytes
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+  - name: node_memory_MemTotal_bytes
+    type: gauge
+    help: Total physical memory.
+    unit: bytes
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+  - name: node_filesystem_avail_bytes
+    type: gauge
+    help: Filesystem space available to non-root users.
+    unit: bytes
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+      mountpoint: [/, /var, /data]
+  - name: node_filesystem_size_bytes
+    type: gauge
+    help: Filesystem size.
+    unit: bytes
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+      mountpoint: [/, /var, /data]
+  - name: node_network_receive_bytes_total
+    type: counter
+    help: Bytes received per network device.
+    unit: bytes
+    labels:
+      instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+      device: [eth0, eth1]

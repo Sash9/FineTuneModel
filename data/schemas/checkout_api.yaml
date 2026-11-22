@@ -1,0 +1,40 @@
+name: checkout_api
+description: HTTP API that serves the web store's cart, checkout and order pages.
+metrics:
+  - name: http_requests_total
+    type: counter
+    help: Total HTTP requests handled.
+    unit: requests
+    labels:
+      instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+      method: [GET, POST]
+      route: [/cart, /checkout, /orders]
+      status: ["200", "400", "500", "503"]
+  - name: http_request_duration_seconds
+    type: histogram
+    help: HTTP request latency.
+    unit: seconds
+    buckets: [0.05, 0.1, 0.25, 0.5, 1, 2.5]
+    labels:
+      instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+      method: [GET, POST]
+      route: [/cart, /checkout, /orders]
+  - name: active_connections
+    type: gauge
+    help: Currently open client connections.
+    unit: connections
+    labels:
+      instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+  - name: process_resident_memory_bytes
+    type: gauge
+    help: Resident memory size of the process.
+    unit: bytes
+    labels:
+      instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+  - name: app_build_info
+    type: info
+    help: Build metadata of the running binary. Value is always 1.
+    labels:
+      instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+      version: [v1.42.0, v1.43.0]
+      commit: [a1b2c3d, e4f5a6b]

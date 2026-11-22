@@ -1,0 +1,31 @@
+name: cdn_edge
+description: CDN edge servers in several points of presence (POPs).
+metrics:
+  - name: edge_requests_total
+    type: counter
+    help: Requests served at the edge, by cache status and status class.
+    unit: requests
+    labels:
+      pop: [fra, iad, sin, syd]
+      cache_status: [hit, miss, bypass]
+      status_class: [2xx, 3xx, 4xx, 5xx]
+  - name: edge_sent_bytes_total
+    type: counter
+    help: Bytes sent to clients.
+    unit: bytes
+    labels:
+      pop: [fra, iad, sin, syd]
+  - name: origin_fetch_duration_seconds
+    type: histogram
+    help: Time to fetch an object from origin on a cache miss.
+    unit: seconds
+    buckets: [0.05, 0.1, 0.2, 0.5, 1, 2]
+    labels:
+      pop: [fra, iad, sin, syd]
+  - name: edge_tls_handshake_errors_total
+    type: counter
+    help: Failed TLS handshakes, by reason.
+    unit: errors
+    labels:
+      pop: [fra, iad, sin, syd]
+      reason: [protocol_version, bad_certificate, timeout]

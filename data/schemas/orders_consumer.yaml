@@ -1,0 +1,36 @@
+name: orders_consumer
+description: Queue consumer that reads order events from a message broker.
+metrics:
+  - name: queue_depth
+    type: gauge
+    help: Messages waiting in the queue.
+    unit: messages
+    labels:
+      queue: [orders.created, orders.paid, orders.shipped]
+  - name: messages_consumed_total
+    type: counter
+    help: Messages consumed, by queue and outcome.
+    unit: messages
+    labels:
+      instance: ["consumer-1", "consumer-2", "consumer-3"]
+      queue: [orders.created, orders.paid, orders.shipped]
+      outcome: [ack, nack, dead_letter]
+  - name: message_processing_duration_seconds
+    type: histogram
+    help: Time to process one message.
+    unit: seconds
+    buckets: [0.01, 0.05, 0.1, 0.5, 1, 5]
+    labels:
+      queue: [orders.created, orders.paid, orders.shipped]
+  - name: consumer_lag_seconds
+    type: gauge
+    help: Age of the oldest unprocessed message per partition.
+    unit: seconds
+    labels:
+      queue: [orders.created, orders.paid, orders.shipped]
+      partition: ["0", "1"]
+  - name: consumer_up
+    type: gauge
+    help: 1 if the consumer instance is connected to the broker, else 0.
+    labels:
+      instance: ["consumer-1", "consumer-2", "consumer-3"]

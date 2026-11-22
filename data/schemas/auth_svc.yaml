@@ -1,0 +1,31 @@
+name: auth_svc
+description: Authentication service that handles logins and validates session tokens.
+metrics:
+  - name: auth_attempts_total
+    type: counter
+    help: Login attempts by method and result.
+    unit: attempts
+    labels:
+      instance: ["auth-1:9000", "auth-2:9000"]
+      method: [password, oauth, sso]
+      result: [success, failure, locked]
+  - name: token_validation_duration_seconds
+    type: summary
+    help: Time to validate a session token, as precomputed client-side quantiles.
+    unit: seconds
+    quantiles: [0.5, 0.9, 0.99]
+    labels:
+      instance: ["auth-1:9000", "auth-2:9000"]
+  - name: sessions_active
+    type: gauge
+    help: Number of live user sessions.
+    unit: sessions
+    labels:
+      instance: ["auth-1:9000", "auth-2:9000"]
+  - name: errors_total
+    type: counter
+    help: Internal errors by type.
+    unit: errors
+    labels:
+      instance: ["auth-1:9000", "auth-2:9000"]
+      type: [db_timeout, ldap_unreachable, token_decode]

@@ -1,0 +1,34 @@
+name: postgres_db
+description: Primary and replica PostgreSQL databases behind the store.
+metrics:
+  - name: pg_connections
+    type: gauge
+    help: Open connections by state.
+    unit: connections
+    labels:
+      instance: [pg-primary, pg-replica-1, pg-replica-2]
+      state: [active, idle, idle_in_transaction]
+  - name: pg_max_connections
+    type: gauge
+    help: Configured maximum number of connections.
+    unit: connections
+    labels:
+      instance: [pg-primary, pg-replica-1, pg-replica-2]
+  - name: pg_queries_total
+    type: counter
+    help: Statements executed, by kind.
+    unit: queries
+    labels:
+      instance: [pg-primary, pg-replica-1, pg-replica-2]
+      kind: [select, insert, update, delete]
+  - name: pg_replication_lag_seconds
+    type: gauge
+    help: Replication lag behind the primary. Only reported by replicas.
+    unit: seconds
+    labels:
+      instance: [pg-replica-1, pg-replica-2]
+  - name: pg_up
+    type: gauge
+    help: 1 if the exporter can reach the database, else 0.
+    labels:
+      instance: [pg-primary, pg-replica-1, pg-replica-2]
