@@ -1,0 +1,17 @@
+[project]
+name = "promql-distill"
+version = "0.1.0"
+description = "Distill a PromQL query generator into a small open model"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "pyyaml>=6.0",
+    "requests>=2.31",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "verifier/tests"]
