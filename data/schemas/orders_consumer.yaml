@@ -43,4 +43,4 @@ events:
   - {kind: restart, match: {instance: "consumer-1"}, at: 2h10m}
   - {kind: disappear, match: {instance: "consumer-3"}, at: 4h30m}
   - {kind: incident, metrics: [queue_depth, consumer_lag_seconds], match: {queue: orders.paid}, start: 3h, end: 4h, factor: 5}
-  - {kind: incident, metrics: [consumer_up], match: {instance: "consumer-2"}, start: 3h, end: 3h20m, factor: 0}
+  - {kind: incident, metrics: [consumer_up, messages_consumed_total], match: {instance: "consumer-2"}, start: 3h, end: 3h45m, factor: 0}

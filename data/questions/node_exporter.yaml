@@ -1,0 +1,98 @@
+schema: node_exporter
+items:
+  - id: node-001
+    question: CPU usage percentage for each host.
+    gold: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])))
+    tags: [ratio, agg_by]
+  - id: node-002
+    question: What fraction of CPU time is spent in iowait on each host?
+    gold: avg by (instance) (rate(node_cpu_seconds_total{mode="iowait"}[5m]))
+    tags: [rate, agg_by]
+  - id: node-003
+    question: Memory used as a percentage, per host.
+    gold: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+    tags: [ratio]
+  - id: node-004
+    question: Available memory on host-c in GiB.
+    gold: node_memory_MemAvailable_bytes{instance="host-c:9100"} / 1024 ^ 3
+    tags: [selector]
+  - id: node-005
+    question: Which hosts have less than 2GB of memory available?
+    gold: node_memory_MemAvailable_bytes < 2000000000
+    tags: [selector]
+  - id: node-006
+    question: Free disk space as a fraction of size for each filesystem on host-a.
+    gold: node_filesystem_avail_bytes{instance="host-a:9100"} / node_filesystem_size_bytes{instance="host-a:9100"}
+    tags: [ratio]
+  - id: node-007
+    question: Which filesystems are more than 80% full?
+    gold: (1 - node_filesystem_avail_bytes / node_filesystem_size_bytes) > 0.8
+    tags: [ratio]
+  - id: node-008
+    question: Predict free space on host-a's root filesystem 4 hours from now, based on the last hour.
+    gold: predict_linear(node_filesystem_avail_bytes{instance="host-a:9100", mountpoint="/"}[1h], 4 * 3600)
+    tags: [over_time]
+  - id: node-009
+    question: Which filesystems will run out of space within a day at the current rate (based on the last hour)?
+    gold: predict_linear(node_filesystem_avail_bytes[1h], 86400) < 0
+    tags: [over_time]
+  - id: node-010
+    question: Network receive throughput per host in MB/s.
+    gold: sum by (instance) (rate(node_network_receive_bytes_total[5m])) / 1000000
+    tags: [rate, agg_by]
+  - id: node-011
+    question: busiest NIC by bytes received
+    gold: topk(1, rate(node_network_receive_bytes_total[5m]))
+    tags: [topk]
+  - id: node-012
+    question: How many CPUs does each host have?
+    gold: count by (instance) (node_cpu_seconds_total{mode="idle"})
+    tags: [agg_by]
+  - id: node-013
+    question: Which host has the highest CPU usage?
+    gold: topk(1, 1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])))
+    tags: [topk, agg_by]
+  - id: node-014
+    question: Total physical memory across all hosts.
+    gold: sum(node_memory_MemTotal_bytes)
+    tags: [agg_by]
+  - id: node-015
+    question: Peak CPU utilisation of each host over the past hour.
+    gold: max_over_time((1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])))[1h:1m])
+    tags: [subquery, agg_by]
+  - id: node-016
+    question: Average iowait fraction on host-c over the last 2 hours.
+    gold: avg_over_time(avg(rate(node_cpu_seconds_total{instance="host-c:9100", mode="iowait"}[5m]))[2h:1m])
+    tags: [subquery]
+  - id: node-017
+    question: Bytes received on eth1 in the last hour, per host.
+    gold: sum by (instance) (increase(node_network_receive_bytes_total{device="eth1"}[1h]))
+    tags: [rate, agg_by]
+  - id: node-018
+    question: Network receive rate per host now versus one hour ago, as a ratio.
+    gold: sum by (instance) (rate(node_network_receive_bytes_total[5m])) / sum by (instance) (rate(node_network_receive_bytes_total[5m] offset 1h))
+    tags: [offset, ratio, agg_by]
+  - id: node-019
+    question: How has available memory on each host changed compared with 2 hours ago?
+    gold: node_memory_MemAvailable_bytes - node_memory_MemAvailable_bytes offset 2h
+    tags: [offset]
+  - id: node-020
+    question: Percentage of CPU time in user mode for each host and CPU.
+    gold: 100 * sum by (instance, cpu) (rate(node_cpu_seconds_total{mode="user"}[5m])) / sum by (instance, cpu) (rate(node_cpu_seconds_total[5m]))
+    tags: [ratio, agg_by]
+  - id: node-021
+    question: Used disk space per host, summed across all mountpoints.
+    gold: sum by (instance) (node_filesystem_size_bytes - node_filesystem_avail_bytes)
+    tags: [agg_by]
+  - id: node-022
+    question: System-mode CPU seconds consumed per host in the last 30 minutes.
+    gold: sum by (instance) (increase(node_cpu_seconds_total{mode="system"}[30m]))
+    tags: [rate, agg_by]
+  - id: node-023
+    question: Each CPU's idle fraction relative to its host's average idle fraction.
+    gold: rate(node_cpu_seconds_total{mode="idle"}[5m]) / on (instance) group_left () avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))
+    tags: [binary_on, ratio]
+  - id: node-024
+    question: Fraction of each host's memory that is available, keeping only hosts with over 8GB in total.
+    gold: node_memory_MemAvailable_bytes / on (instance) (node_memory_MemTotal_bytes > 8000000000)
+    tags: [binary_on, ratio]

@@ -1,0 +1,103 @@
+schema: postgres_db
+items:
+  - id: pg-001
+    question: Total connections on each database instance.
+    gold: sum by (instance) (pg_connections)
+    tags: [agg_by]
+  - id: pg-002
+    question: Connection utilisation for each instance (connections over max connections).
+    gold: sum by (instance) (pg_connections) / pg_max_connections
+    tags: [ratio, agg_by]
+  - id: pg-003
+    question: Which instances are using more than a quarter of their max connections?
+    gold: sum by (instance) (pg_connections) / pg_max_connections > 0.25
+    tags: [ratio, agg_by]
+  - id: pg-004
+    question: Idle-in-transaction connections on the primary.
+    gold: pg_connections{instance="pg-primary", state="idle_in_transaction"}
+    tags: [selector]
+  - id: pg-005
+    question: max_connections setting for each database
+    gold: pg_max_connections
+    tags: [selector]
+  - id: pg-006
+    question: Queries per second by statement kind across all databases.
+    gold: sum by (kind) (rate(pg_queries_total[5m]))
+    tags: [rate, agg_by]
+  - id: pg-007
+    question: What share of statements are writes (insert, update or delete)?
+    gold: sum(rate(pg_queries_total{kind=~"insert|update|delete"}[5m])) / sum(rate(pg_queries_total[5m]))
+    tags: [ratio]
+  - id: pg-008
+    question: Replication lag for each replica.
+    gold: pg_replication_lag_seconds
+    tags: [selector]
+  - id: pg-009
+    question: Highest replication lag on each replica in the last hour.
+    gold: max_over_time(pg_replication_lag_seconds[1h])
+    tags: [over_time]
+  - id: pg-010
+    question: Which replicas lagged more than 2 seconds at some point in the last 30 minutes?
+    gold: max_over_time(pg_replication_lag_seconds[30m]) > 2
+    tags: [over_time]
+  - id: pg-011
+    question: For databases that were unreachable at some point in the last hour, what fraction of the hour were they down?
+    gold: 1 - avg_over_time(pg_up[1h]) > 0
+    tags: [over_time]
+  - id: pg-012
+    question: What fraction of the last hour was pg-replica-1 up?
+    gold: avg_over_time(pg_up{instance="pg-replica-1"}[1h])
+    tags: [over_time]
+  - id: pg-013
+    question: Which database is handling the most queries?
+    gold: topk(1, sum by (instance) (rate(pg_queries_total[5m])))
+    tags: [topk, agg_by]
+  - id: pg-014
+    question: The 2 instances with the lowest select rate.
+    gold: bottomk(2, sum by (instance) (rate(pg_queries_total{kind="select"}[5m])))
+    tags: [topk, agg_by]
+  - id: pg-015
+    question: Query rate per instance now versus an hour ago, as a ratio.
+    gold: sum by (instance) (rate(pg_queries_total[5m])) / sum by (instance) (rate(pg_queries_total[5m] offset 1h))
+    tags: [offset, ratio, agg_by]
+  - id: pg-016
+    question: Change in total connection count compared with an hour ago.
+    gold: sum(pg_connections) - sum(pg_connections offset 1h)
+    tags: [offset]
+  - id: pg-017
+    question: Peak query rate on the primary over the last 2 hours.
+    gold: max_over_time(sum(rate(pg_queries_total{instance="pg-primary"}[5m]))[2h:1m])
+    tags: [subquery]
+  - id: pg-018
+    question: Average write rate over the last hour, computed at 5-minute resolution.
+    gold: avg_over_time(sum(rate(pg_queries_total{kind!="select"}[5m]))[1h:5m])
+    tags: [subquery]
+  - id: pg-019
+    question: Connections in each state as a fraction of the instance's max connections.
+    gold: pg_connections / on (instance) group_left () pg_max_connections
+    tags: [binary_on, ratio]
+  - id: pg-020
+    question: Queries per second per active connection, for each instance.
+    gold: sum by (instance) (rate(pg_queries_total[5m])) / on (instance) pg_connections{state="active"}
+    tags: [binary_on, ratio]
+  - id: pg-021
+    question: Replication lag per instance, showing the primary as 0.
+    gold: pg_replication_lag_seconds or on (instance) (pg_up{instance="pg-primary"} * 0)
+    tags: [absent_or, binary_on]
+  - id: pg-022
+    question: Which databases are up but don't report replication lag?
+    gold: pg_up unless on (instance) pg_replication_lag_seconds
+    tags: [absent_or, binary_on]
+  - id: pg-023
+    question: Deletes run on the primary in the last 30 minutes.
+    gold: sum(increase(pg_queries_total{instance="pg-primary", kind="delete"}[30m]))
+    tags: [rate]
+  - id: pg-024
+    question: Graph replication lag on pg-replica-2.
+    gold: pg_replication_lag_seconds{instance="pg-replica-2"}
+    tags: [selector]
+    range: true
+  - id: pg-025
+    question: How many restarts has pg-replica-1 had? Count resets of its query counters over the last 2 hours.
+    gold: max(resets(pg_queries_total{instance="pg-replica-1"}[2h]))
+    tags: [over_time]

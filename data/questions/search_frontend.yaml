@@ -1,0 +1,96 @@
+schema: search_frontend
+items:
+  - id: search-001
+    question: How much memory is search-2 using?
+    gold: process_resident_memory_bytes{instance="search-2:8080"}
+    tags: [selector]
+  - id: search-002
+    question: Which search instances are using more than 700MB of memory?
+    gold: process_resident_memory_bytes > 700000000
+    tags: [selector]
+  - id: search-003
+    question: search queries per second
+    gold: sum(rate(http_requests_total{route="/search"}[5m]))
+    tags: [rate]
+  - id: search-004
+    question: Requests per second by status code.
+    gold: sum by (status) (rate(http_requests_total[5m]))
+    tags: [rate, agg_by]
+  - id: search-005
+    question: How many 404s were served in the past 30 minutes?
+    gold: sum(increase(http_requests_total{status="404"}[30m]))
+    tags: [rate]
+  - id: search-006
+    question: What's the cache hit ratio?
+    gold: sum(rate(cache_hits_total[5m])) / (sum(rate(cache_hits_total[5m])) + sum(rate(cache_misses_total[5m])))
+    tags: [ratio]
+  - id: search-007
+    question: Hit ratio for each cache.
+    gold: sum by (cache) (rate(cache_hits_total[5m])) / (sum by (cache) (rate(cache_hits_total[5m])) + sum by (cache) (rate(cache_misses_total[5m])))
+    tags: [ratio, agg_by]
+  - id: search-008
+    question: What fraction of autocomplete requests return 404?
+    gold: sum(rate(http_requests_total{route="/autocomplete", status="404"}[5m])) / sum(rate(http_requests_total{route="/autocomplete"}[5m]))
+    tags: [ratio]
+  - id: search-009
+    question: p95 latency of /autocomplete.
+    gold: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route="/autocomplete"}[5m])))
+    tags: [histogram_quantile]
+  - id: search-010
+    question: 75th percentile /search latency on each instance.
+    gold: histogram_quantile(0.75, sum by (le, instance) (rate(http_request_duration_seconds_bucket{route="/search"}[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: search-011
+    question: What fraction of /search requests finish within 100ms?
+    gold: sum(rate(http_request_duration_seconds_bucket{route="/search", le="0.1"}[5m])) / sum(rate(http_request_duration_seconds_count{route="/search"}[5m]))
+    tags: [ratio]
+  - id: search-012
+    question: Rank the routes by p95 latency, slowest first.
+    gold: sort_desc(histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m]))))
+    tags: [histogram_quantile, topk]
+    ordered: true
+  - id: search-013
+    question: Which instance is serving the most requests?
+    gold: topk(1, sum by (instance) (rate(http_requests_total[5m])))
+    tags: [topk, agg_by]
+  - id: search-014
+    question: Cache misses per second now compared with an hour ago, as a ratio.
+    gold: sum(rate(cache_misses_total[5m])) / sum(rate(cache_misses_total[5m] offset 1h))
+    tags: [offset, ratio]
+  - id: search-015
+    question: How much has p95 /search latency changed versus 30 minutes ago?
+    gold: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route="/search"}[5m]))) - histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route="/search"}[5m] offset 30m)))
+    tags: [offset, histogram_quantile]
+  - id: search-016
+    question: Worst p95 /search latency over the last hour.
+    gold: max_over_time(histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route="/search"}[5m])))[1h:1m])
+    tags: [subquery, histogram_quantile]
+  - id: search-017
+    question: Lowest overall cache hit ratio in the last 2 hours, at 1-minute resolution.
+    gold: min_over_time((sum(rate(cache_hits_total[5m])) / (sum(rate(cache_hits_total[5m])) + sum(rate(cache_misses_total[5m]))))[2h:1m])
+    tags: [subquery, ratio]
+  - id: search-018
+    question: Which routes served traffic but had no 500s in the last minute?
+    gold: sum by (route) (rate(http_requests_total[5m])) unless sum by (route) (increase(http_requests_total{status="500"}[1m])) > 0
+    tags: [absent_or, agg_by]
+  - id: search-019
+    question: Each route's share of its instance's total traffic.
+    gold: sum by (instance, route) (rate(http_requests_total[5m])) / on (instance) group_left () sum by (instance) (rate(http_requests_total[5m]))
+    tags: [binary_on, ratio]
+  - id: search-020
+    question: 500s per instance as a fraction of that instance's requests, keeping the status label.
+    gold: sum by (instance, status) (rate(http_requests_total{status="500"}[5m])) / ignoring (status) group_left () sum by (instance) (rate(http_requests_total[5m]))
+    tags: [binary_on, ratio]
+  - id: search-021
+    question: Peak resident memory per instance in the last hour.
+    gold: max_over_time(process_resident_memory_bytes[1h])
+    tags: [over_time]
+  - id: search-022
+    question: Trend of the results cache hit ratio over the last few hours.
+    gold: sum(rate(cache_hits_total{cache="results"}[5m])) / (sum(rate(cache_hits_total{cache="results"}[5m])) + sum(rate(cache_misses_total{cache="results"}[5m])))
+    tags: [ratio]
+    range: true
+  - id: search-023
+    question: Misses per hit for each instance and cache.
+    gold: rate(cache_misses_total[5m]) / rate(cache_hits_total[5m])
+    tags: [ratio]

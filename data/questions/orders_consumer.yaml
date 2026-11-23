@@ -1,0 +1,110 @@
+schema: orders_consumer
+items:
+  - id: orders-001
+    question: How deep is each queue?
+    gold: queue_depth
+    tags: [selector]
+  - id: orders-002
+    question: Total backlog across all queues.
+    gold: sum(queue_depth)
+    tags: [agg_by]
+  - id: orders-003
+    question: Messages consumed per second for each queue.
+    gold: sum by (queue) (rate(messages_consumed_total[5m]))
+    tags: [rate, agg_by]
+  - id: orders-004
+    question: What share of consumed messages end up in the dead-letter queue?
+    gold: sum(rate(messages_consumed_total{outcome="dead_letter"}[5m])) / sum(rate(messages_consumed_total[5m]))
+    tags: [ratio]
+  - id: orders-005
+    question: nack ratio per queue
+    gold: sum by (queue) (rate(messages_consumed_total{outcome="nack"}[5m])) / sum by (queue) (rate(messages_consumed_total[5m]))
+    tags: [ratio, agg_by]
+  - id: orders-006
+    question: p99 processing time for orders.paid messages.
+    gold: histogram_quantile(0.99, sum by (le) (rate(message_processing_duration_seconds_bucket{queue="orders.paid"}[5m])))
+    tags: [histogram_quantile]
+  - id: orders-007
+    question: p95 processing time for each queue.
+    gold: histogram_quantile(0.95, sum by (le, queue) (rate(message_processing_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: orders-008
+    question: Average message processing time per queue.
+    gold: sum by (queue) (rate(message_processing_duration_seconds_sum[5m])) / sum by (queue) (rate(message_processing_duration_seconds_count[5m]))
+    tags: [ratio, agg_by]
+  - id: orders-009
+    question: Worst consumer lag in each queue.
+    gold: max by (queue) (consumer_lag_seconds)
+    tags: [agg_by]
+  - id: orders-010
+    question: Which partitions are lagging by more than 5 seconds?
+    gold: consumer_lag_seconds > 5
+    tags: [selector]
+  - id: orders-011
+    question: For consumers that were disconnected at some point in the last hour, how many minutes were they down?
+    gold: (1 - avg_over_time(consumer_up[1h])) * 60 > 0
+    tags: [over_time]
+  - id: orders-012
+    question: Alert if consumer-3 stops reporting.
+    gold: absent(consumer_up{instance="consumer-3"})
+    tags: [absent_or]
+  - id: orders-013
+    question: Has consumer-3 been missing for the whole last 30 minutes?
+    gold: absent_over_time(consumer_up{instance="consumer-3"}[30m])
+    tags: [absent_or, over_time]
+  - id: orders-014
+    question: How many consumers are connected right now?
+    gold: sum(consumer_up)
+    tags: [agg_by]
+  - id: orders-015
+    question: Ack throughput per instance, only for consumers that are currently connected.
+    gold: sum by (instance) (rate(messages_consumed_total{outcome="ack"}[5m])) and on (instance) consumer_up == 1
+    tags: [binary_on, absent_or]
+  - id: orders-016
+    question: Throughput per queue now versus an hour ago, as a ratio.
+    gold: sum by (queue) (rate(messages_consumed_total[5m])) / sum by (queue) (rate(messages_consumed_total[5m] offset 1h))
+    tags: [offset, ratio, agg_by]
+  - id: orders-017
+    question: How has each queue's depth changed over the last 30 minutes?
+    gold: queue_depth - queue_depth offset 30m
+    tags: [offset]
+  - id: orders-018
+    question: Peak backlog on orders.paid in the last 2 hours.
+    gold: max_over_time(queue_depth{queue="orders.paid"}[2h])
+    tags: [over_time]
+  - id: orders-019
+    question: Highest dead-letter rate in the last hour.
+    gold: max_over_time(sum(rate(messages_consumed_total{outcome="dead_letter"}[5m]))[1h:1m])
+    tags: [subquery]
+  - id: orders-020
+    question: Which queue has the biggest backlog?
+    gold: topk(1, queue_depth)
+    tags: [topk]
+  - id: orders-021
+    question: Top 2 consumers by ack throughput.
+    gold: topk(2, sum by (instance) (rate(messages_consumed_total{outcome="ack"}[5m])))
+    tags: [topk, agg_by]
+  - id: orders-022
+    question: Roughly how many seconds would each queue take to drain at the current ack rate?
+    gold: queue_depth / on (queue) sum by (queue) (rate(messages_consumed_total{outcome="ack"}[5m]))
+    tags: [binary_on, ratio]
+  - id: orders-023
+    question: Each partition's lag relative to the worst partition in its queue.
+    gold: consumer_lag_seconds / on (queue) group_left () max by (queue) (consumer_lag_seconds)
+    tags: [binary_on, ratio]
+  - id: orders-024
+    question: Messages processed per second per queue, according to the processing histogram.
+    gold: sum by (queue) (rate(message_processing_duration_seconds_count[5m]))
+    tags: [rate, agg_by]
+  - id: orders-025
+    question: Which consumers are acking fewer than 6 messages per second?
+    gold: sum by (instance) (rate(messages_consumed_total{outcome="ack"}[5m])) < 6
+    tags: [rate, agg_by]
+  - id: orders-026
+    question: Average lag per queue over the last hour, at 1-minute resolution.
+    gold: avg_over_time(avg by (queue) (consumer_lag_seconds)[1h:1m])
+    tags: [subquery, agg_by]
+  - id: orders-027
+    question: Ack rate per consumer, falling back to its rate 90 minutes earlier for consumers that are no longer reporting.
+    gold: sum by (instance) (rate(messages_consumed_total{outcome="ack"}[5m])) or sum by (instance) (rate(messages_consumed_total{outcome="ack"}[5m] offset 90m))
+    tags: [absent_or, offset]
