@@ -5,33 +5,15 @@ import pytest
 
 from verifier import datagen
 from verifier.datagen import STEP, WINDOW_START, parse_duration
-from verifier.prom import PROM_DIR, PromPool, PromQLError, build_tsdb
+from verifier.prom import PromQLError, build_tsdb
 from verifier.schema import load_all
+from verifier.tests.conftest import needs_prometheus
 
-pytestmark = pytest.mark.skipif(
-    not (PROM_DIR / "prometheus").exists(), reason="prometheus not installed (make prometheus)"
-)
-
-SCHEMAS = ["checkout_api", "orders_consumer"]
+pytestmark = needs_prometheus
 
 
 def at(offset: str) -> int:
     return WINDOW_START + parse_duration(offset)
-
-
-@pytest.fixture(scope="module")
-def dirs(tmp_path_factory):
-    """Generate the schemas under test into a temp dir, independent of `make data`."""
-    gen = tmp_path_factory.mktemp("generated")
-    datagen.write_all(gen, names=SCHEMAS)
-    return gen, tmp_path_factory.mktemp("tsdb")
-
-
-@pytest.fixture(scope="module")
-def pool(dirs):
-    gen, tsdb = dirs
-    with PromPool(gen, tsdb) as p:
-        yield p
 
 
 def test_series_count(pool):
