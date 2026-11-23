@@ -1,0 +1,110 @@
+schema: auth_svc
+items:
+  - id: auth-001
+    question: How many active sessions are there in total?
+    gold: sum(sessions_active)
+    tags: [agg_by]
+  - id: auth-002
+    question: live sessions on auth-2
+    gold: sessions_active{instance="auth-2:9000"}
+    tags: [selector]
+  - id: auth-003
+    question: Login attempts per second, broken down by method.
+    gold: sum by (method) (rate(auth_attempts_total[5m]))
+    tags: [rate, agg_by]
+  - id: auth-004
+    question: What's the login failure ratio?
+    gold: sum(rate(auth_attempts_total{result="failure"}[5m])) / sum(rate(auth_attempts_total[5m]))
+    tags: [ratio]
+  - id: auth-005
+    question: SSO login success rate as a percentage.
+    gold: 100 * sum(rate(auth_attempts_total{method="sso", result="success"}[5m])) / sum(rate(auth_attempts_total{method="sso"}[5m]))
+    tags: [ratio]
+  - id: auth-006
+    question: How many accounts got locked in the last hour?
+    gold: sum(increase(auth_attempts_total{result="locked"}[1h]))
+    tags: [rate]
+  - id: auth-007
+    question: p99 token validation time on each instance.
+    gold: token_validation_duration_seconds{quantile="0.99"}
+    tags: [selector]
+  - id: auth-008
+    question: What's the median token validation latency on auth-1?
+    gold: token_validation_duration_seconds{instance="auth-1:9000", quantile="0.5"}
+    tags: [selector]
+  - id: auth-009
+    question: Average token validation time across the service.
+    gold: sum(rate(token_validation_duration_seconds_sum[5m])) / sum(rate(token_validation_duration_seconds_count[5m]))
+    tags: [ratio]
+  - id: auth-010
+    question: Token validations per second on each instance.
+    gold: sum by (instance) (rate(token_validation_duration_seconds_count[5m]))
+    tags: [rate, agg_by]
+  - id: auth-011
+    question: Internal errors per second by type.
+    gold: sum by (type) (rate(errors_total[5m]))
+    tags: [rate, agg_by]
+  - id: auth-012
+    question: Which error type has been most frequent over the last hour?
+    gold: topk(1, sum by (type) (increase(errors_total[1h])))
+    tags: [topk, agg_by]
+  - id: auth-013
+    question: How has the failed-login rate changed compared with an hour ago?
+    gold: sum(rate(auth_attempts_total{result="failure"}[5m])) - sum(rate(auth_attempts_total{result="failure"}[5m] offset 1h))
+    tags: [offset]
+  - id: auth-014
+    question: Peak failed-login rate in the past 2 hours.
+    gold: max_over_time(sum(rate(auth_attempts_total{result="failure"}[5m]))[2h:1m])
+    tags: [subquery]
+  - id: auth-015
+    question: Which login methods have a failure ratio above 8%?
+    gold: (sum by (method) (rate(auth_attempts_total{result="failure"}[5m])) / sum by (method) (rate(auth_attempts_total[5m]))) > 0.08
+    tags: [ratio, agg_by]
+  - id: auth-016
+    question: Login attempts per second per active session, for each instance.
+    gold: sum by (instance) (rate(auth_attempts_total[5m])) / sum by (instance) (sessions_active)
+    tags: [ratio, agg_by]
+  - id: auth-017
+    question: Internal errors per 1000 login attempts.
+    gold: 1000 * sum(rate(errors_total[5m])) / sum(rate(auth_attempts_total[5m]))
+    tags: [ratio]
+  - id: auth-018
+    question: Number of password logins in the last 30 minutes, split by result.
+    gold: sum by (result) (increase(auth_attempts_total{method="password"}[30m]))
+    tags: [rate, agg_by]
+  - id: auth-019
+    question: Has p99 token validation on any instance gone above 20ms in the last hour?
+    gold: max_over_time(token_validation_duration_seconds{quantile="0.99"}[1h]) > 0.02
+    tags: [over_time]
+  - id: auth-020
+    question: Ratio of p99 to median token validation time on each instance.
+    gold: token_validation_duration_seconds{quantile="0.99"} / ignoring (quantile) token_validation_duration_seconds{quantile="0.5"}
+    tags: [binary_on]
+  - id: auth-021
+    question: Which instance holds the most active sessions?
+    gold: topk(1, sessions_active)
+    tags: [topk]
+  - id: auth-022
+    question: What share of failed logins end in a lockout?
+    gold: sum(rate(auth_attempts_total{result="locked"}[5m])) / sum(rate(auth_attempts_total{result="failure"}[5m]))
+    tags: [ratio]
+  - id: auth-023
+    question: Average active sessions over the last 30 minutes, per instance.
+    gold: avg_over_time(sessions_active[30m])
+    tags: [over_time]
+  - id: auth-024
+    question: Rate of oauth failures, or 0 if there aren't any.
+    gold: sum(rate(auth_attempts_total{method="oauth", result="failure"}[5m])) or vector(0)
+    tags: [absent_or]
+  - id: auth-026
+    question: Lowest median token validation time recorded on each instance in the past 2 hours.
+    gold: min_over_time(token_validation_duration_seconds{quantile="0.5"}[2h])
+    tags: [over_time]
+  - id: auth-027
+    question: Failed logins per instance right now versus 30 minutes ago, as a ratio.
+    gold: sum by (instance) (rate(auth_attempts_total{result="failure"}[5m])) / sum by (instance) (rate(auth_attempts_total{result="failure"}[5m] offset 30m))
+    tags: [offset, ratio, agg_by]
+  - id: auth-028
+    question: Max per-instance error rate over the last hour, sampled every minute.
+    gold: max_over_time(sum by (instance) (rate(errors_total[5m]))[1h:1m])
+    tags: [subquery, agg_by]

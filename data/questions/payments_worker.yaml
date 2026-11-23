@@ -1,0 +1,112 @@
+schema: payments_worker
+items:
+  - id: payments-001
+    question: Payment jobs processed per second, by job type.
+    gold: sum by (job_type) (rate(jobs_processed_total[5m]))
+    tags: [rate, agg_by]
+  - id: payments-002
+    question: How many refunds succeeded in the last hour?
+    gold: sum(increase(jobs_processed_total{job_type="refund", outcome="success"}[1h]))
+    tags: [rate]
+  - id: payments-003
+    question: Failure ratio for capture jobs.
+    gold: sum(rate(jobs_processed_total{job_type="capture", outcome="failed"}[5m])) / sum(rate(jobs_processed_total{job_type="capture"}[5m]))
+    tags: [ratio]
+  - id: payments-004
+    question: What fraction of jobs needed a retry, per instance?
+    gold: sum by (instance) (rate(jobs_processed_total{outcome="retry"}[5m])) / sum by (instance) (rate(jobs_processed_total[5m]))
+    tags: [ratio, agg_by]
+  - id: payments-005
+    question: p90 job duration per job type.
+    gold: histogram_quantile(0.9, sum by (le, job_type) (rate(job_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: payments-006
+    question: are capture jobs slow?
+    gold: histogram_quantile(0.95, sum by (le) (rate(job_duration_seconds_bucket{job_type="capture"}[5m])))
+    tags: [histogram_quantile]
+  - id: payments-007
+    question: Median duration of settle jobs on each instance.
+    gold: histogram_quantile(0.5, sum by (le, instance) (rate(job_duration_seconds_bucket{job_type="settle"}[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: payments-008
+    question: Average job duration for each job type.
+    gold: sum by (job_type) (rate(job_duration_seconds_sum[5m])) / sum by (job_type) (rate(job_duration_seconds_count[5m]))
+    tags: [ratio, agg_by]
+  - id: payments-009
+    question: What share of payment jobs finish in under 2 seconds?
+    gold: sum(rate(job_duration_seconds_bucket{le="2.0"}[5m])) / sum(rate(job_duration_seconds_count[5m]))
+    tags: [ratio]
+  - id: payments-010
+    question: gateway timeouts per minute
+    gold: sum(rate(errors_total{type="gateway_timeout"}[5m])) * 60
+    tags: [rate]
+  - id: payments-011
+    question: Which error type dominated over the last hour?
+    gold: topk(1, sum by (type) (increase(errors_total[1h])))
+    tags: [topk, agg_by]
+  - id: payments-012
+    question: How many seconds since each instance last processed a job successfully?
+    gold: time() - payments_last_success_timestamp_seconds
+    tags: [selector]
+  - id: payments-013
+    question: Which workers haven't completed a job successfully in over 5 minutes?
+    gold: time() - payments_last_success_timestamp_seconds > 300
+    tags: [selector]
+  - id: payments-014
+    question: Change in job throughput compared with the same time one hour ago.
+    gold: sum(rate(jobs_processed_total[5m])) - sum(rate(jobs_processed_total[5m] offset 1h))
+    tags: [offset]
+  - id: payments-015
+    question: Retry rate per job type now versus 45 minutes ago, as a ratio.
+    gold: sum by (job_type) (rate(jobs_processed_total{outcome="retry"}[5m])) / sum by (job_type) (rate(jobs_processed_total{outcome="retry"}[5m] offset 45m))
+    tags: [offset, ratio, agg_by]
+  - id: payments-016
+    question: Max retry rate over the last 90 minutes.
+    gold: max_over_time(sum(rate(jobs_processed_total{outcome="retry"}[5m]))[90m:1m])
+    tags: [subquery]
+  - id: payments-017
+    question: Average p95 capture duration over the last hour.
+    gold: avg_over_time(histogram_quantile(0.95, sum by (le) (rate(job_duration_seconds_bucket{job_type="capture"}[5m])))[1h:1m])
+    tags: [subquery, histogram_quantile]
+  - id: payments-018
+    question: Which instance had the most failed jobs in the last 2 hours?
+    gold: topk(1, sum by (instance) (increase(jobs_processed_total{outcome="failed"}[2h])))
+    tags: [topk, agg_by]
+  - id: payments-019
+    question: Errors per processed job, for each instance.
+    gold: sum by (instance) (rate(errors_total[5m])) / sum by (instance) (rate(jobs_processed_total[5m]))
+    tags: [ratio, agg_by]
+  - id: payments-020
+    question: card_declined errors as a share of all errors.
+    gold: sum(rate(errors_total{type="card_declined"}[5m])) / sum(rate(errors_total[5m]))
+    tags: [ratio]
+  - id: payments-021
+    question: How many job types had more than 6 failed jobs in the last hour?
+    gold: count(sum by (job_type) (increase(jobs_processed_total{outcome="failed"}[1h])) > 6)
+    tags: [agg_by]
+  - id: payments-022
+    question: Retries relative to successes for each job type.
+    gold: sum by (job_type) (rate(jobs_processed_total{outcome="retry"}[5m])) / sum by (job_type) (rate(jobs_processed_total{outcome="success"}[5m]))
+    tags: [ratio, agg_by]
+  - id: payments-023
+    question: Job throughput per instance, smoothed over 15 minutes.
+    gold: sum by (instance) (rate(jobs_processed_total[15m]))
+    tags: [rate, agg_by]
+  - id: payments-024
+    question: Which instances processed jobs but logged no validation errors in the last 5 minutes?
+    gold: sum by (instance) (rate(jobs_processed_total[5m])) unless sum by (instance) (increase(errors_total{type="validation"}[5m])) > 0
+    tags: [absent_or, agg_by]
+  - id: payments-026
+    question: Top 2 job type and outcome pairs by job count in the last hour, largest first.
+    gold: sort_desc(topk(2, sum by (job_type, outcome) (increase(jobs_processed_total[1h]))))
+    tags: [topk, agg_by]
+    ordered: true
+  - id: payments-027
+    question: Longest gap since a successful job on any instance, in minutes.
+    gold: max(time() - payments_last_success_timestamp_seconds) / 60
+    tags: [agg_by]
+  - id: payments-028
+    question: Plot the p95 capture job duration over the last few hours.
+    gold: histogram_quantile(0.95, sum by (le) (rate(job_duration_seconds_bucket{job_type="capture"}[5m])))
+    tags: [histogram_quantile]
+    range: true

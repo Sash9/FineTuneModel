@@ -1,4 +1,4 @@
-.PHONY: setup prometheus data test
+.PHONY: setup prometheus data questions test
 
 setup: prometheus
 	uv sync
@@ -11,3 +11,6 @@ data:
 
 test:
 	uv run pytest -q
+
+questions:
+	uv run python -m verifier.items -v

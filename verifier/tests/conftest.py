@@ -4,8 +4,10 @@ import pytest
 
 from verifier import datagen
 from verifier.prom import PROM_DIR, PromPool
+from verifier.schema import load_all
 
-TEST_SCHEMAS = ["checkout_api", "orders_consumer"]
+# Servers start lazily, so generating every schema costs only a few seconds.
+TEST_SCHEMAS = sorted(load_all())
 
 needs_prometheus = pytest.mark.skipif(
     not (PROM_DIR / "prometheus").exists(), reason="prometheus not installed (make prometheus)"

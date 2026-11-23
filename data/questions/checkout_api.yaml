@@ -1,0 +1,164 @@
+schema: checkout_api
+items:
+  - id: checkout-001
+    question: How many open connections does checkout-1 have right now?
+    gold: active_connections{instance="checkout-1:8080"}
+    tags: [selector]
+  - id: checkout-002
+    question: Show the resident memory of every checkout instance.
+    gold: process_resident_memory_bytes
+    tags: [selector]
+  - id: checkout-003
+    question: Which checkout instances have more than 100 open connections?
+    gold: active_connections > 100
+    tags: [selector]
+  - id: checkout-004
+    question: What's the total number of open connections across the checkout API?
+    gold: sum(active_connections)
+    tags: [agg_by]
+  - id: checkout-005
+    question: Requests per second hitting the checkout API overall.
+    gold: sum(rate(http_requests_total[5m]))
+    tags: [rate]
+  - id: checkout-006
+    question: Per-route request rate for checkout over the last 5 minutes.
+    gold: sum by (route) (rate(http_requests_total[5m]))
+    tags: [rate, agg_by]
+  - id: checkout-007
+    question: How many POST requests did /checkout receive in the last hour?
+    gold: sum(increase(http_requests_total{method="POST", route="/checkout"}[1h]))
+    tags: [rate]
+  - id: checkout-008
+    question: req/s for everything that isn't a GET
+    gold: sum(rate(http_requests_total{method!="GET"}[5m]))
+    tags: [rate]
+  - id: checkout-009
+    question: How many requests did each instance serve over the past 2 hours?
+    gold: sum by (instance) (increase(http_requests_total[2h]))
+    tags: [rate, agg_by]
+  - id: checkout-010
+    question: Request throughput per instance, smoothed over 15 minutes.
+    gold: sum by (instance) (rate(http_requests_total[15m]))
+    tags: [rate, agg_by]
+  - id: checkout-011
+    question: What fraction of checkout API requests are failing with a 5xx?
+    gold: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))
+    tags: [ratio]
+  - id: checkout-012
+    question: Error rate percentage for each route.
+    gold: 100 * sum by (route) (rate(http_requests_total{status=~"5.."}[5m])) / sum by (route) (rate(http_requests_total[5m]))
+    tags: [ratio, agg_by]
+  - id: checkout-013
+    question: Which routes have a 5xx ratio above 5%?
+    gold: (sum by (route) (rate(http_requests_total{status=~"5.."}[5m])) / sum by (route) (rate(http_requests_total[5m]))) > 0.05
+    tags: [ratio, agg_by]
+  - id: checkout-014
+    question: What share of 4xx responses come from each method?
+    gold: sum by (method) (rate(http_requests_total{status=~"4.."}[5m])) / scalar(sum(rate(http_requests_total{status=~"4.."}[5m])))
+    tags: [ratio, agg_by]
+  - id: checkout-015
+    question: is checkout slow right now?
+    gold: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile]
+  - id: checkout-016
+    question: p99 latency per route
+    gold: histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: checkout-017
+    question: What's the median latency of GET requests on /cart?
+    gold: histogram_quantile(0.5, sum by (le) (rate(http_request_duration_seconds_bucket{method="GET", route="/cart"}[5m])))
+    tags: [histogram_quantile]
+  - id: checkout-018
+    question: 90th percentile request duration for each instance and method.
+    gold: histogram_quantile(0.9, sum by (le, instance, method) (rate(http_request_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: checkout-019
+    question: Average request duration across the checkout API.
+    gold: sum(rate(http_request_duration_seconds_sum[5m])) / sum(rate(http_request_duration_seconds_count[5m]))
+    tags: [ratio]
+  - id: checkout-020
+    question: What share of requests to /orders complete within 250ms?
+    gold: sum(rate(http_request_duration_seconds_bucket{route="/orders", le="0.25"}[5m])) / sum(rate(http_request_duration_seconds_count{route="/orders"}[5m]))
+    tags: [ratio]
+  - id: checkout-021
+    question: Which 2 routes get the most traffic?
+    gold: topk(2, sum by (route) (rate(http_requests_total[5m])))
+    tags: [topk, agg_by]
+  - id: checkout-022
+    question: Which instance has the fewest open connections?
+    gold: bottomk(1, active_connections)
+    tags: [topk]
+  - id: checkout-023
+    question: List the top 3 route and status combinations by request rate, highest first.
+    gold: sort_desc(topk(3, sum by (route, status) (rate(http_requests_total[5m]))))
+    tags: [topk, agg_by]
+    ordered: true
+  - id: checkout-024
+    question: How does the current request rate compare with an hour ago? Give the ratio.
+    gold: sum(rate(http_requests_total[5m])) / sum(rate(http_requests_total[5m] offset 1h))
+    tags: [offset, ratio]
+  - id: checkout-025
+    question: How much has resident memory grown on each instance over the last hour, in bytes?
+    gold: process_resident_memory_bytes - process_resident_memory_bytes offset 1h
+    tags: [offset]
+  - id: checkout-026
+    question: Change in the 5xx rate per instance compared with 30 minutes ago.
+    gold: sum by (instance) (rate(http_requests_total{status=~"5.."}[5m])) - sum by (instance) (rate(http_requests_total{status=~"5.."}[5m] offset 30m))
+    tags: [offset, agg_by]
+  - id: checkout-027
+    question: What was the peak request rate over the last hour?
+    gold: max_over_time(sum(rate(http_requests_total[5m]))[1h:1m])
+    tags: [subquery]
+  - id: checkout-028
+    question: Highest p95 latency seen in the past 30 minutes.
+    gold: max_over_time(histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))[30m:1m])
+    tags: [subquery, histogram_quantile]
+  - id: checkout-029
+    question: Average number of open connections on each instance over the last hour.
+    gold: avg_over_time(active_connections[1h])
+    tags: [over_time]
+  - id: checkout-030
+    question: Which version and commit is each checkout instance running?
+    gold: app_build_info
+    tags: [selector]
+  - id: checkout-031
+    question: Request rate per instance, with the running version attached as a label.
+    gold: sum by (instance) (rate(http_requests_total[5m])) * on (instance) group_left (version) app_build_info
+    tags: [binary_on, agg_by]
+  - id: checkout-032
+    question: Total request rate broken down by deployed version.
+    gold: sum by (version) (sum by (instance) (rate(http_requests_total[5m])) * on (instance) group_left (version) app_build_info)
+    tags: [binary_on, agg_by]
+  - id: checkout-033
+    question: p95 latency per instance, labelled with the commit it runs.
+    gold: histogram_quantile(0.95, sum by (le, instance) (rate(http_request_duration_seconds_bucket[5m]))) * on (instance) group_left (commit) app_build_info
+    tags: [binary_on, histogram_quantile]
+  - id: checkout-034
+    question: Memory used per open connection on each instance.
+    gold: process_resident_memory_bytes / active_connections
+    tags: [ratio]
+  - id: checkout-035
+    question: What was checkout-3's request rate two hours ago? Use 0 if it wasn't running yet.
+    gold: sum(rate(http_requests_total{instance="checkout-3:8080"}[5m] offset 2h)) or vector(0)
+    tags: [absent_or, offset]
+  - id: checkout-036
+    question: Was checkout-3 missing two hours ago? Return 1 if it had no connection data then.
+    gold: absent(active_connections{instance="checkout-3:8080"} offset 2h)
+    tags: [absent_or, offset]
+  - id: checkout-037
+    question: How many instances are running each version?
+    gold: count by (version) (app_build_info)
+    tags: [agg_by]
+  - id: checkout-038
+    question: Count the request series reported by each instance.
+    gold: count by (instance) (http_requests_total)
+    tags: [agg_by]
+  - id: checkout-039
+    question: Show the overall 5xx error ratio as a trend over the last few hours.
+    gold: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))
+    tags: [ratio]
+    range: true
+  - id: checkout-040
+    question: Request rate on instances running v1.43.0 only.
+    gold: sum(sum by (instance) (rate(http_requests_total[5m])) * on (instance) group_left () app_build_info{version="v1.43.0"})
+    tags: [binary_on]

@@ -157,3 +157,34 @@ def _binary(node: dict, abstract: bool, label) -> str:
         elif m.get("card") == "one-to-many":
             op += f" group_right ({include})"
     return f"{side(node['lhs'])} {op} {side(node['rhs'])}"
+
+
+def used_names(node: dict) -> tuple[set[str], set[str], set[str]]:
+    """(metric names selected, label names referenced, label names created) in an AST."""
+    metrics: set[str] = set()
+    labels: set[str] = set()
+    created: set[str] = set()
+
+    def walk(n: dict) -> None:
+        t = n["type"]
+        if t in ("vectorSelector", "matrixSelector"):
+            if n.get("name"):
+                metrics.add(n["name"])
+            labels.update(m["name"] for m in n["matchers"] if m["name"] != "__name__")
+        elif t == "aggregation":
+            labels.update(n["grouping"])
+            if n["op"] == "count_values" and n.get("param"):
+                created.add(n["param"]["val"])
+        elif t == "binaryExpr" and n.get("matching"):
+            labels.update(n["matching"].get("labels") or [])
+            labels.update(n["matching"].get("include") or [])
+        elif t == "call" and n["func"]["name"] in ("label_replace", "label_join"):
+            created.add(n["args"][1]["val"])
+        for key in ("expr", "lhs", "rhs", "param"):
+            if isinstance(n.get(key), dict):
+                walk(n[key])
+        for arg in n.get("args") or []:
+            walk(arg)
+
+    walk(node)
+    return metrics, labels, created
