@@ -58,3 +58,19 @@ def test_checker_rejects_bad_gold(pool, tmp_path):
     with Parser(tmp_path / "parser") as parser:
         reports = check_all(bad, pool, parser)
     assert all(r.errors for r in reports), [(r.item.id, r.errors) for r in reports]
+
+
+@needs_prometheus
+def test_topk_tie_detected(pool):
+    """Integer run counts tie at 4h22; topk(2) over them is ambiguous."""
+    from verifier.compare import Verifier
+    from verifier.items import topk_ties
+    from verifier.skeleton import Parser
+
+    v = Verifier(pool)
+    with Parser() as parser:
+        tied = topk_ties(parser.parse("topk(2, sum by (job_name) (increase(batch_job_runs_total[1h])))"),
+                         "batch_scheduler", v)
+        clear = topk_ties(parser.parse("topk(2, sum by (job_name) (increase(batch_job_duration_seconds_sum[1h])))"),
+                          "batch_scheduler", v)
+    assert tied and not clear

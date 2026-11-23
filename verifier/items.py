@@ -28,7 +28,7 @@ import yaml
 from verifier.compare import Verifier
 from verifier.prom import PromPool, PromQLError
 from verifier.schema import Schema, load_all
-from verifier.skeleton import Parser, used_names
+from verifier.skeleton import Parser, render, used_names
 
 QUESTIONS_DIR = Path(__file__).resolve().parents[1] / "data" / "questions"
 
@@ -138,7 +138,34 @@ def check_item(item: Item, verifier: Verifier, parser: Parser, schemas: dict[str
         rep.warnings.append("identical result at every evaluation time")
     if rep.nonempty < 3 and "absent_or" not in item.tags:
         rep.warnings.append(f"non-empty at only {rep.nonempty}/5 times")
+    rep.errors += topk_ties(ast, item.schema, verifier)
     return rep
+
+
+def _rank_nodes(node: dict) -> list[dict]:
+    """Every topk/bottomk aggregation in an AST."""
+    out = [node] if node["type"] == "aggregation" and node["op"] in ("topk", "bottomk") else []
+    for key in ("expr", "lhs", "rhs", "param"):
+        if isinstance(node.get(key), dict):
+            out += _rank_nodes(node[key])
+    for arg in node.get("args") or []:
+        out += _rank_nodes(arg)
+    return out
+
+
+def topk_ties(ast: dict, schema: str, verifier: Verifier) -> list[str]:
+    """topk(k, X) is ambiguous when X's k-th and (k+1)-th values tie: engines may pick either."""
+    errors = []
+    for node in _rank_nodes(ast):
+        if node["grouping"] or node["without"] or node["param"]["type"] != "numberLiteral":
+            continue  # per-group ranking; not checked
+        k = int(float(node["param"]["val"]))
+        inner = render(node["expr"], abstract=False)
+        for t, r in zip(verifier.times, verifier.gold_results(schema, inner)):
+            vals = sorted((float(s["value"][1]) for s in r.result), reverse=node["op"] == "topk")
+            if len(vals) > k and vals[k - 1] == vals[k]:
+                errors.append(f"{node['op']}({k}) tie at t={t}: {vals[k - 1]}")
+    return errors
 
 
 def check_all(items: list[Item], pool: PromPool, parser: Parser) -> list[Report]:

@@ -49,8 +49,8 @@ items:
     gold: topk(1, sum by (job_name) (increase(batch_job_runs_total[2h])))
     tags: [topk, agg_by]
   - id: batch-013
-    question: Which 2 jobs ran most often in the last hour?
-    gold: topk(2, sum by (job_name) (increase(batch_job_runs_total[1h])))
+    question: Which 2 jobs spent the most total run time in the last hour?
+    gold: topk(2, sum by (job_name) (increase(batch_job_duration_seconds_sum[1h])))
     tags: [topk, agg_by]
   - id: batch-014
     question: Change in pending jobs compared with an hour ago.

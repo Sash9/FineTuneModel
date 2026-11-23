@@ -17,3 +17,14 @@ Settled on 2026-11-21. Any change here must be noted with a date and reason.
 A single global seed, `20261121`, is the default for data generation, splits,
 sampling and training. Scripts accept `--seed` to override, and the seed used is
 written to every output file's metadata.
+
+## Test/dev split (Phase 1, 2026-11-23)
+
+- **Held-out schemas:** `cdn_edge` and `batch_scheduler`. All their questions
+  are in the test set (`axis: unseen_schema`), and Phase 3 must not generate
+  training data for them. Accuracy is reported separately for in-schema and
+  unseen-schema items.
+- The split assigns whole skeleton groups to one side; see `data/SPLIT.md`.
+- Before sealing, item `batch-013` was replaced: its `topk(2)` over integer run
+  counts tied at one evaluation time, so the gold answer was ambiguous (caught
+  by the promtool cross-check). The checker now rejects `topk`/`bottomk` ties.

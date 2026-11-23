@@ -1,4 +1,4 @@
-.PHONY: setup prometheus data questions test
+.PHONY: setup prometheus data questions split phase1-check test
 
 setup: prometheus
 	uv sync
@@ -14,3 +14,9 @@ test:
 
 questions:
 	uv run python -m verifier.items -v
+
+split:
+	uv run python -m verifier.split
+
+phase1-check:
+	uv run python -m verifier.acceptance
