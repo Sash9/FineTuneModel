@@ -8,12 +8,14 @@ metrics:
     labels:
       instance: [pg-primary, pg-replica-1, pg-replica-2]
       state: [active, idle, idle_in_transaction]
+    sample: {base: 30, weights: {instance: [1, 0.6, 0.5], state: [0.4, 1, 0.1]}}
   - name: pg_max_connections
     type: gauge
     help: Configured maximum number of connections.
     unit: connections
     labels:
       instance: [pg-primary, pg-replica-1, pg-replica-2]
+    sample: {kind: constant, base: 200, weights: {instance: [1, 0.5, 0.5]}}
   - name: pg_queries_total
     type: counter
     help: Statements executed, by kind.
@@ -21,14 +23,22 @@ metrics:
     labels:
       instance: [pg-primary, pg-replica-1, pg-replica-2]
       kind: [select, insert, update, delete]
+    sample: {rate: 40, weights: {instance: [0.6, 1, 0.9], kind: [1, 0.15, 0.2, 0.02]}}
   - name: pg_replication_lag_seconds
     type: gauge
     help: Replication lag behind the primary. Only reported by replicas.
     unit: seconds
     labels:
       instance: [pg-replica-1, pg-replica-2]
+    sample: {base: 0.3}
   - name: pg_up
     type: gauge
     help: 1 if the exporter can reach the database, else 0.
     labels:
       instance: [pg-primary, pg-replica-1, pg-replica-2]
+    sample: {kind: constant, base: 1}
+events:
+  - {kind: restart, match: {instance: pg-replica-1}, at: 3h}
+  - {kind: incident, metrics: [pg_up], match: {instance: pg-replica-1}, start: 3h, end: 3h5m, factor: 0}
+  - {kind: incident, metrics: [pg_replication_lag_seconds], match: {instance: pg-replica-2}, start: 4h, end: 4h20m, factor: 20}
+  - {kind: incident, match: {instance: pg-primary, state: idle_in_transaction}, start: 2h, end: 2h30m, factor: 6}

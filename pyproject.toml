@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Distill a PromQL query generator into a small open model"
 requires-python = ">=3.11,<3.12"
 dependencies = [
+    "numpy>=2.4.6",
     "pyyaml>=6.0",
     "requests>=2.31",
 ]

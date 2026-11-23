@@ -1,0 +1,58 @@
+{
+  "seed": 20261121,
+  "window_start": 1767571200,
+  "window_seconds": 21600,
+  "step_seconds": 15,
+  "files": {
+    "auth_svc.om": {
+      "sha256": "684a6cb6704af85ebd0f0cb4bac5a578aa4922529504a9231a61836a253c0449",
+      "series": 36,
+      "samples": 51876
+    },
+    "batch_scheduler.om": {
+      "sha256": "b28a23261f0c64c7bfabb20a82a34e4b34138581315b9bd636d0b2840eccef60",
+      "series": 29,
+      "samples": 41789
+    },
+    "cdn_edge.om": {
+      "sha256": "b582a21c01324013ecec5b37e582096e9e8540be3b4243918ffae44f73d8a5bd",
+      "series": 100,
+      "samples": 138100
+    },
+    "checkout_api.om": {
+      "sha256": "a05a31506de1ea18555b9dd47f06fa6548a617ea01ae6f0accd08a9e6a37de91",
+      "series": 243,
+      "samples": 321003
+    },
+    "k8s_cluster.om": {
+      "sha256": "4e06a97832de0cd79eaa173f0a69aa8ad573f75db6cd202844e09dd70381e122",
+      "series": 34,
+      "samples": 48994
+    },
+    "node_exporter.om": {
+      "sha256": "1181cd980f18ed6fe892218bbcbcbc63e4eb3fc9558e4aea6fe8e0bfa36d85a4",
+      "series": 54,
+      "samples": 77814
+    },
+    "orders_consumer.om": {
+      "sha256": "b9dea9d8b9587560dfb434ee6f45b4ac498fa66b0c65ad8e819bb59a699d445d",
+      "series": 66,
+      "samples": 91496
+    },
+    "payments_worker.om": {
+      "sha256": "4b5a92091a9b421b3fbf4ebc52b76ed9f416a0d8e1b1ce7fd9f74c591d6bbf0e",
+      "series": 80,
+      "samples": 115280
+    },
+    "postgres_db.om": {
+      "sha256": "a45d555b58b25c06f86ecf999118228b5a4dd4c5c2fe1e240284623a5c5de3a6",
+      "series": 29,
+      "samples": 41789
+    },
+    "search_frontend.om": {
+      "sha256": "30692fc601ad0637a3ccef131686168090eaa65b8a7ae911c240d2039a541176",
+      "series": 88,
+      "samples": 126808
+    }
+  }
+}

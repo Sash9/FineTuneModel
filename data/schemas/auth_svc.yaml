@@ -9,6 +9,7 @@ metrics:
       instance: ["auth-1:9000", "auth-2:9000"]
       method: [password, oauth, sso]
       result: [success, failure, locked]
+    sample: {rate: 2, weights: {method: [0.6, 0.3, 0.1], result: [0.9, 0.08, 0.02]}}
   - name: token_validation_duration_seconds
     type: summary
     help: Time to validate a session token, as precomputed client-side quantiles.
@@ -16,12 +17,14 @@ metrics:
     quantiles: [0.5, 0.9, 0.99]
     labels:
       instance: ["auth-1:9000", "auth-2:9000"]
+    sample: {rate: 20, median: 0.004, sigma: 0.5}
   - name: sessions_active
     type: gauge
     help: Number of live user sessions.
     unit: sessions
     labels:
       instance: ["auth-1:9000", "auth-2:9000"]
+    sample: {base: 1800}
   - name: errors_total
     type: counter
     help: Internal errors by type.
@@ -29,3 +32,9 @@ metrics:
     labels:
       instance: ["auth-1:9000", "auth-2:9000"]
       type: [db_timeout, ldap_unreachable, token_decode]
+    sample: {rate: 0.05}
+events:
+  - {kind: incident, match: {result: failure}, start: 3h, end: 3h30m, factor: 6}
+  - {kind: incident, match: {result: locked}, start: 3h, end: 3h30m, factor: 10}
+  - {kind: restart, match: {instance: "auth-1:9000"}, at: 4h12m}
+  - {kind: incident, metrics: [token_validation_duration_seconds], match: {instance: "auth-2:9000"}, start: 5h, end: 5h20m, factor: 4}

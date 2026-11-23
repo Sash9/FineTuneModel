@@ -9,18 +9,21 @@ metrics:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
       cpu: ["0", "1"]
       mode: [idle, user, system, iowait]
+    sample: {rate: 1, jitter: 0.05, modulate: false, weights: {instance: [1, 1, 1], cpu: [1, 1], mode: [0.62, 0.25, 0.09, 0.04]}}
   - name: node_memory_MemAvailable_bytes
     type: gauge
     help: Memory available for new processes.
     unit: bytes
     labels:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+    sample: {base: 6000000000, weights: {instance: [1, 0.5, 0.25]}}
   - name: node_memory_MemTotal_bytes
     type: gauge
     help: Total physical memory.
     unit: bytes
     labels:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
+    sample: {kind: constant, base: 16000000000, weights: {instance: [1, 2, 1]}}
   - name: node_filesystem_avail_bytes
     type: gauge
     help: Filesystem space available to non-root users.
@@ -28,6 +31,7 @@ metrics:
     labels:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
       mountpoint: [/, /var, /data]
+    sample: {base: 40000000000, trend: -0.04, weights: {mountpoint: [0.5, 0.3, 1.0]}}
   - name: node_filesystem_size_bytes
     type: gauge
     help: Filesystem size.
@@ -35,6 +39,7 @@ metrics:
     labels:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
       mountpoint: [/, /var, /data]
+    sample: {kind: constant, base: 100000000000, weights: {mountpoint: [1, 0.5, 4]}}
   - name: node_network_receive_bytes_total
     type: counter
     help: Bytes received per network device.
@@ -42,3 +47,7 @@ metrics:
     labels:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
       device: [eth0, eth1]
+    sample: {rate: 2000000, weights: {device: [1, 0.1]}}
+events:
+  - {kind: restart, match: {instance: "host-b:9100"}, at: 2h}
+  - {kind: incident, match: {instance: "host-c:9100", mode: iowait}, start: 1h, end: 1h45m, factor: 8}

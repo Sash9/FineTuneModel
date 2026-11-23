@@ -9,6 +9,7 @@ metrics:
       instance: ["payments-1", "payments-2"]
       job_type: [capture, refund, settle]
       outcome: [success, retry, failed]
+    sample: {rate: 1.5, weights: {job_type: [0.6, 0.1, 0.3], outcome: [0.94, 0.05, 0.01]}}
   - name: job_duration_seconds
     type: histogram
     help: Time taken to process one payment job.
@@ -17,6 +18,7 @@ metrics:
     labels:
       instance: ["payments-1", "payments-2"]
       job_type: [capture, refund, settle]
+    sample: {rate: 1.5, median: 1.8, sigma: 0.7, weights: {job_type: [0.6, 0.1, 0.3]}}
   - name: errors_total
     type: counter
     help: Errors raised while processing jobs, by type.
@@ -24,9 +26,17 @@ metrics:
     labels:
       instance: ["payments-1", "payments-2"]
       type: [gateway_timeout, card_declined, validation]
+    sample: {rate: 0.04, weights: {type: [0.3, 0.6, 0.1]}}
   - name: payments_last_success_timestamp_seconds
     type: gauge
     help: Unix time of the last successfully processed job.
     unit: seconds
     labels:
       instance: ["payments-1", "payments-2"]
+    sample: {kind: timestamp, interval: 30}
+events:
+  - {kind: restart, match: {instance: "payments-2"}, at: 1h50m}
+  - {kind: incident, match: {type: gateway_timeout}, start: 2h30m, end: 3h15m, factor: 10}
+  - {kind: incident, match: {outcome: retry}, start: 2h30m, end: 3h15m, factor: 5}
+  - {kind: incident, metrics: [job_duration_seconds], match: {job_type: capture}, start: 2h30m, end: 3h15m, factor: 2.5}
+  - {kind: incident, metrics: [payments_last_success_timestamp_seconds], match: {instance: "payments-2"}, start: 5h, end: 6h, factor: 0}

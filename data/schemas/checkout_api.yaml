@@ -10,6 +10,7 @@ metrics:
       method: [GET, POST]
       route: [/cart, /checkout, /orders]
       status: ["200", "400", "500", "503"]
+    sample: {rate: 4, weights: {method: [0.7, 0.3], route: [0.5, 0.35, 0.15], status: [0.93, 0.04, 0.02, 0.01]}}
   - name: http_request_duration_seconds
     type: histogram
     help: HTTP request latency.
@@ -19,18 +20,21 @@ metrics:
       instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
       method: [GET, POST]
       route: [/cart, /checkout, /orders]
+    sample: {rate: 4, median: 0.12, sigma: 0.6, weights: {method: [0.7, 0.3], route: [0.5, 0.35, 0.15]}}
   - name: active_connections
     type: gauge
     help: Currently open client connections.
     unit: connections
     labels:
       instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+    sample: {base: 120}
   - name: process_resident_memory_bytes
     type: gauge
     help: Resident memory size of the process.
     unit: bytes
     labels:
       instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
+    sample: {base: 350000000, trend: 0.03}
   - name: app_build_info
     type: info
     help: Build metadata of the running binary. Value is always 1.
@@ -38,3 +42,12 @@ metrics:
       instance: ["checkout-1:8080", "checkout-2:8080", "checkout-3:8080"]
       version: [v1.42.0, v1.43.0]
       commit: [a1b2c3d, e4f5a6b]
+    series:
+      - {instance: "checkout-1:8080", version: v1.43.0, commit: e4f5a6b}
+      - {instance: "checkout-2:8080", version: v1.43.0, commit: e4f5a6b}
+      - {instance: "checkout-3:8080", version: v1.42.0, commit: a1b2c3d}
+events:
+  - {kind: appear, match: {instance: "checkout-3:8080"}, at: 1h30m}
+  - {kind: restart, match: {instance: "checkout-2:8080"}, at: 2h37m}
+  - {kind: incident, match: {status: "500"}, start: 4h, end: 4h40m, factor: 8}
+  - {kind: incident, metrics: [http_request_duration_seconds], match: {route: /checkout}, start: 4h, end: 4h40m, factor: 3}

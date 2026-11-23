@@ -7,6 +7,7 @@ isolated Prometheus TSDB, so metric names may repeat across schemas.
 
 from __future__ import annotations
 
+import itertools
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,6 +38,22 @@ class Metric:
     unit: str | None = None
     buckets: tuple[float, ...] = ()
     quantiles: tuple[float, ...] = ()
+    # Explicit label combinations. Each entry fixes some labels; labels it
+    # leaves out are crossed with all their values. Empty means full product.
+    series: tuple[dict[str, str], ...] = ()
+    # Sample-data parameters for verifier/datagen.py. Not shown to models.
+    sample: dict = field(default_factory=dict, hash=False, compare=False)
+
+    def label_sets(self) -> list[dict[str, str]]:
+        """Every label combination that exists in the sample data."""
+        entries = self.series or ({},)
+        out = []
+        for entry in entries:
+            free = [label for label in self.labels if label not in entry]
+            for combo in itertools.product(*(self.labels[label] for label in free)):
+                labels = {**entry, **dict(zip(free, combo))}
+                out.append({label: labels[label] for label in self.labels})
+        return out
 
     def series_names(self) -> tuple[str, ...]:
         """Names of the series this metric produces in Prometheus."""
@@ -52,6 +69,8 @@ class Schema:
     name: str
     description: str
     metrics: tuple[Metric, ...] = field(default_factory=tuple)
+    # Sample-data events (restarts, incidents, ...). Not shown to models.
+    events: tuple[dict, ...] = field(default_factory=tuple, hash=False, compare=False)
 
     def metric(self, name: str) -> Metric:
         for m in self.metrics:
@@ -77,24 +96,25 @@ class Schema:
             unit = f", unit: {m.unit}" if m.unit else ""
             lines.append(f"- {m.name} ({m.type}{unit}): {m.help}")
             if m.type == "histogram":
-                bounds = ", ".join(_fmt_num(b) for b in m.buckets) + ", +Inf"
+                bounds = ", ".join(fmt_bound(b) for b in m.buckets) + ", +Inf"
                 lines.append(
                     f"  series: {m.name}_bucket (label le: {bounds}), {m.name}_sum, {m.name}_count"
                 )
             elif m.type == "summary":
-                qs = ", ".join(_fmt_num(q) for q in m.quantiles)
+                qs = ", ".join(fmt_bound(q) for q in m.quantiles)
                 lines.append(f"  series: {m.name} (label quantile: {qs}), {m.name}_sum, {m.name}_count")
             for label, values in m.labels.items():
                 lines.append(f"  {label}: {', '.join(values)}")
         return "\n".join(lines)
 
 
-def _fmt_num(x: float) -> str:
-    return str(int(x)) if float(x).is_integer() else str(x)
+def fmt_bound(x: float) -> str:
+    """Canonical `le`/`quantile` label value, as Prometheus 3 stores it ("1.0", "0.05")."""
+    return repr(float(x))
 
 
 def _parse_metric(raw: dict, where: str) -> Metric:
-    allowed = {"name", "type", "help", "unit", "labels", "buckets", "quantiles"}
+    allowed = {"name", "type", "help", "unit", "labels", "buckets", "quantiles", "series", "sample"}
     extra = set(raw) - allowed
     if extra:
         raise SchemaError(f"{where}: unknown keys {sorted(extra)}")
@@ -152,7 +172,21 @@ def _parse_metric(raw: dict, where: str) -> Metric:
     elif quantiles:
         raise SchemaError(f"{where}: only summaries have quantiles")
 
-    return Metric(name, mtype, raw["help"], labels, unit, buckets, quantiles)
+    series = []
+    for entry in raw.get("series") or ():
+        entry = {str(k): str(v) for k, v in entry.items()}
+        for label, value in entry.items():
+            if value not in labels.get(label, ()):
+                raise SchemaError(f"{where}: series entry {entry} uses unknown {label}={value}")
+        series.append(entry)
+    if len({tuple(sorted(e.items())) for e in series}) != len(series):
+        raise SchemaError(f"{where}: duplicate series entries")
+
+    sample = raw.get("sample") or {}
+    if not isinstance(sample, dict):
+        raise SchemaError(f"{where}: 'sample' must be a mapping")
+
+    return Metric(name, mtype, raw["help"], labels, unit, buckets, quantiles, tuple(series), sample)
 
 
 def load_schema(path: Path) -> Schema:
@@ -168,7 +202,10 @@ def load_schema(path: Path) -> Schema:
     if not metrics:
         raise SchemaError(f"{where}: no metrics")
 
-    schema = Schema(raw["name"], raw["description"], metrics)
+    events = tuple(raw.get("events") or ())
+    if not all(isinstance(e, dict) for e in events):
+        raise SchemaError(f"{where}: each event must be a mapping")
+    schema = Schema(raw["name"], raw["description"], metrics, events)
     names = [m.name for m in metrics]
     if len(set(names)) != len(names):
         raise SchemaError(f"{where}: duplicate metric names")

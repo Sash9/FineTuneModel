@@ -9,6 +9,7 @@ metrics:
       instance: ["search-1:8080", "search-2:8080"]
       route: [/search, /autocomplete, /health]
       status: ["200", "404", "500"]
+    sample: {rate: 15, weights: {route: [0.55, 0.4, 0.05], status: [0.97, 0.025, 0.005]}}
   - name: http_request_duration_seconds
     type: histogram
     help: HTTP request latency.
@@ -17,6 +18,7 @@ metrics:
     labels:
       instance: ["search-1:8080", "search-2:8080"]
       route: [/search, /autocomplete, /health]
+    sample: {rate: 15, median: 0.04, sigma: 0.6, weights: {route: [0.55, 0.4, 0.05]}}
   - name: cache_hits_total
     type: counter
     help: Result cache hits.
@@ -24,6 +26,7 @@ metrics:
     labels:
       instance: ["search-1:8080", "search-2:8080"]
       cache: [results, suggestions]
+    sample: {rate: 9, weights: {cache: [0.6, 0.4]}}
   - name: cache_misses_total
     type: counter
     help: Result cache misses.
@@ -31,9 +34,16 @@ metrics:
     labels:
       instance: ["search-1:8080", "search-2:8080"]
       cache: [results, suggestions]
+    sample: {rate: 3, weights: {cache: [0.6, 0.4]}}
   - name: process_resident_memory_bytes
     type: gauge
     help: Resident memory size of the process.
     unit: bytes
     labels:
       instance: ["search-1:8080", "search-2:8080"]
+    sample: {base: 800000000}
+events:
+  - {kind: restart, match: {instance: "search-1:8080"}, at: 3h20m}
+  - {kind: incident, metrics: [http_request_duration_seconds], match: {route: /search}, start: 5h, end: 5h30m, factor: 2.5}
+  - {kind: incident, metrics: [cache_misses_total], match: {}, start: 5h, end: 5h30m, factor: 3}
+  - {kind: incident, match: {status: "500"}, start: 5h, end: 5h30m, factor: 6}

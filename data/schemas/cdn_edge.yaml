@@ -9,12 +9,14 @@ metrics:
       pop: [fra, iad, sin, syd]
       cache_status: [hit, miss, bypass]
       status_class: [2xx, 3xx, 4xx, 5xx]
+    sample: {rate: 50, weights: {pop: [1, 1.4, 0.6, 0.3], cache_status: [0.85, 0.12, 0.03], status_class: [0.9, 0.05, 0.04, 0.01]}}
   - name: edge_sent_bytes_total
     type: counter
     help: Bytes sent to clients.
     unit: bytes
     labels:
       pop: [fra, iad, sin, syd]
+    sample: {rate: 3000000, weights: {pop: [1, 1.4, 0.6, 0.3]}}
   - name: origin_fetch_duration_seconds
     type: histogram
     help: Time to fetch an object from origin on a cache miss.
@@ -22,6 +24,7 @@ metrics:
     buckets: [0.05, 0.1, 0.2, 0.5, 1, 2]
     labels:
       pop: [fra, iad, sin, syd]
+    sample: {rate: 6, median: 0.18, sigma: 0.5, weights: {pop: [1, 1.4, 0.6, 0.3]}}
   - name: edge_tls_handshake_errors_total
     type: counter
     help: Failed TLS handshakes, by reason.
@@ -29,3 +32,8 @@ metrics:
     labels:
       pop: [fra, iad, sin, syd]
       reason: [protocol_version, bad_certificate, timeout]
+    sample: {rate: 0.02, weights: {reason: [0.5, 0.2, 0.3]}}
+events:
+  - {kind: appear, match: {pop: syd}, at: 1h}
+  - {kind: incident, match: {pop: sin, status_class: 5xx}, start: 2h, end: 2h30m, factor: 15}
+  - {kind: incident, metrics: [origin_fetch_duration_seconds], match: {pop: sin}, start: 2h, end: 2h30m, factor: 4}

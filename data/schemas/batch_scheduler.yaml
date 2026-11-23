@@ -8,12 +8,14 @@ metrics:
     labels:
       job_name: [export_orders, rebuild_index, send_digest, cleanup_tmp]
       result: [success, failure]
+    sample: {rate: 0.002, weights: {job_name: [1, 0.25, 0.5, 4], result: [0.95, 0.05]}}
   - name: batch_job_last_success_timestamp_seconds
     type: gauge
     help: Unix time of the job's last successful run.
     unit: seconds
     labels:
       job_name: [export_orders, rebuild_index, send_digest, cleanup_tmp]
+    sample: {kind: timestamp, interval: 600}
   - name: batch_job_duration_seconds
     type: summary
     help: Run time of a job, as precomputed client-side quantiles.
@@ -21,7 +23,14 @@ metrics:
     quantiles: [0.5, 0.95]
     labels:
       job_name: [export_orders, rebuild_index, send_digest, cleanup_tmp]
+    sample: {rate: 0.002, median: 120, sigma: 0.6, weights: {job_name: [1, 0.25, 0.5, 4]}}
   - name: scheduler_pending_jobs
     type: gauge
     help: Jobs waiting for a free worker slot.
     unit: jobs
+    sample: {base: 12}
+events:
+  - {kind: incident, metrics: [batch_job_last_success_timestamp_seconds], match: {job_name: send_digest}, start: 3h, end: 6h, factor: 0}
+  - {kind: incident, metrics: [batch_job_runs_total], match: {job_name: send_digest, result: success}, start: 3h, end: 6h, factor: 0}
+  - {kind: incident, metrics: [batch_job_runs_total], match: {job_name: send_digest, result: failure}, start: 3h, end: 6h, factor: 20}
+  - {kind: incident, metrics: [scheduler_pending_jobs], match: {}, start: 3h, end: 6h, factor: 2.5}

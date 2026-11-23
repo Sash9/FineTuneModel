@@ -5,26 +5,34 @@ metrics:
     type: gauge
     help: Working set memory of a container.
     unit: bytes
-    labels:
+    labels: &container_labels
       namespace: [shop, platform]
       pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
       container: [app, sidecar]
+    series: &containers
+      - {namespace: shop, pod: web-7d9f-abc, container: app}
+      - {namespace: shop, pod: web-7d9f-abc, container: sidecar}
+      - {namespace: shop, pod: web-7d9f-def, container: app}
+      - {namespace: shop, pod: web-7d9f-def, container: sidecar}
+      - {namespace: shop, pod: api-5c8b-ghi, container: app}
+      - {namespace: shop, pod: api-5c8b-ghi, container: sidecar}
+      - {namespace: platform, pod: ingress-6f4a-jkl, container: app}
+    sample: {base: 250000000, weights: {container: [1, 0.2]}}
   - name: kube_pod_container_resource_limits
     type: gauge
     help: Container resource limit, by resource (memory in bytes, cpu in cores).
     labels:
-      namespace: [shop, platform]
-      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
-      container: [app, sidecar]
+      <<: *container_labels
       resource: [memory, cpu]
+    series: *containers
+    sample: {kind: constant, base: 1, integer: false, weights: {resource: [536870912, 0.5], container: [1, 0.25]}}
   - name: kube_pod_container_status_restarts_total
     type: counter
     help: Number of container restarts.
     unit: restarts
-    labels:
-      namespace: [shop, platform]
-      pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
-      container: [app, sidecar]
+    labels: *container_labels
+    series: *containers
+    sample: {rate: 0.00005}
   - name: kube_pod_info
     type: info
     help: Pod metadata, including the node it runs on. Value is always 1.
@@ -32,9 +40,19 @@ metrics:
       namespace: [shop, platform]
       pod: [web-7d9f-abc, web-7d9f-def, api-5c8b-ghi, ingress-6f4a-jkl]
       node: [node-1, node-2]
+    series:
+      - {namespace: shop, pod: web-7d9f-abc, node: node-1}
+      - {namespace: shop, pod: web-7d9f-def, node: node-2}
+      - {namespace: shop, pod: api-5c8b-ghi, node: node-1}
+      - {namespace: platform, pod: ingress-6f4a-jkl, node: node-2}
   - name: node_cpu_utilization
     type: gauge
     help: Fraction of node CPU in use, from 0 to 1.
     unit: ratio
     labels:
       node: [node-1, node-2]
+    sample: {kind: ratio, base: 0.45, weights: {node: [1, 0.6]}}
+events:
+  - {kind: incident, metrics: [kube_pod_container_status_restarts_total], match: {pod: api-5c8b-ghi, container: app}, start: 3h, end: 4h, factor: 60}
+  - {kind: incident, metrics: [node_cpu_utilization], match: {node: node-1}, start: 3h, end: 4h, factor: 1.8}
+  - {kind: incident, metrics: [container_memory_working_set_bytes], match: {pod: web-7d9f-def, container: app}, start: 4h, end: 6h, factor: 1.8}

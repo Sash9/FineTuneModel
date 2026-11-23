@@ -7,6 +7,7 @@ metrics:
     unit: messages
     labels:
       queue: [orders.created, orders.paid, orders.shipped]
+    sample: {base: 40, weights: {queue: [1, 0.6, 0.3]}}
   - name: messages_consumed_total
     type: counter
     help: Messages consumed, by queue and outcome.
@@ -15,6 +16,7 @@ metrics:
       instance: ["consumer-1", "consumer-2", "consumer-3"]
       queue: [orders.created, orders.paid, orders.shipped]
       outcome: [ack, nack, dead_letter]
+    sample: {rate: 6, weights: {queue: [1, 0.6, 0.3], outcome: [0.97, 0.025, 0.005]}}
   - name: message_processing_duration_seconds
     type: histogram
     help: Time to process one message.
@@ -22,6 +24,7 @@ metrics:
     buckets: [0.01, 0.05, 0.1, 0.5, 1, 5]
     labels:
       queue: [orders.created, orders.paid, orders.shipped]
+    sample: {rate: 18, median: 0.06, sigma: 0.8, weights: {queue: [1, 0.6, 0.3]}}
   - name: consumer_lag_seconds
     type: gauge
     help: Age of the oldest unprocessed message per partition.
@@ -29,8 +32,15 @@ metrics:
     labels:
       queue: [orders.created, orders.paid, orders.shipped]
       partition: ["0", "1"]
+    sample: {base: 2, weights: {queue: [1, 0.6, 0.3]}}
   - name: consumer_up
     type: gauge
     help: 1 if the consumer instance is connected to the broker, else 0.
     labels:
       instance: ["consumer-1", "consumer-2", "consumer-3"]
+    sample: {kind: constant, base: 1}
+events:
+  - {kind: restart, match: {instance: "consumer-1"}, at: 2h10m}
+  - {kind: disappear, match: {instance: "consumer-3"}, at: 4h30m}
+  - {kind: incident, metrics: [queue_depth, consumer_lag_seconds], match: {queue: orders.paid}, start: 3h, end: 4h, factor: 5}
+  - {kind: incident, metrics: [consumer_up], match: {instance: "consumer-2"}, start: 3h, end: 3h20m, factor: 0}

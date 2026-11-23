@@ -64,7 +64,7 @@ def test_render_mentions_every_metric_and_label_value():
 
 def test_render_histogram_lists_inf_bucket():
     text = SCHEMAS["checkout_api"].render()
-    assert "http_request_duration_seconds_bucket (label le: 0.05, 0.1, 0.25, 0.5, 1, 2.5, +Inf)" in text
+    assert "http_request_duration_seconds_bucket (label le: 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, +Inf)" in text
 
 
 @pytest.mark.parametrize(
