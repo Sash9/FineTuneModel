@@ -1,0 +1,112 @@
+schema: cdn_edge
+items:
+  - id: cdn-001
+    question: Requests per second at each POP.
+    gold: sum by (pop) (rate(edge_requests_total[5m]))
+    tags: [rate, agg_by]
+  - id: cdn-002
+    question: Egress bandwidth per POP in Gbps.
+    gold: sum by (pop) (rate(edge_sent_bytes_total[5m])) * 8 / 1000000000
+    tags: [rate, agg_by]
+  - id: cdn-003
+    question: How many TLS handshakes failed in the last hour, by reason?
+    gold: sum by (reason) (increase(edge_tls_handshake_errors_total[1h]))
+    tags: [rate, agg_by]
+  - id: cdn-004
+    question: Requests that bypassed the cache in the last 30 minutes.
+    gold: sum(increase(edge_requests_total{cache_status="bypass"}[30m]))
+    tags: [rate]
+  - id: cdn-005
+    question: How many POPs are serving traffic?
+    gold: count(sum by (pop) (rate(edge_requests_total[5m])))
+    tags: [agg_by]
+  - id: cdn-006
+    question: Cache hit ratio per POP.
+    gold: sum by (pop) (rate(edge_requests_total{cache_status="hit"}[5m])) / sum by (pop) (rate(edge_requests_total[5m]))
+    tags: [ratio, agg_by]
+  - id: cdn-007
+    question: What's the overall 5xx ratio at the edge?
+    gold: sum(rate(edge_requests_total{status_class="5xx"}[5m])) / sum(rate(edge_requests_total[5m]))
+    tags: [ratio]
+  - id: cdn-008
+    question: Which POPs have a 5xx ratio above 3%?
+    gold: sum by (pop) (rate(edge_requests_total{status_class="5xx"}[5m])) / sum by (pop) (rate(edge_requests_total[5m])) > 0.03
+    tags: [ratio, agg_by]
+  - id: cdn-009
+    question: What share of origin fetches take longer than 500ms?
+    gold: 1 - sum(rate(origin_fetch_duration_seconds_bucket{le="0.5"}[5m])) / sum(rate(origin_fetch_duration_seconds_count[5m]))
+    tags: [ratio]
+  - id: cdn-010
+    question: p95 origin fetch time per POP.
+    gold: histogram_quantile(0.95, sum by (le, pop) (rate(origin_fetch_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile, agg_by]
+  - id: cdn-011
+    question: is origin slow from singapore?
+    gold: histogram_quantile(0.95, sum by (le) (rate(origin_fetch_duration_seconds_bucket{pop="sin"}[5m])))
+    tags: [histogram_quantile]
+  - id: cdn-012
+    question: Median origin fetch time across all POPs.
+    gold: histogram_quantile(0.5, sum by (le) (rate(origin_fetch_duration_seconds_bucket[5m])))
+    tags: [histogram_quantile]
+  - id: cdn-013
+    question: Top 2 POPs by request rate.
+    gold: topk(2, sum by (pop) (rate(edge_requests_total[5m])))
+    tags: [topk, agg_by]
+  - id: cdn-014
+    question: Which POP has the worst cache hit ratio?
+    gold: bottomk(1, sum by (pop) (rate(edge_requests_total{cache_status="hit"}[5m])) / sum by (pop) (rate(edge_requests_total[5m])))
+    tags: [topk, ratio]
+  - id: cdn-015
+    question: Rank POPs by bytes sent, most first.
+    gold: sort_desc(sum by (pop) (rate(edge_sent_bytes_total[5m])))
+    tags: [topk, agg_by]
+    ordered: true
+  - id: cdn-016
+    question: Traffic per POP now versus an hour ago, as a ratio.
+    gold: sum by (pop) (rate(edge_requests_total[5m])) / sum by (pop) (rate(edge_requests_total[5m] offset 1h))
+    tags: [offset, ratio, agg_by]
+  - id: cdn-017
+    question: Change in the edge 5xx rate compared with 2 hours ago.
+    gold: sum(rate(edge_requests_total{status_class="5xx"}[5m])) - sum(rate(edge_requests_total{status_class="5xx"}[5m] offset 2h))
+    tags: [offset]
+  - id: cdn-018
+    question: Peak overall 5xx ratio in the last hour.
+    gold: max_over_time((sum(rate(edge_requests_total{status_class="5xx"}[5m])) / sum(rate(edge_requests_total[5m])))[1h:1m])
+    tags: [subquery, ratio]
+  - id: cdn-019
+    question: Worst p95 origin fetch time from sin over the past 2 hours.
+    gold: max_over_time(histogram_quantile(0.95, sum by (le) (rate(origin_fetch_duration_seconds_bucket{pop="sin"}[5m])))[2h:1m])
+    tags: [subquery, histogram_quantile]
+  - id: cdn-020
+    question: Average overall cache hit ratio over the last 3 hours, at 5-minute steps.
+    gold: avg_over_time((sum(rate(edge_requests_total{cache_status="hit"}[5m])) / sum(rate(edge_requests_total[5m])))[3h:5m])
+    tags: [subquery, ratio]
+  - id: cdn-021
+    question: Was the syd POP missing 90 minutes ago? Return 1 if it had no data then.
+    gold: absent(edge_sent_bytes_total{pop="syd"} offset 90m)
+    tags: [absent_or, offset]
+  - id: cdn-022
+    question: Request rate per POP 90 minutes ago, using 0 for POPs that weren't serving yet.
+    gold: sum by (pop) (rate(edge_requests_total[5m] offset 90m)) or sum by (pop) (rate(edge_requests_total[5m])) * 0
+    tags: [absent_or, offset]
+  - id: cdn-023
+    question: Which POPs are serving traffic now but weren't 90 minutes ago?
+    gold: sum by (pop) (rate(edge_sent_bytes_total[5m])) unless sum by (pop) (rate(edge_sent_bytes_total[5m] offset 90m))
+    tags: [absent_or, offset]
+  - id: cdn-024
+    question: Which POPs served traffic but had no TLS timeouts in the last 5 minutes?
+    gold: sum by (pop) (rate(edge_requests_total[5m])) unless sum by (pop) (increase(edge_tls_handshake_errors_total{reason="timeout"}[5m])) > 0
+    tags: [absent_or, agg_by]
+  - id: cdn-025
+    question: Average bytes sent per request at each POP.
+    gold: sum by (pop) (rate(edge_sent_bytes_total[5m])) / on (pop) sum by (pop) (rate(edge_requests_total[5m]))
+    tags: [binary_on, ratio]
+  - id: cdn-026
+    question: Each cache status's share of its POP's requests.
+    gold: sum by (pop, cache_status) (rate(edge_requests_total[5m])) / on (pop) group_left () sum by (pop) (rate(edge_requests_total[5m]))
+    tags: [binary_on, ratio]
+  - id: cdn-027
+    question: Trend of the 5xx ratio at the sin POP.
+    gold: sum(rate(edge_requests_total{pop="sin", status_class="5xx"}[5m])) / sum(rate(edge_requests_total{pop="sin"}[5m]))
+    tags: [ratio]
+    range: true

@@ -1,0 +1,111 @@
+schema: k8s_cluster
+items:
+  - id: k8s-001
+    question: Working set memory of the app container in web-7d9f-abc.
+    gold: container_memory_working_set_bytes{pod="web-7d9f-abc", container="app"}
+    tags: [selector]
+  - id: k8s-002
+    question: Which node is each pod running on?
+    gold: kube_pod_info
+    tags: [selector]
+  - id: k8s-003
+    question: CPU utilisation of each node.
+    gold: node_cpu_utilization
+    tags: [selector]
+  - id: k8s-004
+    question: Which nodes are above 70% CPU?
+    gold: node_cpu_utilization > 0.7
+    tags: [selector]
+  - id: k8s-005
+    question: Memory used per namespace.
+    gold: sum by (namespace) (container_memory_working_set_bytes)
+    tags: [agg_by]
+  - id: k8s-006
+    question: Total memory used by each pod, all containers included.
+    gold: sum by (pod) (container_memory_working_set_bytes)
+    tags: [agg_by]
+  - id: k8s-007
+    question: CPU limit per pod, in cores.
+    gold: sum by (pod) (kube_pod_container_resource_limits{resource="cpu"})
+    tags: [agg_by]
+  - id: k8s-008
+    question: How many pods are scheduled on each node?
+    gold: count by (node) (kube_pod_info)
+    tags: [agg_by]
+  - id: k8s-009
+    question: Memory usage as a fraction of the memory limit, for every container.
+    gold: container_memory_working_set_bytes / on (namespace, pod, container) kube_pod_container_resource_limits{resource="memory"}
+    tags: [binary_on, ratio]
+  - id: k8s-010
+    question: Which containers are using more than 70% of their memory limit?
+    gold: container_memory_working_set_bytes / on (namespace, pod, container) kube_pod_container_resource_limits{resource="memory"} > 0.7
+    tags: [binary_on, ratio]
+  - id: k8s-011
+    question: Bytes of memory headroom left before each container hits its limit.
+    gold: kube_pod_container_resource_limits{resource="memory"} - on (namespace, pod, container) container_memory_working_set_bytes
+    tags: [binary_on]
+  - id: k8s-012
+    question: Memory used on each node, attributing containers to nodes via pod info.
+    gold: sum by (node) (container_memory_working_set_bytes * on (namespace, pod) group_left (node) kube_pod_info)
+    tags: [binary_on, agg_by]
+  - id: k8s-013
+    question: Container restarts in the last hour per node.
+    gold: sum by (node) (increase(kube_pod_container_status_restarts_total[1h]) * on (namespace, pod) group_left (node) kube_pod_info)
+    tags: [binary_on, rate]
+  - id: k8s-014
+    question: Container restarts in the last hour for each pod.
+    gold: sum by (pod) (increase(kube_pod_container_status_restarts_total[1h]))
+    tags: [rate, agg_by]
+  - id: k8s-015
+    question: Which containers restarted in the last 30 minutes?
+    gold: increase(kube_pod_container_status_restarts_total[30m]) > 0
+    tags: [rate]
+  - id: k8s-016
+    question: Which pods have restarted more than 3 times in the last 2 hours?
+    gold: sum by (pod) (increase(kube_pod_container_status_restarts_total[2h])) > 3
+    tags: [rate, agg_by]
+  - id: k8s-017
+    question: Top 3 containers by memory.
+    gold: topk(3, container_memory_working_set_bytes)
+    tags: [topk]
+  - id: k8s-018
+    question: Which namespace uses the most memory?
+    gold: topk(1, sum by (namespace) (container_memory_working_set_bytes))
+    tags: [topk, agg_by]
+  - id: k8s-019
+    question: Each namespace's share of total cluster memory use.
+    gold: sum by (namespace) (container_memory_working_set_bytes) / scalar(sum(container_memory_working_set_bytes))
+    tags: [ratio, agg_by]
+  - id: k8s-020
+    question: Peak CPU utilisation of each node over the last hour.
+    gold: max_over_time(node_cpu_utilization[1h])
+    tags: [over_time]
+  - id: k8s-021
+    question: How has node CPU utilisation changed compared with 30 minutes ago?
+    gold: node_cpu_utilization - node_cpu_utilization offset 30m
+    tags: [offset]
+  - id: k8s-022
+    question: Memory per namespace now versus an hour ago, as a ratio.
+    gold: sum by (namespace) (container_memory_working_set_bytes) / sum by (namespace) (container_memory_working_set_bytes offset 1h)
+    tags: [offset, ratio, agg_by]
+  - id: k8s-023
+    question: Highest memory-to-limit ratio the app container of web-7d9f-def reached in the last 2 hours.
+    gold: max_over_time((container_memory_working_set_bytes{pod="web-7d9f-def", container="app"} / on (namespace, pod, container) kube_pod_container_resource_limits{resource="memory"})[2h:1m])
+    tags: [subquery, binary_on]
+  - id: k8s-024
+    question: Average restart rate of the api pod over the last hour, using 15-minute rates sampled every 5 minutes.
+    gold: avg_over_time(sum(rate(kube_pod_container_status_restarts_total{pod="api-5c8b-ghi"}[15m]))[1h:5m])
+    tags: [subquery]
+  - id: k8s-025
+    question: Which pods don't have a sidecar container?
+    gold: kube_pod_info unless on (namespace, pod) container_memory_working_set_bytes{container="sidecar"}
+    tags: [absent_or, binary_on]
+  - id: k8s-026
+    question: Memory of containers that restarted at least once in the last hour.
+    gold: container_memory_working_set_bytes and on (namespace, pod, container) increase(kube_pod_container_status_restarts_total[1h]) > 0
+    tags: [absent_or, binary_on]
+  - id: k8s-027
+    question: Graph the memory of the app container in web-7d9f-def.
+    gold: container_memory_working_set_bytes{pod="web-7d9f-def", container="app"}
+    tags: [selector]
+    range: true

@@ -1,0 +1,95 @@
+schema: batch_scheduler
+items:
+  - id: batch-001
+    question: How many jobs are waiting for a worker right now?
+    gold: scheduler_pending_jobs
+    tags: [selector]
+  - id: batch-002
+    question: When did export_orders last succeed (Unix time)?
+    gold: batch_job_last_success_timestamp_seconds{job_name="export_orders"}
+    tags: [selector]
+  - id: batch-003
+    question: Minutes since each job last succeeded.
+    gold: (time() - batch_job_last_success_timestamp_seconds) / 60
+    tags: [selector]
+  - id: batch-004
+    question: Which jobs haven't succeeded in over an hour?
+    gold: time() - batch_job_last_success_timestamp_seconds > 3600
+    tags: [selector]
+  - id: batch-005
+    question: p95 run time of rebuild_index.
+    gold: batch_job_duration_seconds{job_name="rebuild_index", quantile="0.95"}
+    tags: [selector]
+  - id: batch-006
+    question: median runtime for every job
+    gold: batch_job_duration_seconds{quantile="0.5"}
+    tags: [selector]
+  - id: batch-007
+    question: Job runs in the last hour, by job and result.
+    gold: sum by (job_name, result) (increase(batch_job_runs_total[1h]))
+    tags: [rate, agg_by]
+  - id: batch-008
+    question: cleanup_tmp runs per hour
+    gold: sum(rate(batch_job_runs_total{job_name="cleanup_tmp"}[1h])) * 3600
+    tags: [rate]
+  - id: batch-009
+    question: Failure ratio of each job over the last hour.
+    gold: sum by (job_name) (increase(batch_job_runs_total{result="failure"}[1h])) / sum by (job_name) (increase(batch_job_runs_total[1h]))
+    tags: [ratio, agg_by]
+  - id: batch-010
+    question: Overall job success rate over the last 2 hours, as a percentage.
+    gold: 100 * sum(increase(batch_job_runs_total{result="success"}[2h])) / sum(increase(batch_job_runs_total[2h]))
+    tags: [ratio]
+  - id: batch-011
+    question: Average run time of each job over the last hour.
+    gold: sum by (job_name) (increase(batch_job_duration_seconds_sum[1h])) / sum by (job_name) (increase(batch_job_duration_seconds_count[1h]))
+    tags: [ratio, agg_by]
+  - id: batch-012
+    question: Which job ran most often in the last 2 hours?
+    gold: topk(1, sum by (job_name) (increase(batch_job_runs_total[2h])))
+    tags: [topk, agg_by]
+  - id: batch-013
+    question: Which 2 jobs ran most often in the last hour?
+    gold: topk(2, sum by (job_name) (increase(batch_job_runs_total[1h])))
+    tags: [topk, agg_by]
+  - id: batch-014
+    question: Change in pending jobs compared with an hour ago.
+    gold: scheduler_pending_jobs - scheduler_pending_jobs offset 1h
+    tags: [offset]
+  - id: batch-015
+    question: send_digest failures in the last hour minus failures in the hour before that.
+    gold: sum(increase(batch_job_runs_total{job_name="send_digest", result="failure"}[1h])) - sum(increase(batch_job_runs_total{job_name="send_digest", result="failure"}[1h] offset 1h))
+    tags: [offset]
+  - id: batch-016
+    question: Maximum number of pending jobs in the last 2 hours.
+    gold: max_over_time(scheduler_pending_jobs[2h])
+    tags: [over_time]
+  - id: batch-017
+    question: Peak job failure rate over the last 2 hours, using 30-minute rates at 5-minute resolution.
+    gold: max_over_time(sum(rate(batch_job_runs_total{result="failure"}[30m]))[2h:5m])
+    tags: [subquery]
+  - id: batch-018
+    question: Longest time any job went without a success at any point in the past hour, in seconds.
+    gold: max_over_time(max(time() - batch_job_last_success_timestamp_seconds)[1h:1m])
+    tags: [subquery, agg_by]
+  - id: batch-019
+    question: Which jobs ran in the last hour but never succeeded?
+    gold: (sum by (job_name) (increase(batch_job_runs_total[1h])) > 0) unless (sum by (job_name) (increase(batch_job_runs_total{result="success"}[1h])) > 0)
+    tags: [absent_or, agg_by]
+  - id: batch-020
+    question: Median run time of jobs that failed at least once in the last hour.
+    gold: batch_job_duration_seconds{quantile="0.5"} and on (job_name) sum by (job_name) (increase(batch_job_runs_total{result="failure"}[1h])) > 0
+    tags: [absent_or, binary_on]
+  - id: batch-021
+    question: Time since each job's last success, divided by its median run time.
+    gold: (time() - batch_job_last_success_timestamp_seconds) / on (job_name) batch_job_duration_seconds{quantile="0.5"}
+    tags: [binary_on, ratio]
+  - id: batch-022
+    question: Each job's share of all runs in the last hour.
+    gold: sum by (job_name) (increase(batch_job_runs_total[1h])) / ignoring (job_name) group_left () sum(increase(batch_job_runs_total[1h]))
+    tags: [binary_on, ratio]
+  - id: batch-023
+    question: Graph the number of pending jobs over the last few hours.
+    gold: scheduler_pending_jobs
+    tags: [selector]
+    range: true

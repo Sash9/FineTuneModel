@@ -17,7 +17,7 @@ metrics:
       - {namespace: shop, pod: api-5c8b-ghi, container: app}
       - {namespace: shop, pod: api-5c8b-ghi, container: sidecar}
       - {namespace: platform, pod: ingress-6f4a-jkl, container: app}
-    sample: {base: 250000000, weights: {container: [1, 0.2]}}
+    sample: {base: 220000000, jitter: 0.05, weights: {pod: [1, 1, 0.8, 0.6], container: [1, 0.2]}}
   - name: kube_pod_container_resource_limits
     type: gauge
     help: Container resource limit, by resource (memory in bytes, cpu in cores).
@@ -55,4 +55,4 @@ metrics:
 events:
   - {kind: incident, metrics: [kube_pod_container_status_restarts_total], match: {pod: api-5c8b-ghi, container: app}, start: 3h, end: 4h, factor: 60}
   - {kind: incident, metrics: [node_cpu_utilization], match: {node: node-1}, start: 3h, end: 4h, factor: 1.8}
-  - {kind: incident, metrics: [container_memory_working_set_bytes], match: {pod: web-7d9f-def, container: app}, start: 4h, end: 6h, factor: 1.8}
+  - {kind: incident, metrics: [container_memory_working_set_bytes], match: {pod: web-7d9f-def, container: app}, start: 4h, end: 6h, factor: 1.6}
