@@ -340,11 +340,11 @@ def generate(schema: Schema, seed: int = DEFAULT_SEED) -> dict[str, list[Series]
     return out
 
 
-def _fmt_value(x: float) -> str:
+def fmt_value(x: float) -> str:
     return str(int(x)) if float(x).is_integer() and abs(x) < 2**53 else repr(round(float(x), 9))
 
 
-def _fmt_labels(labels: dict[str, str]) -> str:
+def fmt_labels(labels: dict[str, str]) -> str:
     if not labels:
         return ""
     esc = lambda v: v.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
@@ -371,19 +371,19 @@ def to_openmetrics(schema: Schema, data: dict[str, list[Series]]) -> str:
             groups: dict[str, list[Series]] = {}
             for s in series:
                 base = {k: v for k, v in s.labels.items() if k not in ("le", "quantile")}
-                groups.setdefault(_fmt_labels(base), []).append(s)
+                groups.setdefault(fmt_labels(base), []).append(s)
             for members in groups.values():
-                rendered = [(m.name + _fmt_labels(m.labels), m.values) for m in members]
+                rendered = [(m.name + fmt_labels(m.labels), m.values) for m in members]
                 for i, t in enumerate(TIMES):
                     for head, values in rendered:
                         if not math.isnan(values[i]):
-                            lines.append(f"{head} {_fmt_value(values[i])} {t}")
+                            lines.append(f"{head} {fmt_value(values[i])} {t}")
         else:
             for s in series:
-                head = s.name + _fmt_labels(s.labels)
+                head = s.name + fmt_labels(s.labels)
                 for i, t in enumerate(TIMES):
                     if not math.isnan(s.values[i]):
-                        lines.append(f"{head} {_fmt_value(s.values[i])} {t}")
+                        lines.append(f"{head} {fmt_value(s.values[i])} {t}")
     lines.append("# EOF")
     return "\n".join(lines) + "\n"
 
