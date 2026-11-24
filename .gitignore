@@ -18,3 +18,9 @@ __pycache__/
 
 # Generated sample data (regenerate with `make data`; checksums in manifest.json)
 data/generated/*.om
+
+# Training sets (regenerate with `python -m train.make_sets`; checksums in manifest.json)
+train/data/*.jsonl
+# Downloaded training run outputs (adapters are large; selection summaries are committed)
+train/runs/*/step-*/
+train/runs/*.zip

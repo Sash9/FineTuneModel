@@ -1,0 +1,21 @@
+{
+  "prompt_hash": "9c12ad635fb34859",
+  "seed": 20261121,
+  "sets": {
+    "A": {
+      "n": 1000,
+      "patterns": 39,
+      "sha256": "1ad59442a3949ed025c3ea3e1c091469ab7845482b9c3a53b3a6a12292ed4776"
+    },
+    "B": {
+      "n": 4452,
+      "patterns": 41,
+      "sha256": "8c09142b086ecfcb7eb50ec92ae2cf0a4ec593e3b1b33dda4a61868398a711f6"
+    },
+    "C": {
+      "n": 4452,
+      "patterns": 41,
+      "sha256": "f423d05247630294818252189b06e503220c198ed9c9d7d9f959bcbf7609a2ea"
+    }
+  }
+}

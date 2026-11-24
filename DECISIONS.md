@@ -68,3 +68,21 @@ written to every output file's metadata.
 - **Known data issue:** the `nested_agg` pattern wording led to 80 examples
   (1.8%) using `max(...)` where the "highest → topk" convention implies
   `topk(1, ...)`. Kept and documented; checked in Phase 5 error analysis.
+
+## Fine-tuning setup (Phase 4, 2026-11-24)
+
+- **Training stack:** Hugging Face Transformers `Trainer` + PEFT QLoRA (bitsandbytes
+  4-bit nf4, fp16 compute) instead of Unsloth. Reason: the notebook can't be run on a
+  GPU before handing it over, and Unsloth's install/API changes often; the plain stack
+  is stable and was smoke-tested end to end on CPU with a tiny Qwen2 model. Cost:
+  roughly 2x slower than Unsloth.
+- **Config (identical for A, B, C):** r=16, alpha=32, dropout 0.05, all attention and
+  MLP projections, lr 2e-4, cosine schedule, 3% warmup, **2 epochs** (plan: 2–3; 2 to
+  fit free Colab sessions), batch 4 × grad-accum 4, max length 1024, seed 20261121.
+  Loss on the assistant turn only (prompt tokens masked).
+- **Sets:** A = 1,000 filtered (subset of B), B = 4,452 filtered (all), C = 4,452
+  unfiltered (size-matched to B). Checksums in `train/data/manifest.json`.
+- **Checkpoint selection:** dev accuracy at 25/50/75/100% of training, using greedy
+  answers from the 4-bit training model; highest dev accuracy wins, ties go to the
+  earlier step. Final test evaluation loads the chosen adapter on the fp16 base model
+  (the standard QLoRA deployment), so test-time and selection-time numerics differ slightly.
