@@ -1,0 +1,319 @@
+{
+ "nontrivial": [
+  {
+   "pattern": "absent_alert",
+   "query": "absent(jobs_processed_total{job_type=\"capture\"})",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent(payments_last_success_timestamp_seconds{instance=\"payments-1\"})",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent(jobs_processed_total{job_type=\"settle\",outcome=\"success\"})",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(payments_last_success_timestamp_seconds{instance=\"payments-2\"}[15m])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(jobs_processed_total{job_type=\"refund\",outcome=\"failed\",instance=\"payments-1\"}[30m])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(jobs_processed_total{job_type=\"capture\",outcome=\"retry\",instance=\"payments-2\"}[10m])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(payments_last_success_timestamp_seconds[5m])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent(errors_total{type=\"gateway_timeout\",instance=\"payments-1\"})",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(jobs_processed_total{job_type=\"settle\"}[1h])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "absent_alert",
+   "query": "absent_over_time(job_duration_seconds_count{job_type=\"capture\"}[20m])",
+   "why": "empty at every evaluation time"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{container=\"sidecar\"}[30m])) / sum(increase(kube_pod_container_status_restarts_total[30m]))",
+   "why": "every value is 0 or NaN"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"platform\"}[2h])) / sum(increase(kube_pod_container_status_restarts_total[2h]))",
+   "why": "every value is 0 or NaN"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{pod=\"web-7d9f-abc\"}[45m])) / sum(increase(kube_pod_container_status_restarts_total[45m]))",
+   "why": "every value is 0 or NaN"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"shop\"}[10m])) / sum(increase(kube_pod_container_status_restarts_total[10m]))",
+   "why": "every value is 0 or NaN"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"platform\",container=\"sidecar\"}[90m])) / sum(increase(kube_pod_container_status_restarts_total[90m]))",
+   "why": "empty at every evaluation time"
+  }
+ ],
+ "near_dup": [
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"shop\"}[1h])) / sum(increase(kube_pod_container_status_restarts_total[1h]))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "ignoring_match",
+   "query": "node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.1",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "ignoring_match",
+   "query": "sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) / (sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) + sum by (instance) (rate(cache_misses_total{cache=\"results\"}[5m])))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(app_build_info{version=\"v1.43.0\"})",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "ratio_threshold",
+   "query": "100 * sum by (method) (rate(auth_attempts_total{result=\"failure\"}[1h])) / sum by (method) (rate(auth_attempts_total[1h])) > 15",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "threshold_filter",
+   "query": "node_memory_MemAvailable_bytes < 4 * 1024 * 1024 * 1024",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "clamp_guard",
+   "query": "(sum by (route) (rate(http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum by (route) (rate(http_requests_total[5m])), 0.001)) > 0.05",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "bool_compare",
+   "query": "increase(kube_pod_container_status_restarts_total[1h]) > bool 3",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "sorted_listing",
+   "query": "sort(sum by (status) (rate(http_requests_total[5m])))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "agg_two_labels",
+   "query": "sum by (job_type, outcome) (rate(jobs_processed_total[5m]))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "offset_diff",
+   "query": "sum by (instance) (rate(http_requests_total[5m])) - sum by (instance) (rate(http_requests_total[5m] offset 1h))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "gauge_aggregate",
+   "query": "sum by (state) (pg_connections)",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "rate_total",
+   "query": "sum(rate(errors_total{type=\"gateway_timeout\"}[5m]))",
+   "why": "near a test question"
+  },
+  {
+   "pattern": "ratio_by_label",
+   "query": "sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) / (sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) + sum by (instance) (rate(cache_misses_total{cache=\"results\"}[5m])))",
+   "why": "near a test question"
+  }
+ ],
+ "skeleton": [
+  {
+   "pattern": "gauge_over_time",
+   "query": "avg_over_time(node_memory_MemAvailable_bytes{instance=\"host-b:9100\"}[2h])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "max_over_time(node_filesystem_size_bytes[1h])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "avg_over_time(node_memory_MemAvailable_bytes[10m])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "max_over_time(node_memory_MemTotal_bytes{instance=\"host-b:9100\"}[1h])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "avg_over_time(node_filesystem_size_bytes{mountpoint=\"/\"}[20m])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "sorted_listing",
+   "query": "sort_desc(sum by (instance) (rate(pg_queries_total[5m])))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "selector_filter",
+   "query": "cache_misses_total{cache=\"suggestions\"}",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "selector_filter",
+   "query": "process_resident_memory_bytes{instance=\"search-1:8080\"}",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "agg_two_labels",
+   "query": "sum by (namespace, pod) (increase(kube_pod_container_status_restarts_total[1h]))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "agg_two_labels",
+   "query": "sum by (namespace, container) (increase(kube_pod_container_status_restarts_total[2h]))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(rate(pg_queries_total{instance=\"pg-primary\",kind=\"select\"}[5m])) / sum(rate(pg_queries_total{instance=\"pg-primary\"}[5m]))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum(rate(pg_queries_total{kind=\"delete\"}[5m])) / sum(rate(pg_queries_total[5m]))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum by (instance) (increase(pg_queries_total{kind=\"insert\"}[2h])) / sum by (instance) (increase(pg_queries_total[2h]))",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "avg_over_time(consumer_lag_seconds{queue=\"orders.paid\"}[1h])",
+   "why": "test skeleton"
+  },
+  {
+   "pattern": "gauge_over_time",
+   "query": "max_over_time(queue_depth{queue=\"orders.created\"}[45m])",
+   "why": "test skeleton"
+  }
+ ],
+ "exact": [
+  {
+   "pattern": "set_unless_and",
+   "query": "node_cpu_utilization > 0.7",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "agg_one_label",
+   "query": "sum by (method) (rate(auth_attempts_total[5m]))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "agg_one_label",
+   "query": "sum by (type) (rate(errors_total[5m]))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "selector_filter",
+   "query": "sessions_active{instance=\"auth-2:9000\"}",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "outcome_ratio",
+   "query": "sum by (route) (rate(http_requests_total{status=~\"5..\"}[5m])) / sum by (route) (rate(http_requests_total[5m])) > 0.05",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "ratio_two_metrics",
+   "query": "sum by (queue) (rate(messages_consumed_total{outcome=\"nack\"}[5m])) / sum by (queue) (rate(messages_consumed_total[5m]))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "hq_by_label",
+   "query": "histogram_quantile(0.99, sum by (route, le) (rate(http_request_duration_seconds_bucket[5m])))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "avg_duration",
+   "query": "sum(rate(http_request_duration_seconds_sum[5m])) / sum(rate(http_request_duration_seconds_count[5m]))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "hq_overall",
+   "query": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count by (version) (app_build_info)",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "gauge_aggregate",
+   "query": "node_cpu_utilization",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "summary_quantile",
+   "query": "token_validation_duration_seconds{quantile=\"0.99\"}",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "summary_quantile",
+   "query": "token_validation_duration_seconds{quantile=\"0.99\"}",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "summary_quantile",
+   "query": "token_validation_duration_seconds{quantile=\"0.5\", instance=\"auth-1:9000\"}",
+   "why": "matches a test item"
+  },
+  {
+   "pattern": "ignoring_match",
+   "query": "sum by (instance) (rate(http_requests_total[5m])) * on (instance) group_left (version) app_build_info",
+   "why": "matches a test item"
+  }
+ ],
+ "schema": [
+  {
+   "pattern": "agg_without",
+   "query": "max without (job, instance) (queue_depth)",
+   "why": "unknown label job"
+  }
+ ],
+ "dedupe": [
+  {
+   "pattern": "agg_without",
+   "query": "sum without (instance, status) (rate(http_requests_total{status=~\"5..\"}[5m]))",
+   "why": "repeat"
+  }
+ ]
+}

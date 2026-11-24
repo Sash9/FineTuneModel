@@ -1,0 +1,7358 @@
+{
+ "batch_id": "msgbatch_015yv9UJFxpr7eP9r9L9qjsu",
+ "seed": 20261121,
+ "offset": 350,
+ "n": 350,
+ "specs": [
+  {
+   "custom_id": "gen-00350",
+   "schema": "search_frontend",
+   "pattern": "agg_one_label",
+   "styles": [
+    "verbose",
+    "verbose",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00351",
+   "schema": "search_frontend",
+   "pattern": "agg_without",
+   "styles": [
+    "imperative",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00352",
+   "schema": "search_frontend",
+   "pattern": "sorted_listing",
+   "styles": [
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00353",
+   "schema": "checkout_api",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "app_build_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00354",
+   "schema": "checkout_api",
+   "pattern": "absent_alert",
+   "styles": [
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "question",
+    "terse",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00355",
+   "schema": "postgres_db",
+   "pattern": "resets_changes",
+   "styles": [
+    "oncall",
+    "verbose",
+    "verbose",
+    "question",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00356",
+   "schema": "auth_svc",
+   "pattern": "share_of_group",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00357",
+   "schema": "node_exporter",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "oncall",
+    "terse",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "verbose",
+    "question",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_size_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00358",
+   "schema": "checkout_api",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "oncall",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "app_build_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00359",
+   "schema": "search_frontend",
+   "pattern": "rate_scaled",
+   "styles": [
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "imperative",
+    "verbose",
+    "question",
+    "verbose",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00360",
+   "schema": "orders_consumer",
+   "pattern": "trend_predict",
+   "styles": [
+    "verbose",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "imperative",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00361",
+   "schema": "k8s_cluster",
+   "pattern": "count_series",
+   "styles": [
+    "imperative",
+    "terse",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00362",
+   "schema": "k8s_cluster",
+   "pattern": "selector_filter",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "oncall",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00363",
+   "schema": "checkout_api",
+   "pattern": "hq_filtered",
+   "styles": [
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00364",
+   "schema": "auth_svc",
+   "pattern": "increase_window",
+   "styles": [
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00365",
+   "schema": "payments_worker",
+   "pattern": "ignoring_match",
+   "styles": [
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00366",
+   "schema": "search_frontend",
+   "pattern": "rate_total",
+   "styles": [
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00367",
+   "schema": "postgres_db",
+   "pattern": "bool_compare",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "imperative",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00368",
+   "schema": "payments_worker",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00369",
+   "schema": "orders_consumer",
+   "pattern": "hq_overall",
+   "styles": [
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00370",
+   "schema": "auth_svc",
+   "pattern": "clamp_guard",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00371",
+   "schema": "payments_worker",
+   "pattern": "hq_by_label",
+   "styles": [
+    "question",
+    "imperative",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00372",
+   "schema": "payments_worker",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00373",
+   "schema": "orders_consumer",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "imperative",
+    "question",
+    "verbose",
+    "verbose",
+    "terse",
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00374",
+   "schema": "postgres_db",
+   "pattern": "rate_total",
+   "styles": [
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00375",
+   "schema": "auth_svc",
+   "pattern": "sorted_listing",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00376",
+   "schema": "payments_worker",
+   "pattern": "count_series",
+   "styles": [
+    "imperative",
+    "question",
+    "verbose",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "oncall",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00377",
+   "schema": "node_exporter",
+   "pattern": "or_fallback",
+   "styles": [
+    "imperative",
+    "oncall",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "terse",
+    "question",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00378",
+   "schema": "orders_consumer",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00379",
+   "schema": "search_frontend",
+   "pattern": "threshold_filter",
+   "styles": [
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "question",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00380",
+   "schema": "orders_consumer",
+   "pattern": "ignoring_match",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "oncall",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00381",
+   "schema": "node_exporter",
+   "pattern": "absent_alert",
+   "styles": [
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00382",
+   "schema": "k8s_cluster",
+   "pattern": "trend_predict",
+   "styles": [
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00383",
+   "schema": "k8s_cluster",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00384",
+   "schema": "node_exporter",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "node_memory_MemAvailable_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00385",
+   "schema": "node_exporter",
+   "pattern": "rate_scaled",
+   "styles": [
+    "oncall",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "question",
+    "imperative",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00386",
+   "schema": "auth_svc",
+   "pattern": "resets_changes",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "question",
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00387",
+   "schema": "auth_svc",
+   "pattern": "irate_spike",
+   "styles": [
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00388",
+   "schema": "orders_consumer",
+   "pattern": "absent_alert",
+   "styles": [
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00389",
+   "schema": "checkout_api",
+   "pattern": "trend_predict",
+   "styles": [
+    "imperative",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00390",
+   "schema": "node_exporter",
+   "pattern": "ignoring_match",
+   "styles": [
+    "verbose",
+    "question",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00391",
+   "schema": "orders_consumer",
+   "pattern": "increase_window",
+   "styles": [
+    "question",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00392",
+   "schema": "orders_consumer",
+   "pattern": "rate_scaled",
+   "styles": [
+    "terse",
+    "oncall",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00393",
+   "schema": "payments_worker",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "terse",
+    "imperative",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00394",
+   "schema": "k8s_cluster",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "question",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00395",
+   "schema": "payments_worker",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "imperative",
+    "question",
+    "verbose",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00396",
+   "schema": "k8s_cluster",
+   "pattern": "irate_spike",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00397",
+   "schema": "k8s_cluster",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "imperative",
+    "question",
+    "question",
+    "verbose",
+    "terse",
+    "terse",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00398",
+   "schema": "k8s_cluster",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00399",
+   "schema": "auth_svc",
+   "pattern": "set_unless_and",
+   "styles": [
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00400",
+   "schema": "auth_svc",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00401",
+   "schema": "orders_consumer",
+   "pattern": "selector_filter",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00402",
+   "schema": "orders_consumer",
+   "pattern": "count_series",
+   "styles": [
+    "question",
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00403",
+   "schema": "node_exporter",
+   "pattern": "selector_filter",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "node_memory_MemTotal_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00404",
+   "schema": "orders_consumer",
+   "pattern": "irate_spike",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_up",
+    "message_processing_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00405",
+   "schema": "payments_worker",
+   "pattern": "avg_duration",
+   "styles": [
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00406",
+   "schema": "postgres_db",
+   "pattern": "absent_alert",
+   "styles": [
+    "verbose",
+    "terse",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "question",
+    "question",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00407",
+   "schema": "postgres_db",
+   "pattern": "offset_diff",
+   "styles": [
+    "oncall",
+    "terse",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00408",
+   "schema": "search_frontend",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00409",
+   "schema": "orders_consumer",
+   "pattern": "avg_duration",
+   "styles": [
+    "oncall",
+    "question",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "consumer_up",
+    "message_processing_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00410",
+   "schema": "orders_consumer",
+   "pattern": "percent_scaled",
+   "styles": [
+    "terse",
+    "oncall",
+    "question",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00411",
+   "schema": "node_exporter",
+   "pattern": "resets_changes",
+   "styles": [
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "node_memory_MemTotal_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00412",
+   "schema": "payments_worker",
+   "pattern": "irate_spike",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00413",
+   "schema": "checkout_api",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00414",
+   "schema": "node_exporter",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "terse",
+    "oncall",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00415",
+   "schema": "checkout_api",
+   "pattern": "set_unless_and",
+   "styles": [
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00416",
+   "schema": "node_exporter",
+   "pattern": "nested_agg",
+   "styles": [
+    "question",
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "node_filesystem_size_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00417",
+   "schema": "checkout_api",
+   "pattern": "irate_spike",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00418",
+   "schema": "checkout_api",
+   "pattern": "percent_scaled",
+   "styles": [
+    "question",
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00419",
+   "schema": "orders_consumer",
+   "pattern": "subquery_peak",
+   "styles": [
+    "oncall",
+    "question",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00420",
+   "schema": "node_exporter",
+   "pattern": "percent_scaled",
+   "styles": [
+    "oncall",
+    "imperative",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "terse",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00421",
+   "schema": "postgres_db",
+   "pattern": "subquery_average",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00422",
+   "schema": "node_exporter",
+   "pattern": "offset_diff",
+   "styles": [
+    "verbose",
+    "oncall",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative",
+    "terse",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00423",
+   "schema": "k8s_cluster",
+   "pattern": "bool_compare",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_info",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00424",
+   "schema": "payments_worker",
+   "pattern": "absent_alert",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00425",
+   "schema": "auth_svc",
+   "pattern": "absent_alert",
+   "styles": [
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00426",
+   "schema": "postgres_db",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "imperative",
+    "question",
+    "terse",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00427",
+   "schema": "search_frontend",
+   "pattern": "trend_predict",
+   "styles": [
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "terse"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00428",
+   "schema": "checkout_api",
+   "pattern": "increase_window",
+   "styles": [
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "active_connections",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00429",
+   "schema": "node_exporter",
+   "pattern": "clamp_guard",
+   "styles": [
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_size_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00430",
+   "schema": "auth_svc",
+   "pattern": "percent_scaled",
+   "styles": [
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00431",
+   "schema": "checkout_api",
+   "pattern": "offset_ratio",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00432",
+   "schema": "k8s_cluster",
+   "pattern": "increase_window",
+   "styles": [
+    "terse",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "question",
+    "oncall",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00433",
+   "schema": "payments_worker",
+   "pattern": "nested_agg",
+   "styles": [
+    "imperative",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00434",
+   "schema": "payments_worker",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00435",
+   "schema": "payments_worker",
+   "pattern": "trend_predict",
+   "styles": [
+    "imperative",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00436",
+   "schema": "auth_svc",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00437",
+   "schema": "payments_worker",
+   "pattern": "increase_window",
+   "styles": [
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00438",
+   "schema": "orders_consumer",
+   "pattern": "rate_total",
+   "styles": [
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00439",
+   "schema": "checkout_api",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00440",
+   "schema": "node_exporter",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "question",
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall",
+    "oncall",
+    "verbose",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00441",
+   "schema": "payments_worker",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00442",
+   "schema": "orders_consumer",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00443",
+   "schema": "auth_svc",
+   "pattern": "rate_scaled",
+   "styles": [
+    "verbose",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00444",
+   "schema": "payments_worker",
+   "pattern": "resets_changes",
+   "styles": [
+    "oncall",
+    "verbose",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "question",
+    "imperative",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00445",
+   "schema": "node_exporter",
+   "pattern": "subquery_average",
+   "styles": [
+    "terse",
+    "imperative",
+    "oncall",
+    "oncall",
+    "verbose",
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00446",
+   "schema": "k8s_cluster",
+   "pattern": "offset_ratio",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "verbose",
+    "oncall",
+    "oncall",
+    "question",
+    "question",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00447",
+   "schema": "checkout_api",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "imperative",
+    "imperative",
+    "verbose",
+    "verbose",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00448",
+   "schema": "auth_svc",
+   "pattern": "selector_filter",
+   "styles": [
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "imperative",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00449",
+   "schema": "checkout_api",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "verbose",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00450",
+   "schema": "checkout_api",
+   "pattern": "clamp_guard",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "active_connections",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00451",
+   "schema": "node_exporter",
+   "pattern": "increase_window",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00452",
+   "schema": "k8s_cluster",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "oncall",
+    "terse",
+    "verbose",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00453",
+   "schema": "search_frontend",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "verbose",
+    "question",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00454",
+   "schema": "k8s_cluster",
+   "pattern": "subquery_peak",
+   "styles": [
+    "imperative",
+    "verbose",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00455",
+   "schema": "search_frontend",
+   "pattern": "offset_ratio",
+   "styles": [
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "verbose",
+    "question",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00456",
+   "schema": "checkout_api",
+   "pattern": "count_series",
+   "styles": [
+    "oncall",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00457",
+   "schema": "auth_svc",
+   "pattern": "summary_quantile",
+   "styles": [
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00458",
+   "schema": "postgres_db",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00459",
+   "schema": "orders_consumer",
+   "pattern": "share_of_group",
+   "styles": [
+    "question",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00460",
+   "schema": "search_frontend",
+   "pattern": "increase_window",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "imperative",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00461",
+   "schema": "search_frontend",
+   "pattern": "absent_alert",
+   "styles": [
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "oncall",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00462",
+   "schema": "checkout_api",
+   "pattern": "bool_compare",
+   "styles": [
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00463",
+   "schema": "k8s_cluster",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00464",
+   "schema": "node_exporter",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "question",
+    "question",
+    "verbose",
+    "verbose",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_size_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00465",
+   "schema": "checkout_api",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00466",
+   "schema": "postgres_db",
+   "pattern": "rate_scaled",
+   "styles": [
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "imperative",
+    "question",
+    "question",
+    "terse",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00467",
+   "schema": "k8s_cluster",
+   "pattern": "rate_scaled",
+   "styles": [
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00468",
+   "schema": "k8s_cluster",
+   "pattern": "agg_without",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_resource_limits"
+   ]
+  },
+  {
+   "custom_id": "gen-00469",
+   "schema": "auth_svc",
+   "pattern": "count_series",
+   "styles": [
+    "question",
+    "terse",
+    "verbose",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00470",
+   "schema": "postgres_db",
+   "pattern": "trend_predict",
+   "styles": [
+    "terse",
+    "verbose",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "imperative",
+    "question",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00471",
+   "schema": "auth_svc",
+   "pattern": "bool_compare",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00472",
+   "schema": "checkout_api",
+   "pattern": "selector_filter",
+   "styles": [
+    "verbose",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "oncall",
+    "imperative",
+    "question",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00473",
+   "schema": "checkout_api",
+   "pattern": "nested_agg",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00474",
+   "schema": "node_exporter",
+   "pattern": "trend_predict",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00475",
+   "schema": "orders_consumer",
+   "pattern": "bucket_fraction",
+   "styles": [
+    "oncall",
+    "imperative",
+    "question",
+    "terse",
+    "imperative",
+    "question",
+    "terse",
+    "verbose",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00476",
+   "schema": "search_frontend",
+   "pattern": "subquery_peak",
+   "styles": [
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00477",
+   "schema": "payments_worker",
+   "pattern": "time_since",
+   "styles": [
+    "imperative",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00478",
+   "schema": "postgres_db",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "terse",
+    "question",
+    "imperative",
+    "question",
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00479",
+   "schema": "node_exporter",
+   "pattern": "count_series",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00480",
+   "schema": "postgres_db",
+   "pattern": "set_unless_and",
+   "styles": [
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00481",
+   "schema": "search_frontend",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "terse",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00482",
+   "schema": "payments_worker",
+   "pattern": "sorted_listing",
+   "styles": [
+    "oncall",
+    "verbose",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00483",
+   "schema": "payments_worker",
+   "pattern": "hq_overall",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "oncall",
+    "imperative",
+    "question",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00484",
+   "schema": "auth_svc",
+   "pattern": "subquery_peak",
+   "styles": [
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose",
+    "verbose",
+    "terse",
+    "oncall",
+    "question",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00485",
+   "schema": "auth_svc",
+   "pattern": "or_fallback",
+   "styles": [
+    "imperative",
+    "question",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "sessions_active",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00486",
+   "schema": "orders_consumer",
+   "pattern": "hq_by_label",
+   "styles": [
+    "question",
+    "verbose",
+    "oncall",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00487",
+   "schema": "payments_worker",
+   "pattern": "subquery_average",
+   "styles": [
+    "oncall",
+    "question",
+    "verbose",
+    "verbose",
+    "terse",
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00488",
+   "schema": "postgres_db",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "pg_replication_lag_seconds",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00489",
+   "schema": "payments_worker",
+   "pattern": "bool_compare",
+   "styles": [
+    "oncall",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "verbose",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "errors_total",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00490",
+   "schema": "node_exporter",
+   "pattern": "agg_one_label",
+   "styles": [
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "node_memory_MemTotal_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00491",
+   "schema": "auth_svc",
+   "pattern": "nested_agg",
+   "styles": [
+    "question",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "sessions_active",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00492",
+   "schema": "checkout_api",
+   "pattern": "sorted_listing",
+   "styles": [
+    "verbose",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "active_connections",
+    "app_build_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00493",
+   "schema": "auth_svc",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "sessions_active",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00494",
+   "schema": "node_exporter",
+   "pattern": "share_of_group",
+   "styles": [
+    "verbose",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "imperative",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_filesystem_size_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00495",
+   "schema": "search_frontend",
+   "pattern": "avg_duration",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00496",
+   "schema": "payments_worker",
+   "pattern": "bucket_fraction",
+   "styles": [
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00497",
+   "schema": "k8s_cluster",
+   "pattern": "set_unless_and",
+   "styles": [
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00498",
+   "schema": "auth_svc",
+   "pattern": "agg_without",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00499",
+   "schema": "k8s_cluster",
+   "pattern": "nested_agg",
+   "styles": [
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00500",
+   "schema": "checkout_api",
+   "pattern": "agg_without",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00501",
+   "schema": "checkout_api",
+   "pattern": "resets_changes",
+   "styles": [
+    "imperative",
+    "verbose",
+    "question",
+    "terse",
+    "terse",
+    "oncall",
+    "question",
+    "oncall",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00502",
+   "schema": "k8s_cluster",
+   "pattern": "or_fallback",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00503",
+   "schema": "orders_consumer",
+   "pattern": "threshold_filter",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "message_processing_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00504",
+   "schema": "payments_worker",
+   "pattern": "subquery_peak",
+   "styles": [
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00505",
+   "schema": "orders_consumer",
+   "pattern": "clamp_guard",
+   "styles": [
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00506",
+   "schema": "auth_svc",
+   "pattern": "rate_total",
+   "styles": [
+    "question",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00507",
+   "schema": "orders_consumer",
+   "pattern": "hq_filtered",
+   "styles": [
+    "oncall",
+    "oncall",
+    "imperative",
+    "question",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00508",
+   "schema": "search_frontend",
+   "pattern": "irate_spike",
+   "styles": [
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "question",
+    "terse",
+    "terse"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00509",
+   "schema": "auth_svc",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "terse",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00510",
+   "schema": "auth_svc",
+   "pattern": "agg_one_label",
+   "styles": [
+    "imperative",
+    "question",
+    "verbose",
+    "verbose",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00511",
+   "schema": "node_exporter",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_memory_MemAvailable_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00512",
+   "schema": "checkout_api",
+   "pattern": "hq_overall",
+   "styles": [
+    "terse",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00513",
+   "schema": "orders_consumer",
+   "pattern": "agg_without",
+   "styles": [
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00514",
+   "schema": "search_frontend",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00515",
+   "schema": "search_frontend",
+   "pattern": "hq_by_label",
+   "styles": [
+    "verbose",
+    "question",
+    "verbose",
+    "terse",
+    "terse",
+    "oncall",
+    "imperative",
+    "oncall",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00516",
+   "schema": "node_exporter",
+   "pattern": "irate_spike",
+   "styles": [
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "question",
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00517",
+   "schema": "k8s_cluster",
+   "pattern": "agg_one_label",
+   "styles": [
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "kube_pod_info",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00518",
+   "schema": "checkout_api",
+   "pattern": "rate_total",
+   "styles": [
+    "question",
+    "verbose",
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00519",
+   "schema": "search_frontend",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "imperative",
+    "question",
+    "imperative",
+    "terse",
+    "verbose",
+    "verbose",
+    "oncall",
+    "question",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00520",
+   "schema": "search_frontend",
+   "pattern": "count_series",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00521",
+   "schema": "k8s_cluster",
+   "pattern": "resets_changes",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "question",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00522",
+   "schema": "search_frontend",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "verbose",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00523",
+   "schema": "search_frontend",
+   "pattern": "nested_agg",
+   "styles": [
+    "question",
+    "verbose",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "terse"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00524",
+   "schema": "checkout_api",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "oncall",
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "terse",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "app_build_info",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00525",
+   "schema": "checkout_api",
+   "pattern": "share_of_group",
+   "styles": [
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00526",
+   "schema": "search_frontend",
+   "pattern": "or_fallback",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "terse",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00527",
+   "schema": "payments_worker",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "oncall",
+    "imperative",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00528",
+   "schema": "auth_svc",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "verbose",
+    "terse",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "sessions_active",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00529",
+   "schema": "payments_worker",
+   "pattern": "share_of_group",
+   "styles": [
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00530",
+   "schema": "search_frontend",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00531",
+   "schema": "checkout_api",
+   "pattern": "subquery_average",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00532",
+   "schema": "k8s_cluster",
+   "pattern": "clamp_guard",
+   "styles": [
+    "question",
+    "terse",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "imperative",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_resource_limits"
+   ]
+  },
+  {
+   "custom_id": "gen-00533",
+   "schema": "k8s_cluster",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "oncall",
+    "verbose",
+    "imperative",
+    "verbose",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00534",
+   "schema": "node_exporter",
+   "pattern": "set_unless_and",
+   "styles": [
+    "terse",
+    "imperative",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose",
+    "terse",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00535",
+   "schema": "postgres_db",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "pg_replication_lag_seconds",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00536",
+   "schema": "node_exporter",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_size_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00537",
+   "schema": "checkout_api",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "question",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00538",
+   "schema": "payments_worker",
+   "pattern": "offset_ratio",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00539",
+   "schema": "payments_worker",
+   "pattern": "threshold_filter",
+   "styles": [
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00540",
+   "schema": "postgres_db",
+   "pattern": "threshold_filter",
+   "styles": [
+    "oncall",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00541",
+   "schema": "postgres_db",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00542",
+   "schema": "postgres_db",
+   "pattern": "selector_filter",
+   "styles": [
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "pg_replication_lag_seconds",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00543",
+   "schema": "orders_consumer",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_up",
+    "message_processing_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00544",
+   "schema": "auth_svc",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00545",
+   "schema": "payments_worker",
+   "pattern": "percent_scaled",
+   "styles": [
+    "oncall",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "terse",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00546",
+   "schema": "checkout_api",
+   "pattern": "bucket_fraction",
+   "styles": [
+    "oncall",
+    "terse",
+    "terse",
+    "imperative",
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00547",
+   "schema": "checkout_api",
+   "pattern": "ignoring_match",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00548",
+   "schema": "search_frontend",
+   "pattern": "percent_scaled",
+   "styles": [
+    "oncall",
+    "question",
+    "question",
+    "terse",
+    "terse",
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00549",
+   "schema": "search_frontend",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "question",
+    "oncall",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00550",
+   "schema": "k8s_cluster",
+   "pattern": "threshold_filter",
+   "styles": [
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00551",
+   "schema": "k8s_cluster",
+   "pattern": "share_of_group",
+   "styles": [
+    "verbose",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00552",
+   "schema": "postgres_db",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "question",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00553",
+   "schema": "auth_svc",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative",
+    "verbose",
+    "terse",
+    "terse",
+    "question",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00554",
+   "schema": "payments_worker",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00555",
+   "schema": "orders_consumer",
+   "pattern": "agg_one_label",
+   "styles": [
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "terse",
+    "verbose",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00556",
+   "schema": "node_exporter",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00557",
+   "schema": "k8s_cluster",
+   "pattern": "sorted_listing",
+   "styles": [
+    "oncall",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00558",
+   "schema": "search_frontend",
+   "pattern": "hq_overall",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "oncall",
+    "terse",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00559",
+   "schema": "orders_consumer",
+   "pattern": "set_unless_and",
+   "styles": [
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00560",
+   "schema": "postgres_db",
+   "pattern": "percent_scaled",
+   "styles": [
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00561",
+   "schema": "search_frontend",
+   "pattern": "resets_changes",
+   "styles": [
+    "imperative",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00562",
+   "schema": "auth_svc",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "question",
+    "imperative",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00563",
+   "schema": "checkout_api",
+   "pattern": "subquery_peak",
+   "styles": [
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00564",
+   "schema": "k8s_cluster",
+   "pattern": "rate_total",
+   "styles": [
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00565",
+   "schema": "node_exporter",
+   "pattern": "agg_without",
+   "styles": [
+    "imperative",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_avail_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00566",
+   "schema": "auth_svc",
+   "pattern": "threshold_filter",
+   "styles": [
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00567",
+   "schema": "search_frontend",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question",
+    "question",
+    "terse",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00568",
+   "schema": "search_frontend",
+   "pattern": "clamp_guard",
+   "styles": [
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00569",
+   "schema": "postgres_db",
+   "pattern": "nested_agg",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00570",
+   "schema": "orders_consumer",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "verbose",
+    "question",
+    "verbose",
+    "question",
+    "terse",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00571",
+   "schema": "k8s_cluster",
+   "pattern": "info_join",
+   "styles": [
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "imperative",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00572",
+   "schema": "k8s_cluster",
+   "pattern": "ignoring_match",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00573",
+   "schema": "orders_consumer",
+   "pattern": "nested_agg",
+   "styles": [
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00574",
+   "schema": "orders_consumer",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00575",
+   "schema": "orders_consumer",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "oncall",
+    "oncall",
+    "question",
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "imperative",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "consumer_up",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00576",
+   "schema": "search_frontend",
+   "pattern": "clamp_guard",
+   "styles": [
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00577",
+   "schema": "auth_svc",
+   "pattern": "subquery_average",
+   "styles": [
+    "imperative",
+    "question",
+    "question",
+    "oncall",
+    "terse",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00578",
+   "schema": "checkout_api",
+   "pattern": "ignoring_match",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00579",
+   "schema": "postgres_db",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00580",
+   "schema": "checkout_api",
+   "pattern": "info_join",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "active_connections",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00581",
+   "schema": "search_frontend",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "terse",
+    "verbose",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00582",
+   "schema": "payments_worker",
+   "pattern": "hq_filtered",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00583",
+   "schema": "search_frontend",
+   "pattern": "share_of_group",
+   "styles": [
+    "question",
+    "imperative",
+    "oncall",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "terse",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00584",
+   "schema": "search_frontend",
+   "pattern": "subquery_peak",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00585",
+   "schema": "checkout_api",
+   "pattern": "increase_window",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00586",
+   "schema": "k8s_cluster",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "question",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "imperative",
+    "verbose",
+    "verbose",
+    "oncall"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00587",
+   "schema": "node_exporter",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_size_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00588",
+   "schema": "auth_svc",
+   "pattern": "sorted_listing",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "verbose",
+    "terse",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00589",
+   "schema": "auth_svc",
+   "pattern": "threshold_filter",
+   "styles": [
+    "terse",
+    "oncall",
+    "imperative",
+    "verbose",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00590",
+   "schema": "node_exporter",
+   "pattern": "increase_window",
+   "styles": [
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00591",
+   "schema": "postgres_db",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "terse",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00592",
+   "schema": "payments_worker",
+   "pattern": "rate_scaled",
+   "styles": [
+    "terse",
+    "question",
+    "terse",
+    "verbose",
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00593",
+   "schema": "auth_svc",
+   "pattern": "summary_quantile",
+   "styles": [
+    "verbose",
+    "oncall",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00594",
+   "schema": "orders_consumer",
+   "pattern": "hq_overall",
+   "styles": [
+    "imperative",
+    "verbose",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00595",
+   "schema": "orders_consumer",
+   "pattern": "sorted_listing",
+   "styles": [
+    "question",
+    "oncall",
+    "oncall",
+    "verbose",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "message_processing_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00596",
+   "schema": "orders_consumer",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00597",
+   "schema": "search_frontend",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "verbose",
+    "imperative",
+    "verbose",
+    "question",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00598",
+   "schema": "checkout_api",
+   "pattern": "clamp_guard",
+   "styles": [
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00599",
+   "schema": "orders_consumer",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "imperative",
+    "oncall",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "messages_consumed_total",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00600",
+   "schema": "k8s_cluster",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "imperative",
+    "imperative",
+    "question",
+    "question",
+    "terse",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00601",
+   "schema": "search_frontend",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00602",
+   "schema": "orders_consumer",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "imperative",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00603",
+   "schema": "k8s_cluster",
+   "pattern": "agg_one_label",
+   "styles": [
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "kube_pod_container_status_restarts_total",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00604",
+   "schema": "orders_consumer",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "messages_consumed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00605",
+   "schema": "checkout_api",
+   "pattern": "avg_duration",
+   "styles": [
+    "oncall",
+    "question",
+    "question",
+    "imperative",
+    "imperative",
+    "verbose",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00606",
+   "schema": "auth_svc",
+   "pattern": "nested_agg",
+   "styles": [
+    "oncall",
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00607",
+   "schema": "postgres_db",
+   "pattern": "rate_scaled",
+   "styles": [
+    "verbose",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00608",
+   "schema": "checkout_api",
+   "pattern": "hq_filtered",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00609",
+   "schema": "orders_consumer",
+   "pattern": "gauge_over_time",
+   "styles": [
+    "oncall",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "terse",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00610",
+   "schema": "search_frontend",
+   "pattern": "offset_ratio",
+   "styles": [
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00611",
+   "schema": "payments_worker",
+   "pattern": "count_series",
+   "styles": [
+    "question",
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "job_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00612",
+   "schema": "postgres_db",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00613",
+   "schema": "checkout_api",
+   "pattern": "sorted_listing",
+   "styles": [
+    "terse",
+    "imperative",
+    "question",
+    "question",
+    "oncall",
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00614",
+   "schema": "payments_worker",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "verbose",
+    "terse"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00615",
+   "schema": "node_exporter",
+   "pattern": "subquery_peak",
+   "styles": [
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose",
+    "terse",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_size_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00616",
+   "schema": "postgres_db",
+   "pattern": "count_series",
+   "styles": [
+    "question",
+    "oncall",
+    "verbose",
+    "oncall",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00617",
+   "schema": "node_exporter",
+   "pattern": "percent_scaled",
+   "styles": [
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "question",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "node_memory_MemAvailable_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00618",
+   "schema": "auth_svc",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "oncall",
+    "verbose",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "question",
+    "oncall",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00619",
+   "schema": "payments_worker",
+   "pattern": "ignoring_match",
+   "styles": [
+    "imperative",
+    "verbose",
+    "terse",
+    "question",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00620",
+   "schema": "node_exporter",
+   "pattern": "agg_one_label",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "terse",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00621",
+   "schema": "k8s_cluster",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_container_status_restarts_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00622",
+   "schema": "search_frontend",
+   "pattern": "bool_compare",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative",
+    "verbose",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00623",
+   "schema": "postgres_db",
+   "pattern": "rate_total",
+   "styles": [
+    "terse",
+    "imperative",
+    "verbose",
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00624",
+   "schema": "node_exporter",
+   "pattern": "threshold_filter",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_memory_MemTotal_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00625",
+   "schema": "postgres_db",
+   "pattern": "trend_predict",
+   "styles": [
+    "terse",
+    "oncall",
+    "question",
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00626",
+   "schema": "postgres_db",
+   "pattern": "set_unless_and",
+   "styles": [
+    "oncall",
+    "terse",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "pg_replication_lag_seconds",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00627",
+   "schema": "orders_consumer",
+   "pattern": "offset_ratio",
+   "styles": [
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "imperative",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00628",
+   "schema": "checkout_api",
+   "pattern": "hq_overall",
+   "styles": [
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00629",
+   "schema": "auth_svc",
+   "pattern": "resets_changes",
+   "styles": [
+    "question",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "imperative",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00630",
+   "schema": "orders_consumer",
+   "pattern": "subquery_average",
+   "styles": [
+    "terse",
+    "imperative",
+    "imperative",
+    "question",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00631",
+   "schema": "auth_svc",
+   "pattern": "selector_filter",
+   "styles": [
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00632",
+   "schema": "auth_svc",
+   "pattern": "trend_predict",
+   "styles": [
+    "verbose",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00633",
+   "schema": "auth_svc",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "terse",
+    "oncall",
+    "question",
+    "verbose"
+   ],
+   "focus": [
+    "sessions_active",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00634",
+   "schema": "node_exporter",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "oncall",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_size_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00635",
+   "schema": "search_frontend",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "oncall",
+    "question",
+    "question",
+    "oncall",
+    "verbose",
+    "verbose",
+    "terse",
+    "terse",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00636",
+   "schema": "checkout_api",
+   "pattern": "topk_bottomk",
+   "styles": [
+    "imperative",
+    "question",
+    "oncall",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00637",
+   "schema": "k8s_cluster",
+   "pattern": "nested_agg",
+   "styles": [
+    "oncall",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00638",
+   "schema": "node_exporter",
+   "pattern": "irate_spike",
+   "styles": [
+    "verbose",
+    "imperative",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "question",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00639",
+   "schema": "orders_consumer",
+   "pattern": "offset_diff",
+   "styles": [
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "question",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "messages_consumed_total",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00640",
+   "schema": "payments_worker",
+   "pattern": "subquery_average",
+   "styles": [
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative",
+    "question",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00641",
+   "schema": "postgres_db",
+   "pattern": "selector_filter",
+   "styles": [
+    "imperative",
+    "question",
+    "terse",
+    "oncall",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_max_connections"
+   ]
+  },
+  {
+   "custom_id": "gen-00642",
+   "schema": "checkout_api",
+   "pattern": "agg_one_label",
+   "styles": [
+    "oncall",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "active_connections",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00643",
+   "schema": "node_exporter",
+   "pattern": "bool_compare",
+   "styles": [
+    "verbose",
+    "verbose",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_avail_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00644",
+   "schema": "checkout_api",
+   "pattern": "bool_compare",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "verbose",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "active_connections",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00645",
+   "schema": "checkout_api",
+   "pattern": "threshold_filter",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "verbose",
+    "question",
+    "imperative",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00646",
+   "schema": "node_exporter",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_size_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00647",
+   "schema": "payments_worker",
+   "pattern": "offset_diff",
+   "styles": [
+    "question",
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "imperative",
+    "question",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "errors_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00648",
+   "schema": "node_exporter",
+   "pattern": "ratio_by_label",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "verbose",
+    "verbose",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "node_cpu_seconds_total",
+    "node_filesystem_avail_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00649",
+   "schema": "auth_svc",
+   "pattern": "clamp_guard",
+   "styles": [
+    "imperative",
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "oncall",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00650",
+   "schema": "postgres_db",
+   "pattern": "offset_ratio",
+   "styles": [
+    "oncall",
+    "oncall",
+    "verbose",
+    "question",
+    "imperative",
+    "question",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00651",
+   "schema": "checkout_api",
+   "pattern": "rate_total",
+   "styles": [
+    "verbose",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "app_build_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00652",
+   "schema": "payments_worker",
+   "pattern": "bool_compare",
+   "styles": [
+    "terse",
+    "verbose",
+    "verbose",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "errors_total",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00653",
+   "schema": "auth_svc",
+   "pattern": "agg_without",
+   "styles": [
+    "imperative",
+    "verbose",
+    "question",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00654",
+   "schema": "postgres_db",
+   "pattern": "offset_diff",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "terse",
+    "verbose",
+    "question",
+    "question"
+   ],
+   "focus": [
+    "pg_queries_total",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00655",
+   "schema": "search_frontend",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00656",
+   "schema": "node_exporter",
+   "pattern": "set_unless_and",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00657",
+   "schema": "k8s_cluster",
+   "pattern": "rate_total",
+   "styles": [
+    "oncall",
+    "verbose",
+    "terse",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_info",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00658",
+   "schema": "node_exporter",
+   "pattern": "count_series",
+   "styles": [
+    "verbose",
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "question",
+    "imperative",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00659",
+   "schema": "checkout_api",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "question",
+    "imperative",
+    "oncall",
+    "imperative",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00660",
+   "schema": "node_exporter",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "node_filesystem_avail_bytes",
+    "node_memory_MemAvailable_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00661",
+   "schema": "k8s_cluster",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "verbose",
+    "terse",
+    "imperative",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "oncall",
+    "oncall",
+    "terse"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00662",
+   "schema": "auth_svc",
+   "pattern": "ratio_two_metrics",
+   "styles": [
+    "question",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "verbose",
+    "oncall",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00663",
+   "schema": "k8s_cluster",
+   "pattern": "increase_window",
+   "styles": [
+    "oncall",
+    "verbose",
+    "question",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00664",
+   "schema": "checkout_api",
+   "pattern": "hq_by_label",
+   "styles": [
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00665",
+   "schema": "search_frontend",
+   "pattern": "sorted_listing",
+   "styles": [
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00666",
+   "schema": "orders_consumer",
+   "pattern": "avg_duration",
+   "styles": [
+    "terse",
+    "verbose",
+    "terse",
+    "oncall",
+    "question",
+    "oncall",
+    "imperative",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00667",
+   "schema": "search_frontend",
+   "pattern": "trend_predict",
+   "styles": [
+    "verbose",
+    "verbose",
+    "imperative",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "question",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00668",
+   "schema": "auth_svc",
+   "pattern": "increase_window",
+   "styles": [
+    "verbose",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00669",
+   "schema": "auth_svc",
+   "pattern": "share_of_group",
+   "styles": [
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "oncall",
+    "imperative",
+    "question",
+    "question",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "errors_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00670",
+   "schema": "checkout_api",
+   "pattern": "bucket_fraction",
+   "styles": [
+    "question",
+    "terse",
+    "imperative",
+    "verbose",
+    "terse",
+    "oncall",
+    "oncall",
+    "imperative",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "active_connections",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00671",
+   "schema": "orders_consumer",
+   "pattern": "share_of_group",
+   "styles": [
+    "verbose",
+    "question",
+    "question",
+    "verbose",
+    "imperative",
+    "terse",
+    "terse",
+    "imperative",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "consumer_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00672",
+   "schema": "postgres_db",
+   "pattern": "clamp_guard",
+   "styles": [
+    "question",
+    "terse",
+    "verbose",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_up"
+   ]
+  },
+  {
+   "custom_id": "gen-00673",
+   "schema": "k8s_cluster",
+   "pattern": "sorted_listing",
+   "styles": [
+    "oncall",
+    "terse",
+    "terse",
+    "question",
+    "question",
+    "verbose",
+    "verbose",
+    "imperative",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00674",
+   "schema": "postgres_db",
+   "pattern": "resets_changes",
+   "styles": [
+    "imperative",
+    "terse",
+    "question",
+    "oncall",
+    "imperative",
+    "oncall",
+    "question",
+    "terse",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00675",
+   "schema": "search_frontend",
+   "pattern": "hq_overall",
+   "styles": [
+    "terse",
+    "verbose",
+    "question",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "oncall",
+    "imperative",
+    "imperative"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00676",
+   "schema": "search_frontend",
+   "pattern": "ignoring_match",
+   "styles": [
+    "oncall",
+    "imperative",
+    "oncall",
+    "imperative",
+    "verbose",
+    "question",
+    "question",
+    "verbose",
+    "terse",
+    "terse"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00677",
+   "schema": "checkout_api",
+   "pattern": "irate_spike",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "terse",
+    "imperative",
+    "question",
+    "question",
+    "oncall",
+    "verbose"
+   ],
+   "focus": [
+    "app_build_info",
+    "http_requests_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00678",
+   "schema": "orders_consumer",
+   "pattern": "irate_spike",
+   "styles": [
+    "oncall",
+    "imperative",
+    "verbose",
+    "verbose",
+    "question",
+    "question",
+    "terse",
+    "terse",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "message_processing_duration_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00679",
+   "schema": "k8s_cluster",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "verbose",
+    "oncall",
+    "terse",
+    "imperative",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "question"
+   ],
+   "focus": [
+    "kube_pod_container_resource_limits",
+    "kube_pod_info"
+   ]
+  },
+  {
+   "custom_id": "gen-00680",
+   "schema": "search_frontend",
+   "pattern": "agg_one_label",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "oncall",
+    "oncall",
+    "imperative",
+    "question",
+    "verbose",
+    "terse",
+    "imperative"
+   ],
+   "focus": [
+    "http_requests_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00681",
+   "schema": "node_exporter",
+   "pattern": "agg_without",
+   "styles": [
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "verbose",
+    "question"
+   ],
+   "focus": [
+    "node_memory_MemTotal_bytes",
+    "node_network_receive_bytes_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00682",
+   "schema": "payments_worker",
+   "pattern": "hq_overall",
+   "styles": [
+    "verbose",
+    "oncall",
+    "terse",
+    "question",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "jobs_processed_total",
+    "payments_last_success_timestamp_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00683",
+   "schema": "k8s_cluster",
+   "pattern": "agg_two_labels",
+   "styles": [
+    "verbose",
+    "oncall",
+    "verbose",
+    "terse",
+    "question",
+    "imperative",
+    "oncall",
+    "terse",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "container_memory_working_set_bytes",
+    "node_cpu_utilization"
+   ]
+  },
+  {
+   "custom_id": "gen-00684",
+   "schema": "auth_svc",
+   "pattern": "offset_ratio",
+   "styles": [
+    "oncall",
+    "terse",
+    "question",
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "terse",
+    "imperative",
+    "oncall"
+   ],
+   "focus": [
+    "auth_attempts_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00685",
+   "schema": "search_frontend",
+   "pattern": "set_unless_and",
+   "styles": [
+    "verbose",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "question",
+    "imperative",
+    "verbose",
+    "terse",
+    "oncall"
+   ],
+   "focus": [
+    "cache_misses_total",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00686",
+   "schema": "payments_worker",
+   "pattern": "ratio_threshold",
+   "styles": [
+    "verbose",
+    "imperative",
+    "terse",
+    "question",
+    "terse",
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00687",
+   "schema": "node_exporter",
+   "pattern": "outcome_ratio",
+   "styles": [
+    "question",
+    "imperative",
+    "verbose",
+    "verbose",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "oncall",
+    "imperative"
+   ],
+   "focus": [
+    "node_memory_MemAvailable_bytes",
+    "node_memory_MemTotal_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00688",
+   "schema": "orders_consumer",
+   "pattern": "nested_agg",
+   "styles": [
+    "terse",
+    "verbose",
+    "oncall",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "question",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "consumer_lag_seconds",
+    "queue_depth"
+   ]
+  },
+  {
+   "custom_id": "gen-00689",
+   "schema": "checkout_api",
+   "pattern": "agg_without",
+   "styles": [
+    "verbose",
+    "question",
+    "terse",
+    "verbose",
+    "question",
+    "imperative",
+    "oncall",
+    "oncall",
+    "imperative",
+    "terse"
+   ],
+   "focus": [
+    "active_connections",
+    "http_request_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00690",
+   "schema": "payments_worker",
+   "pattern": "nested_agg",
+   "styles": [
+    "verbose",
+    "imperative",
+    "question",
+    "verbose",
+    "oncall",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "terse"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00691",
+   "schema": "search_frontend",
+   "pattern": "threshold_filter",
+   "styles": [
+    "imperative",
+    "imperative",
+    "terse",
+    "oncall",
+    "question",
+    "oncall",
+    "question",
+    "verbose",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00692",
+   "schema": "payments_worker",
+   "pattern": "selector_filter",
+   "styles": [
+    "terse",
+    "verbose",
+    "terse",
+    "question",
+    "oncall",
+    "oncall",
+    "verbose",
+    "imperative",
+    "imperative",
+    "question"
+   ],
+   "focus": [
+    "job_duration_seconds",
+    "jobs_processed_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00693",
+   "schema": "postgres_db",
+   "pattern": "irate_spike",
+   "styles": [
+    "verbose",
+    "imperative",
+    "oncall",
+    "terse",
+    "oncall",
+    "question",
+    "question",
+    "terse",
+    "verbose",
+    "imperative"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_replication_lag_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00694",
+   "schema": "postgres_db",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "oncall",
+    "verbose",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "terse",
+    "question",
+    "imperative",
+    "verbose"
+   ],
+   "focus": [
+    "pg_max_connections",
+    "pg_queries_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00695",
+   "schema": "search_frontend",
+   "pattern": "rate_scaled",
+   "styles": [
+    "terse",
+    "question",
+    "verbose",
+    "imperative",
+    "verbose",
+    "question",
+    "imperative",
+    "terse",
+    "oncall",
+    "oncall"
+   ],
+   "focus": [
+    "cache_hits_total",
+    "cache_misses_total"
+   ]
+  },
+  {
+   "custom_id": "gen-00696",
+   "schema": "auth_svc",
+   "pattern": "subquery_peak",
+   "styles": [
+    "imperative",
+    "question",
+    "question",
+    "oncall",
+    "imperative",
+    "terse",
+    "verbose",
+    "oncall",
+    "terse",
+    "verbose"
+   ],
+   "focus": [
+    "errors_total",
+    "token_validation_duration_seconds"
+   ]
+  },
+  {
+   "custom_id": "gen-00697",
+   "schema": "search_frontend",
+   "pattern": "absent_alert",
+   "styles": [
+    "verbose",
+    "imperative",
+    "oncall",
+    "verbose",
+    "terse",
+    "terse",
+    "question",
+    "oncall",
+    "question",
+    "imperative"
+   ],
+   "focus": [
+    "http_request_duration_seconds",
+    "process_resident_memory_bytes"
+   ]
+  },
+  {
+   "custom_id": "gen-00698",
+   "schema": "auth_svc",
+   "pattern": "gauge_aggregate",
+   "styles": [
+    "imperative",
+    "oncall",
+    "verbose",
+    "question",
+    "oncall",
+    "terse",
+    "imperative",
+    "verbose",
+    "terse",
+    "question"
+   ],
+   "focus": [
+    "errors_total",
+    "sessions_active"
+   ]
+  },
+  {
+   "custom_id": "gen-00699",
+   "schema": "postgres_db",
+   "pattern": "share_of_group",
+   "styles": [
+    "oncall",
+    "question",
+    "imperative",
+    "imperative",
+    "question",
+    "terse",
+    "terse",
+    "oncall",
+    "verbose",
+    "verbose"
+   ],
+   "focus": [
+    "pg_connections",
+    "pg_queries_total"
+   ]
+  }
+ ]
+}

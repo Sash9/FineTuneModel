@@ -5,3 +5,4 @@
 2026-11-23	teacher_dev_smoke + api key test	standard	4 requests	$0.0068
 2026-11-24	pilot	standard	16 requests	$0.1997
 2026-11-24	cache test	standard	2 requests	$0.0262
+2026-11-23	gen1	batch	350 requests	$1.6636
