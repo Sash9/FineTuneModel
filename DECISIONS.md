@@ -47,3 +47,24 @@ written to every output file's metadata.
   - Teacher dev accuracy: 85.0% (v1) → 88.3% (v1 answers, corrected data) → 93.3% (v2).
 - **Local small-model runs:** not practical on the 8 GB M3 (torch's MPS backend
   crashes on macOS 14; CPU is too slow). All small-model runs use the Colab notebook.
+
+## Training data generation (Phase 3, 2026-11-24)
+
+- **Volume:** 716 teacher requests × 10 examples = 7,154 raw examples (pilot 16
+  requests at standard price; 700 via the Message Batches API with prompt
+  caching). Plan target was 8–10k raw; sized to the $5 API budget. Total API
+  spend after Phase 3: see `results/api_spend.log`.
+- **Teacher settings for generation:** `claude-sonnet-5-5`, thinking off,
+  API-default sampling, structured JSON output.
+- **Optional self-consistency filter skipped** (it would roughly double the cost).
+- **Strict non-trivial filter kept:** `absent()` alerts on series that always
+  exist return empty everywhere and can't be verified, so they're dropped.
+  `absent_or` coverage is lower as a result.
+- **Decontamination is filter-only.** Test skeletons were never used to steer
+  generation. Consequence: the standard `histogram_quantile` forms are test
+  skeletons, so only 62 `histogram_quantile` training examples survive.
+- **Result:** 4,452 filtered examples (pools A and B; B uses all of them, short
+  of the planned 5k) and 5,312 unfiltered (pool C). Details in `results/data_funnel.md`.
+- **Known data issue:** the `nested_agg` pattern wording led to 80 examples
+  (1.8%) using `max(...)` where the "highest → topk" convention implies
+  `topk(1, ...)`. Kept and documented; checked in Phase 5 error analysis.

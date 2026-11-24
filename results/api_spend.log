@@ -6,3 +6,4 @@
 2026-11-24	pilot	standard	16 requests	$0.1997
 2026-11-24	cache test	standard	2 requests	$0.0262
 2026-11-23	gen1	batch	350 requests	$1.6636
+2026-11-23	gen2	batch	350 requests	$1.6169

@@ -146,6 +146,11 @@
    "pattern": "ratio_by_label",
    "query": "sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) / (sum by (instance) (rate(cache_hits_total{cache=\"results\"}[5m])) + sum by (instance) (rate(cache_misses_total{cache=\"results\"}[5m])))",
    "why": "near a test question"
+  },
+  {
+   "pattern": "sorted_listing",
+   "query": "sort(active_connections)",
+   "why": "near a test question"
   }
  ],
  "skeleton": [
@@ -307,13 +312,110 @@
    "pattern": "agg_without",
    "query": "max without (job, instance) (queue_depth)",
    "why": "unknown label job"
+  },
+  {
+   "pattern": "agg_without",
+   "query": "sum without (job) (node_memory_MemTotal_bytes)",
+   "why": "unknown label job"
+  },
+  {
+   "pattern": "agg_without",
+   "query": "sum without (job) (node_filesystem_avail_bytes)",
+   "why": "unknown label job"
+  },
+  {
+   "pattern": "agg_without",
+   "query": "sum without (job) (node_filesystem_size_bytes)",
+   "why": "unknown label job"
   }
  ],
  "dedupe": [
   {
-   "pattern": "agg_without",
-   "query": "sum without (instance, status) (rate(http_requests_total{status=~\"5..\"}[5m]))",
+   "pattern": "rate_total",
+   "query": "sum(rate(pg_queries_total{kind=\"select\"}[5m]))",
    "why": "repeat"
+  },
+  {
+   "pattern": "ratio_two_metrics",
+   "query": "sum by (pod) (container_memory_working_set_bytes) / sum by (pod) (kube_pod_container_resource_limits{resource=\"memory\"})",
+   "why": "repeat"
+  },
+  {
+   "pattern": "increase_window",
+   "query": "sum(increase(kube_pod_container_status_restarts_total[30m]))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "topk_bottomk",
+   "query": "topk(1, node_cpu_utilization)",
+   "why": "repeat"
+  },
+  {
+   "pattern": "rate_total",
+   "query": "sum(rate(http_requests_total[5m]))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "ratio_two_metrics",
+   "query": "node_filesystem_avail_bytes{mountpoint=\"/var\"} / node_filesystem_size_bytes{mountpoint=\"/var\"}",
+   "why": "repeat"
+  },
+  {
+   "pattern": "sorted_listing",
+   "query": "sort(sum by (queue) (queue_depth))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "nested_agg",
+   "query": "avg(sum by (instance) (sessions_active))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  },
+  {
+   "pattern": "count_series",
+   "query": "count(count by (type) (errors_total))",
+   "why": "repeat"
+  }
+ ],
+ "parse": [
+  {
+   "pattern": "irate_spike",
+   "query": "irate(node_cpu_seconds_total{instance=\"host-a:9100\", mode=\"user\"}[5m]) by (cpu)",
+   "why": "invalid parameter \"query\": 1:72: parse error: unexpected <by>"
+  },
+  {
+   "pattern": "ignoring_match",
+   "query": "(sum by (instance) (rate(http_request_duration_seconds_sum[10m])) / sum by (instance) (rate(http_request_duration_seconds_count[10m]))) / ignoring (instance) group_left (sum(rate(http_request_duration_seconds_sum[10m])) / sum(rate(http_request_duration_seconds_count[10m])))",
+   "why": "invalid parameter \"query\": 1:174: parse error: unexpected \"(\" in grouping opts, expected \",\" or \")\""
   }
  ]
 }
