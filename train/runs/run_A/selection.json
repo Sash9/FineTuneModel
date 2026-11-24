@@ -1,0 +1,39 @@
+{
+  "run": "A",
+  "chosen": "step-94",
+  "chosen_step": 94,
+  "steps": [
+    {
+      "step": 32,
+      "dir": "step-32",
+      "dev_correct": 11,
+      "dev_n": 60,
+      "dev_accuracy": 0.18333333333333332
+    },
+    {
+      "step": 63,
+      "dir": "step-63",
+      "dev_correct": 19,
+      "dev_n": 60,
+      "dev_accuracy": 0.31666666666666665
+    },
+    {
+      "step": 94,
+      "dir": "step-94",
+      "dev_correct": 26,
+      "dev_n": 60,
+      "dev_accuracy": 0.43333333333333335
+    },
+    {
+      "step": 126,
+      "dir": "step-126",
+      "dev_correct": 22,
+      "dev_n": 60,
+      "dev_accuracy": 0.36666666666666664
+    }
+  ],
+  "train_sha256": "1ad59442a3949ed025c3ea3e1c091469ab7845482b9c3a53b3a6a12292ed4776",
+  "hardware": "Tesla T4",
+  "wall_clock_s": 2256.1,
+  "rule": "highest dev accuracy; ties -> earlier step"
+}

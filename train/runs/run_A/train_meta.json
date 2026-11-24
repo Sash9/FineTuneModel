@@ -1,0 +1,167 @@
+{
+  "config": {
+    "alpha": 32,
+    "batch": 4,
+    "dropout": 0.05,
+    "epochs": 2,
+    "evals": 4,
+    "grad_accum": 4,
+    "lr": 0.0002,
+    "max_len": 1024,
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "r": 16,
+    "seed": 20261121,
+    "warmup_ratio": 0.03
+  },
+  "date": "2026-11-24",
+  "dev_prompt_hash": "9c12ad635fb34859",
+  "dropped_too_long": 5,
+  "eval_points": [
+    {
+      "dir": "step-32",
+      "epoch": 0.5140562248995983,
+      "gen_seconds": 55.7,
+      "step": 32
+    },
+    {
+      "dir": "step-63",
+      "epoch": 1.0,
+      "gen_seconds": 47.3,
+      "step": 63
+    },
+    {
+      "dir": "step-94",
+      "epoch": 1.497991967871486,
+      "gen_seconds": 47.3,
+      "step": 94
+    },
+    {
+      "dir": "step-126",
+      "epoch": 2.0,
+      "gen_seconds": 47.3,
+      "step": 126
+    }
+  ],
+  "final_train_loss": 0.13941138675288547,
+  "hardware": "Tesla T4",
+  "label": "run A",
+  "log_history": [
+    {
+      "epoch": 0.1606425702811245,
+      "grad_norm": 1.2746243476867676,
+      "learning_rate": 0.00019917226741361015,
+      "loss": 0.4902946472167969,
+      "step": 10
+    },
+    {
+      "epoch": 0.321285140562249,
+      "grad_norm": 0.6534461379051208,
+      "learning_rate": 0.00019263239682514952,
+      "loss": 0.2793241024017334,
+      "step": 20
+    },
+    {
+      "epoch": 0.4819277108433735,
+      "grad_norm": 0.5949357151985168,
+      "learning_rate": 0.00017998392447397197,
+      "loss": 0.1652127981185913,
+      "step": 30
+    },
+    {
+      "epoch": 0.642570281124498,
+      "grad_norm": 0.9545706510543823,
+      "learning_rate": 0.00016206094818274229,
+      "loss": 0.1637729287147522,
+      "step": 40
+    },
+    {
+      "epoch": 0.8032128514056225,
+      "grad_norm": 0.7069187164306641,
+      "learning_rate": 0.00014004539056512667,
+      "loss": 0.13934142589569093,
+      "step": 50
+    },
+    {
+      "epoch": 0.963855421686747,
+      "grad_norm": 0.4705196022987366,
+      "learning_rate": 0.0001153890576704062,
+      "loss": 0.12666778564453124,
+      "step": 60
+    },
+    {
+      "epoch": 1.1124497991967872,
+      "grad_norm": 0.4499927759170532,
+      "learning_rate": 8.971790028626395e-05,
+      "loss": 0.08306788802146911,
+      "step": 70
+    },
+    {
+      "epoch": 1.2730923694779117,
+      "grad_norm": 0.5132196545600891,
+      "learning_rate": 6.472479134509052e-05,
+      "loss": 0.07325345873832703,
+      "step": 80
+    },
+    {
+      "epoch": 1.4337349397590362,
+      "grad_norm": 0.41797369718551636,
+      "learning_rate": 4.205789017954364e-05,
+      "loss": 0.055720603466033934,
+      "step": 90
+    },
+    {
+      "epoch": 1.5943775100401605,
+      "grad_norm": 0.4450053870677948,
+      "learning_rate": 2.3211955396340002e-05,
+      "loss": 0.055058902502059935,
+      "step": 100
+    },
+    {
+      "epoch": 1.7550200803212852,
+      "grad_norm": 0.34247180819511414,
+      "learning_rate": 9.429773691952858e-06,
+      "loss": 0.050136274099349974,
+      "step": 110
+    },
+    {
+      "epoch": 1.9156626506024095,
+      "grad_norm": 0.4643781781196594,
+      "learning_rate": 1.6202048426483651e-06,
+      "loss": 0.041511175036430356,
+      "step": 120
+    },
+    {
+      "epoch": 2.0,
+      "step": 126,
+      "total_flos": 1.5043666107549696e+16,
+      "train_loss": 0.13941138675288547,
+      "train_runtime": 2255.6562,
+      "train_samples_per_second": 0.882,
+      "train_steps_per_second": 0.056
+    }
+  ],
+  "quantization": "4-bit nf4, double quant, fp16 compute",
+  "steps": 126,
+  "steps_per_epoch": 63,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "total_params": 1562179072,
+  "train_file": "train_A.jsonl",
+  "train_rows": 1000,
+  "train_runtime_s": 2255.6562,
+  "train_sha256": "1ad59442a3949ed025c3ea3e1c091469ab7845482b9c3a53b3a6a12292ed4776",
+  "trainable_params": 18464768,
+  "versions": {
+    "peft": "0.22.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "wall_clock_s": 2256.1
+}
