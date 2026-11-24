@@ -1,4 +1,4 @@
-.PHONY: setup prometheus data questions split phase1-check test
+.PHONY: setup prometheus data questions split phase1-check baseline-report test
 
 setup: prometheus
 	uv sync
@@ -20,3 +20,6 @@ split:
 
 phase1-check:
 	uv run python -m verifier.acceptance
+
+baseline-report:
+	uv run python -m eval.report baseline

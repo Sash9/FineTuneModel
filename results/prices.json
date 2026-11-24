@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-24",
+  "api": {
+    "claude-sonnet-5-5": {
+      "input_usd_per_mtok": 2.0,
+      "output_usd_per_mtok": 10.0,
+      "source": "Anthropic list price (standard API, not Batch)"
+    }
+  },
+  "gpu": {
+    "Tesla T4": {
+      "usd_per_hour": 0.35,
+      "source": "Google Cloud Compute Engine on-demand GPU price, 1x T4, us-central1, GPU only (host VM not included)",
+      "url": "https://cloud.google.com/products/compute/gpus-pricing"
+    }
+  }
+}
