@@ -1,0 +1,23 @@
+{
+  "adapter": null,
+  "backend": "hf",
+  "date": "2026-11-24",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "hardware": "Tesla T4",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n": 60,
+  "prompt_hash": "9c12ad635fb34859",
+  "run": "base_dev",
+  "settings": {
+    "batch_size": 1,
+    "decoding": "greedy",
+    "max_new_tokens": 256
+  },
+  "split": "dev",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "wall_clock_s": 75.56
+}

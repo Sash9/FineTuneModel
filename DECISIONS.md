@@ -28,3 +28,22 @@ written to every output file's metadata.
 - Before sealing, item `batch-013` was replaced: its `topk(2)` over integer run
   counts tied at one evaluation time, so the gold answer was ambiguous (caught
   by the promtool cross-check). The checker now rejects `topk`/`bottomk` ties.
+
+## Teacher settings and dev tuning (Phase 2, 2026-11-23)
+
+- **Teacher sampling:** Sonnet 5.5 rejects non-default `temperature`, so the
+  teacher runs at API-default sampling rather than temperature 0. Its runs are
+  not bit-for-bit repeatable; every raw output is saved in `results/predictions/`.
+  The small models still decode greedily.
+- **Teacher thinking:** off (`thinking: {type: "between_tools"}`), for cost and
+  to match how Phase 3 training data is generated.
+- **Dev-only tuning** (prompt `v1` → `v2`), test set untouched:
+  - Data: CPU-mode counters now sum to exactly one CPU-second per second
+    (`sum_over: mode`), and a restarted counter keeps the work done since the
+    restart within that scrape. Both match real exporters; before, a correct
+    `idle / total` formula disagreed with `avg(rate(idle))` and scored wrong.
+  - Conventions: clarified "per X" when series are already one per X, "which/any
+    X with a condition", "error rate", and "<event> rate".
+  - Teacher dev accuracy: 85.0% (v1) → 88.3% (v1 answers, corrected data) → 93.3% (v2).
+- **Local small-model runs:** not practical on the 8 GB M3 (torch's MPS backend
+  crashes on macOS 14; CPU is too slow). All small-model runs use the Colab notebook.

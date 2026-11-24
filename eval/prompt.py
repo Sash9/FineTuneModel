@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONVENTIONS_PATH = ROOT / "data" / "questions" / "CONVENTIONS.md"
 FROZEN_PATH = Path(__file__).resolve().parent / "FROZEN"
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 SYSTEM = (
     "You are an expert in Prometheus monitoring. You translate questions about a "

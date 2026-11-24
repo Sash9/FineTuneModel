@@ -45,7 +45,7 @@ ZIPF_EXPONENT = 0.8
 GAUGE_KINDS = ("walk", "ratio", "constant", "timestamp")
 EVENT_KINDS = ("restart", "appear", "disappear", "incident")
 SAMPLE_KEYS = {
-    "counter": {"rate", "weights", "jitter", "modulate", "integer"},
+    "counter": {"rate", "weights", "jitter", "modulate", "integer", "sum_over"},
     "histogram": {"rate", "median", "sigma", "weights", "jitter", "modulate"},
     "summary": {"rate", "median", "sigma", "weights", "jitter", "modulate"},
     "gauge": {"kind", "base", "trend", "weights", "jitter", "modulate", "integer", "interval", "max"},
@@ -139,6 +139,8 @@ def _check_sample(metric: Metric) -> dict:
     for label, weights in (sample.get("weights") or {}).items():
         if label not in metric.labels or len(weights) != len(metric.labels[label]):
             raise DataGenError(f"{metric.name}: weights for '{label}' must match its values")
+    if "sum_over" in sample and (sample["sum_over"] not in metric.labels or sample.get("integer")):
+        raise DataGenError(f"{metric.name}: sum_over must name a label, and the counter must not be integer")
     if metric.type == "gauge" and sample.get("kind", "walk") not in GAUGE_KINDS:
         raise DataGenError(f"{metric.name}: gauge kind must be one of {GAUGE_KINDS}")
     return sample
@@ -175,7 +177,12 @@ def _active(events: list[Event], metric: str, labels: dict[str, str]) -> np.ndar
 
 
 def _accumulate(inc: np.ndarray, start: float, resets: list[int], active: np.ndarray) -> np.ndarray:
-    """Cumulative counter from per-step increments. Resets and late starts begin at 0."""
+    """Cumulative counter from per-step increments.
+
+    A series that appears late starts at 0. After a restart the counter starts
+    from 0 but already holds the work done since the restart within that scrape
+    interval, as a real restarted process would, so rate() loses nothing.
+    """
     first = int(np.argmax(active))
     if first > 0:
         start = 0.0
@@ -183,7 +190,8 @@ def _accumulate(inc: np.ndarray, start: float, resets: list[int], active: np.nda
     out = np.full(N_STEPS, np.nan)
     for i, (a, b) in enumerate(zip(bounds, bounds[1:])):
         seg = inc[a:b].astype(float).copy()
-        seg[0] = 0.0
+        if i == 0:
+            seg[0] = 0.0  # first sample of the series is its starting value
         out[a:b] = (start if i == 0 else 0.0) + np.cumsum(seg)
     out[~active] = np.nan
     return out
@@ -209,6 +217,37 @@ def _gen_counter(metric, labels, ctx) -> list[Series]:
     start = s.get("rate", 1.0) * w * rng.uniform(3600, 86400)
     values = _accumulate(inc, math.floor(start) if integer else start, ctx["resets"], ctx["active"])
     return [Series(metric.name, labels, values)]
+
+
+def _gen_counter_shares(metric, label_sets: list[dict], ctxs: list[dict]) -> list[Series]:
+    """Counters whose rates across `sum_over` always add up to `rate` (e.g. CPU seconds per mode).
+
+    Real node_exporter guarantees this: each CPU spends exactly one second per
+    second across its modes, so `avg(rate(idle))` and `idle / total` agree.
+    Each series gets a raw share as usual (weights, jitter, incidents), then
+    shares are normalized within each group at every step.
+    """
+    s = metric.sample
+    over, total = s["sum_over"], s.get("rate", 1.0)
+    groups: dict[tuple, list[int]] = {}
+    for i, labels in enumerate(label_sets):
+        groups.setdefault(tuple((k, v) for k, v in labels.items() if k != over), []).append(i)
+    out: list[Series | None] = [None] * len(label_sets)
+    for members in groups.values():
+        raw = []
+        for i in members:
+            rng, ctx = ctxs[i]["rng"], ctxs[i]
+            w = _weight(metric, label_sets[i], uneven=True) * rng.lognormal(0.0, s.get("jitter", 0.15))
+            raw.append(w * _modulation(metric, ctx["phase"], rng) * ctx["factor"])
+        raw = np.stack(raw)
+        shares = raw / raw.sum(axis=0)
+        uptime = ctxs[members[0]]["rng"].uniform(3600, 86400)
+        for row, i in enumerate(members):
+            inc = total * shares[row] * STEP
+            start = total * shares[row].mean() * uptime
+            values = _accumulate(inc, start, ctxs[i]["resets"], ctxs[i]["active"])
+            out[i] = Series(metric.name, label_sets[i], values)
+    return out
 
 
 def _gen_histogram(metric, labels, ctx) -> list[Series]:
@@ -325,16 +364,21 @@ def generate(schema: Schema, seed: int = DEFAULT_SEED) -> dict[str, list[Series]
     out = {}
     for metric in schema.metrics:
         _check_sample(metric)
-        series = []
-        for labels in metric.label_sets():
+        label_sets, ctxs = metric.label_sets(), []
+        for labels in label_sets:
             key = ",".join(f"{k}={v}" for k, v in labels.items())
-            ctx = {
+            ctxs.append({
                 "rng": _rng(seed, schema.name, metric.name, key),
                 "phase": phase,
                 "factor": _incident_factor(events, metric.name, labels),
                 "active": _active(events, metric.name, labels),
                 "resets": [e.at for e in events if e.kind == "restart" and e.applies(metric.name, labels)],
-            }
+            })
+        if metric.type == "counter" and "sum_over" in metric.sample:
+            out[metric.name] = _gen_counter_shares(metric, label_sets, ctxs)
+            continue
+        series = []
+        for labels, ctx in zip(label_sets, ctxs):
             series.extend(GENERATORS[metric.type](metric, labels, ctx))
         out[metric.name] = series
     return out

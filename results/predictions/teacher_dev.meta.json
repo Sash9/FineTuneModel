@@ -1,0 +1,29 @@
+{
+  "backend": "anthropic",
+  "concurrency": 4,
+  "cost_usd": 0.163946,
+  "date": "2026-11-24",
+  "errors": 0,
+  "git_commit": "ef4ab97-dirty",
+  "model": "claude-sonnet-5-5",
+  "n": 60,
+  "price_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "prompt_hash": "9c12ad635fb34859",
+  "purpose": null,
+  "run": "teacher_dev",
+  "settings": {
+    "max_tokens": 1024,
+    "sampling": "API default",
+    "thinking": {
+      "type": "between_tools"
+    }
+  },
+  "split": "dev",
+  "tokens": {
+    "input": 68798,
+    "output": 2635
+  }
+}

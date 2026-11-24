@@ -36,6 +36,7 @@ Only `name`, `description`, and each metric's `name`, `type`, `help`, `unit`,
 | `modulate` | all | `false` disables the shared 4-hour traffic wave. |
 | `integer` | counter, gauge | Round values (default: true unless the unit is seconds/ratio or missing). |
 | `max` | gauge | Upper clip. |
+| `sum_over` | counter | Label whose series' rates always add up to `rate` (e.g. CPU `mode`: one CPU-second per second). |
 
 ## `events`
 

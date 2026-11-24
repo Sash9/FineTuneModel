@@ -9,7 +9,7 @@ metrics:
       instance: ["host-a:9100", "host-b:9100", "host-c:9100"]
       cpu: ["0", "1"]
       mode: [idle, user, system, iowait]
-    sample: {rate: 1, jitter: 0.05, modulate: false, weights: {instance: [1, 1, 1], cpu: [1, 1], mode: [0.62, 0.25, 0.09, 0.04]}}
+    sample: {rate: 1, sum_over: mode, jitter: 0.05, weights: {instance: [1, 1, 1], cpu: [1, 1], mode: [0.62, 0.25, 0.09, 0.04]}}
   - name: node_memory_MemAvailable_bytes
     type: gauge
     help: Memory available for new processes.

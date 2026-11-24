@@ -1,0 +1,29 @@
+{
+  "backend": "anthropic",
+  "concurrency": 4,
+  "cost_usd": 0.557776,
+  "date": "2026-11-24",
+  "errors": 0,
+  "git_commit": "ef4ab97-dirty",
+  "model": "claude-sonnet-5-5",
+  "n": 210,
+  "price_per_mtok": {
+    "input": 2.0,
+    "output": 10.0
+  },
+  "prompt_hash": "9c12ad635fb34859",
+  "purpose": "phase 2 baseline: teacher predictions",
+  "run": "teacher_test",
+  "settings": {
+    "max_tokens": 1024,
+    "sampling": "API default",
+    "thinking": {
+      "type": "between_tools"
+    }
+  },
+  "split": "test",
+  "tokens": {
+    "input": 236728,
+    "output": 8432
+  }
+}

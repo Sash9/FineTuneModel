@@ -21,7 +21,7 @@ def test_messages_contain_schema_conventions_and_question():
 
 def test_conventions_parsed_from_markdown():
     lines = conventions_text().splitlines()
-    assert len(lines) == 12 and all(l.startswith("- ") for l in lines)
+    assert len(lines) == 15 and all(l.startswith("- ") for l in lines)
     assert not any("Wording" in l or "---" in l for l in lines)
 
 
