@@ -1,0 +1,198 @@
+# Query patterns for synthetic training data (Phase 3.1).
+#
+# Each pattern is described in general terms. `requires` lists what a schema
+# must have for the pattern to apply: counter, gauge, histogram, summary, info,
+# timestamp (a *_timestamp_seconds gauge). Held-out schemas are never used.
+# Descriptions are written without reference to the test set.
+
+styles:
+  terse: Very short, like a search box or chat message. Lowercase, few words, no punctuation needed.
+  verbose: A full, explicit sentence that spells out windows, filters and grouping.
+  question: A natural question, the way an engineer would ask a colleague.
+  imperative: A command, starting with a verb such as Show, List, Give, Plot or Compute.
+  oncall: Informal on-call slang written under pressure, e.g. "anything on fire", "are we dropping", abbreviations like p99, 5xx, req/s.
+
+patterns:
+  # --- selector -------------------------------------------------------------
+  - id: selector_filter
+    tags: [selector]
+    requires: []
+    description: Return raw series of one metric, filtered by one or more labels using =, !=, =~ or !~ matchers.
+  - id: threshold_filter
+    tags: [selector]
+    requires: [gauge]
+    description: Return only the series of a gauge (or a simple expression of one) above or below a numeric threshold, using a comparison operator as a filter.
+  - id: bool_compare
+    tags: [selector]
+    requires: [gauge]
+    description: Return 1 or 0 per series depending on whether a condition holds, using a comparison with the bool modifier.
+  - id: summary_quantile
+    tags: [selector]
+    requires: [summary]
+    description: Read a precomputed percentile from a summary metric by selecting its quantile label, optionally filtered or aggregated with max/min. Never use histogram_quantile on a summary.
+  - id: time_since
+    tags: [selector]
+    requires: [timestamp]
+    description: Compute how long ago something happened from a Unix-timestamp gauge using time(), optionally converted to minutes or hours or filtered by a threshold.
+
+  # --- rate / increase ------------------------------------------------------
+  - id: rate_total
+    tags: [rate]
+    requires: [counter]
+    description: Per-second rate of a counter, summed into one value, often with label filters.
+  - id: increase_window
+    tags: [rate]
+    requires: [counter]
+    description: How many events happened over a window such as 10m, 30m, 1h or 2h, using increase(), with filters as needed.
+  - id: irate_spike
+    tags: [rate]
+    requires: [counter]
+    description: An instantaneous rate using irate() over a short window, when the question explicitly asks for the instantaneous or very latest rate.
+  - id: rate_scaled
+    tags: [rate]
+    requires: [counter]
+    description: A rate converted to other units, e.g. per minute (* 60), per hour, MB/s or Gbps.
+
+  # --- aggregation ----------------------------------------------------------
+  - id: agg_one_label
+    tags: [agg_by, rate]
+    requires: [counter]
+    description: Rate of a counter aggregated by exactly one label.
+  - id: agg_two_labels
+    tags: [agg_by]
+    requires: [counter]
+    description: Rate or increase aggregated by two labels at once, possibly with a filter on a third.
+  - id: agg_without
+    tags: [agg_by]
+    requires: [counter]
+    description: Aggregation using `without (...)` when the question says to drop or ignore specific labels.
+  - id: gauge_aggregate
+    tags: [agg_by]
+    requires: [gauge]
+    description: sum, avg, max or min of a gauge, either overall or by one label.
+  - id: count_series
+    tags: [agg_by]
+    requires: []
+    description: Count series or distinct label values with count or count by, optionally after a filter.
+  - id: nested_agg
+    tags: [agg_by]
+    requires: [counter]
+    description: An aggregation over another aggregation, e.g. the maximum across instances of each instance's total rate, or the average per-label total.
+
+  # --- histograms -----------------------------------------------------------
+  - id: hq_overall
+    tags: [histogram_quantile]
+    requires: [histogram]
+    description: A percentile from a histogram across the whole service, with histogram_quantile over sum by (le) of the bucket rate.
+  - id: hq_by_label
+    tags: [histogram_quantile, agg_by]
+    requires: [histogram]
+    description: A percentile from a histogram broken down by one or two labels (keep le in the grouping).
+  - id: hq_filtered
+    tags: [histogram_quantile]
+    requires: [histogram]
+    description: A percentile from a histogram restricted by label filters, with an uncommon percentile such as p75, p90 or p99.9.
+  - id: avg_duration
+    tags: [ratio]
+    requires: [histogram]
+    description: Average duration from a histogram or summary as rate of _sum over rate of _count, overall or by a label.
+  - id: bucket_fraction
+    tags: [ratio]
+    requires: [histogram]
+    description: Fraction of observations at or below a bucket boundary (le) out of the total count. Use the exact le value as written in the schema.
+
+  # --- ratios ---------------------------------------------------------------
+  - id: outcome_ratio
+    tags: [ratio]
+    requires: [counter]
+    description: Fraction of events with a particular outcome, status or result label value out of all events.
+  - id: ratio_by_label
+    tags: [ratio, agg_by]
+    requires: [counter]
+    description: An outcome fraction computed separately for each value of one label.
+  - id: ratio_two_metrics
+    tags: [ratio]
+    requires: []
+    description: A ratio between two different metrics in the schema that relate to each other, e.g. one part over a total, or used over limit.
+  - id: ratio_threshold
+    tags: [ratio]
+    requires: [counter]
+    description: Only the label values whose outcome fraction is above or below a threshold, as a comparison filter on a ratio.
+  - id: percent_scaled
+    tags: [ratio]
+    requires: []
+    description: A ratio expressed as a percentage (multiplied by 100), when the question asks for percent.
+  - id: clamp_guard
+    tags: [ratio]
+    requires: [counter]
+    description: A ratio whose denominator is guarded against zero with clamp_min(..., 1) or a similar guard, when the question mentions avoiding division by zero or quiet periods.
+
+  # --- offset ---------------------------------------------------------------
+  - id: offset_ratio
+    tags: [offset, ratio]
+    requires: []
+    description: Compare a value now with the same value some time ago (10m to 1h) as a ratio, using offset.
+  - id: offset_diff
+    tags: [offset]
+    requires: []
+    description: The change in a value compared with some time ago (10m to 1h) as a difference, using offset.
+
+  # --- subqueries and _over_time -------------------------------------------
+  - id: subquery_peak
+    tags: [subquery]
+    requires: [counter]
+    description: Peak or minimum of a rate-based expression over a window, using max_over_time or min_over_time on a subquery with an explicit resolution.
+  - id: subquery_average
+    tags: [subquery]
+    requires: []
+    description: Average, quantile_over_time or stddev_over_time of an aggregated expression over a window via a subquery with a given resolution.
+  - id: gauge_over_time
+    tags: [over_time]
+    requires: [gauge]
+    description: avg_over_time, max_over_time, min_over_time or last_over_time applied directly to a gauge over a window.
+  - id: trend_predict
+    tags: [over_time]
+    requires: [gauge]
+    description: Trend of a gauge with deriv() or a forecast with predict_linear() a given time ahead, optionally compared to a threshold.
+  - id: resets_changes
+    tags: [over_time]
+    requires: []
+    description: Count counter resets with resets() or value changes with changes() over a window.
+
+  # --- topk / sorting -------------------------------------------------------
+  - id: topk_bottomk
+    tags: [topk]
+    requires: []
+    description: The top or bottom N label values of an aggregated rate or gauge, with topk or bottomk.
+  - id: sorted_listing
+    tags: [topk]
+    requires: []
+    description: All values of an aggregated expression sorted with sort or sort_desc, when the question asks for a ranking or ordering.
+
+  # --- absent / or / set operations ----------------------------------------
+  - id: absent_alert
+    tags: [absent_or]
+    requires: []
+    description: An alert-style expression with absent() or absent_over_time() that fires when a specific series has no data.
+  - id: or_fallback
+    tags: [absent_or]
+    requires: []
+    description: A value with a fallback using `or`, e.g. `or vector(0)` when a filtered series may not exist, or a fallback to an older value.
+  - id: set_unless_and
+    tags: [absent_or]
+    requires: []
+    description: Series selected with `unless` or `and` against another expression, e.g. items active but without errors, or values only where a condition holds.
+
+  # --- vector matching ------------------------------------------------------
+  - id: info_join
+    tags: [binary_on]
+    requires: [info]
+    description: Attach a label from an _info metric to another metric with `* on (...) group_left (...)`, optionally aggregating by the attached label afterwards.
+  - id: share_of_group
+    tags: [binary_on, ratio]
+    requires: [counter]
+    description: Each item's share of its group's total using `/ on (...) group_left` against a coarser aggregation.
+  - id: ignoring_match
+    tags: [binary_on]
+    requires: []
+    description: A binary operation between series that differ in one label, matched with `ignoring (...)` or `on (...)`.

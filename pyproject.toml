@@ -23,5 +23,5 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "verifier/tests", "eval/tests"]
+testpaths = ["tests", "verifier/tests", "eval/tests", "generate/tests"]
 pythonpath = ["."]

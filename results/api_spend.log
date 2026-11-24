@@ -1,0 +1,7 @@
+# date	run	pricing	size	cost_usd (list price)
+2026-11-24	teacher_dev_prompt-v1	standard	60 requests	$0.1444
+2026-11-24	teacher_dev	standard	60 requests	$0.1639
+2026-11-24	teacher_test	standard	210 requests	$0.5578
+2026-11-23	teacher_dev_smoke + api key test	standard	4 requests	$0.0068
+2026-11-24	pilot	standard	16 requests	$0.1997
+2026-11-24	cache test	standard	2 requests	$0.0262
