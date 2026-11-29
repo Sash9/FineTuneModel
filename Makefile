@@ -1,4 +1,4 @@
-.PHONY: setup prometheus data questions split phase1-check baseline-report train-data phase3-check train-sets test
+.PHONY: setup prometheus data questions split phase1-check baseline-report train-data phase3-check train-sets results test
 
 setup: prometheus
 	uv sync
@@ -23,6 +23,10 @@ phase1-check:
 
 baseline-report:
 	uv run python -m eval.report baseline
+
+results:
+	uv run python -m eval.report baseline
+	uv run python -m eval.report final
 
 train-data:
 	uv run python -m generate.filter
