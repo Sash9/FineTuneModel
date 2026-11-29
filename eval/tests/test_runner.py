@@ -5,7 +5,7 @@ import json
 import pytest
 
 from eval import data
-from eval.make_notebook import NOTEBOOK, SOURCE, build
+from eval.make_notebook import KAGGLE_NOTEBOOK, NOTEBOOK, SOURCE, build, build_kaggle
 from eval.score import score_records, summarize
 from verifier.compare import Verifier
 from verifier.tests.conftest import needs_prometheus
@@ -51,8 +51,9 @@ def test_score_requires_every_prediction():
         score_records(gold, [{"id": gold[0]["id"], "raw": "up"}], verifier=None)
 
 
-def test_notebook_embeds_current_runner():
-    nb = build()
+@pytest.mark.parametrize("kind", ["colab", "kaggle"])
+def test_notebook_embeds_current_runner(kind):
+    nb, path = (build(), NOTEBOOK) if kind == "colab" else (build_kaggle(), KAGGLE_NOTEBOOK)
     code = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     assert any(c == ("%%writefile run_hf.py\n" + SOURCE.read_text()).strip("\n") for c in code)
-    assert json.loads(NOTEBOOK.read_text()) == json.loads(json.dumps(nb)), "rebuild: python -m eval.make_notebook"
+    assert json.loads(path.read_text()) == json.loads(json.dumps(nb)), "rebuild: python -m eval.make_notebook"

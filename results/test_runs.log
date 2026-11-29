@@ -7,3 +7,4 @@
 2026-11-24T01:48:03Z	phase 3 decontamination: compare training data with test items	4e61e1b-dirty	ff680b9553f8d0bf
 2026-11-24T02:36:24Z	phase 3 decontamination: compare training data with test items	a78b7cd-dirty	ff680b9553f8d0bf
 2026-11-24T03:04:30Z	phase 3 decontamination: compare training data with test items	a78b7cd-dirty	ff680b9553f8d0bf
+2026-11-29T21:23:58Z	phase 5 final test: prompts for fine-tuned runs A, B, C (+ base re-run)	e4ad473-dirty	ff680b9553f8d0bf
