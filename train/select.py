@@ -66,13 +66,13 @@ def export_dev_predictions(run: str, run_dir: Path, chosen: str) -> None:
     (PRED_DIR / f"{name}.meta.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
 
 
-def log_compute(run: str, selection: dict) -> None:
+def log_compute(run: str, selection: dict, provider: str) -> None:
     hours = selection["wall_clock_s"] / 3600
     rate = json.loads(PRICES.read_text())["gpu"].get(selection["hardware"], {}).get("usd_per_hour")
     ref = f"${rate * hours:.2f} at ${rate}/hr list" if rate else "n/a"
     lines = COMPUTE_LOG.read_text().splitlines()
     lines = [l for l in lines if not l.startswith(f"| run {run} |")]  # re-running replaces the row
-    lines.append(f"| run {run} | Google Colab (free tier) | {selection['hardware']} | {hours:.2f} | $0.00 | $0.00 "
+    lines.append(f"| run {run} | {provider} | {selection['hardware']} | {hours:.2f} | $0.00 | $0.00 "
                  f"| reference cost {ref} |")
     COMPUTE_LOG.write_text("\n".join(lines) + "\n")
 
@@ -80,12 +80,13 @@ def log_compute(run: str, selection: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("run", choices=["A", "B", "C", "B2"])
+    ap.add_argument("--provider", default="Google Colab (free tier)", help="where it trained, for the compute log")
     a = ap.parse_args()
     run_dir = unpack(a.run)
     with PromPool() as pool:
         sel = select(a.run, run_dir, Verifier(pool))
     export_dev_predictions(a.run, run_dir, sel["chosen"])
-    log_compute(a.run, sel)
+    log_compute(a.run, sel, a.provider)
     for s in sel["steps"]:
         mark = "  <- chosen" if s["dir"] == sel["chosen"] else ""
         print(f"{s['dir']:>10}: dev {s['dev_correct']}/{s['dev_n']} ({100 * s['dev_accuracy']:.1f}%){mark}")

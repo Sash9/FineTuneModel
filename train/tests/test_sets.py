@@ -63,10 +63,11 @@ def test_loss_mask_covers_exactly_the_completion():
     assert tok.decode(masked) == prompt
 
 
-def test_training_notebook_embeds_current_script():
-    from train.make_notebook import NOTEBOOK, SOURCE, build
+@pytest.mark.parametrize("kind", ["colab", "kaggle"])
+def test_training_notebook_embeds_current_script(kind):
+    from train.make_notebook import KAGGLE_NOTEBOOK, NOTEBOOK, SOURCE, build, build_kaggle
 
-    nb = build()
+    nb, path = (build(), NOTEBOOK) if kind == "colab" else (build_kaggle(), KAGGLE_NOTEBOOK)
     code = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     assert any(c == ("%%writefile train_lora.py\n" + SOURCE.read_text()).strip("\n") for c in code)
-    assert json.loads(NOTEBOOK.read_text()) == json.loads(json.dumps(nb)), "rebuild: python -m train.make_notebook"
+    assert json.loads(path.read_text()) == json.loads(json.dumps(nb)), "rebuild: python -m train.make_notebook"

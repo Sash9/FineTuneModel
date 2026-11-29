@@ -1,0 +1,60 @@
+{"error": null, "id": "auth-005", "input_tokens": null, "latency_s": 0.656, "output_tokens": 41, "raw": "sum(rate(auth_attempts_total{method=\"sso\",result=\"success\"}[5m])) / sum(rate(auth_attempts_total{method=\"sso\"}[5m])) * 100"}
+{"error": null, "id": "auth-017", "input_tokens": null, "latency_s": 0.656, "output_tokens": 25, "raw": "sum(rate(errors_total[5m])) / sum(rate(auth_attempts_total[5m])) * 1000"}
+{"error": null, "id": "auth-019", "input_tokens": null, "latency_s": 0.656, "output_tokens": 21, "raw": "token_validation_duration_seconds{quantile=\"0.99\"} > bool 0.02"}
+{"error": null, "id": "auth-021", "input_tokens": null, "latency_s": 0.656, "output_tokens": 9, "raw": "topk(1, sessions_active)"}
+{"error": null, "id": "auth-026", "input_tokens": null, "latency_s": 0.656, "output_tokens": 20, "raw": "min_over_time(token_validation_duration_seconds{quantile=\"0.5\"}[2h])"}
+{"error": null, "id": "auth-027", "input_tokens": null, "latency_s": 0.656, "output_tokens": 46, "raw": "sum by (instance) (rate(auth_attempts_total{result=\"failure\"}[5m])) / sum by (instance) (rate(auth_attempts_total{result=\"failure\"}[5m] offset 30m))"}
+{"error": null, "id": "auth-028", "input_tokens": null, "latency_s": 0.656, "output_tokens": 24, "raw": "max_over_time(sum by (instance) (rate(errors_total[5m]))[1h:1m])"}
+{"error": null, "id": "checkout-005", "input_tokens": null, "latency_s": 0.656, "output_tokens": 10, "raw": "sum(rate(http_requests_total[5m]))"}
+{"error": null, "id": "checkout-011", "input_tokens": null, "latency_s": 0.656, "output_tokens": 27, "raw": "sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))"}
+{"error": null, "id": "checkout-012", "input_tokens": null, "latency_s": 0.656, "output_tokens": 42, "raw": "sum by (route) (rate(http_requests_total{status=~\"5..\"}[5m])) / sum by (route) (rate(http_requests_total[5m])) * 100"}
+{"error": null, "id": "checkout-017", "input_tokens": null, "latency_s": 0.656, "output_tokens": 35, "raw": "histogram_quantile(0.5, sum by (le) (rate(http_request_duration_seconds_bucket{method=\"GET\",route=\"/cart\"}[5m])))"}
+{"error": null, "id": "checkout-023", "input_tokens": null, "latency_s": 0.656, "output_tokens": 22, "raw": "sort_desc(sum by (route, status) (rate(http_requests_total[5m])))[:3]"}
+{"error": null, "id": "checkout-026", "input_tokens": null, "latency_s": 0.656, "output_tokens": 50, "raw": "sum by (instance) (rate(http_requests_total{status=~\"5..\"}[5m])) - sum by (instance) (rate(http_requests_total{status=~\"5..\"}[5m] offset 30m))"}
+{"error": null, "id": "checkout-033", "input_tokens": null, "latency_s": 0.656, "output_tokens": 42, "raw": "histogram_quantile(0.95, sum by (instance, le) (rate(http_request_duration_seconds_bucket[5m]))) * on (instance) group_left (commit) app_build_info"}
+{"error": null, "id": "checkout-039", "input_tokens": null, "latency_s": 0.656, "output_tokens": 27, "raw": "avg_over_time(sum(rate(http_requests_total{status=~\"5..\"}[5m]))[3h:1m])"}
+{"error": null, "id": "k8s-001", "input_tokens": null, "latency_s": 0.656, "output_tokens": 22, "raw": "container_memory_working_set_bytes{pod=\"web-7d9f-abc\", container=\"app\"}"}
+{"error": null, "id": "k8s-005", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 13, "raw": "sum by (namespace) (container_memory_working_set_bytes)"}
+{"error": null, "id": "k8s-006", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 28, "raw": "sum by (pod) (container_memory_working_set_bytes * on (namespace, pod, container) group_left () kube_pod_info)"}
+{"error": null, "id": "k8s-011", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 19, "raw": "kube_pod_container_resource_limits{resource=\"memory\"} - ignoring () container_memory_working_set_bytes"}
+{"error": null, "id": "k8s-012", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 28, "raw": "sum by (node) (container_memory_working_set_bytes * on (namespace, pod) group_left (node) kube_pod_info)"}
+{"error": null, "id": "k8s-015", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 24, "raw": "sum by (container) (increase(kube_pod_container_status_restarts_total[30m])) > 0"}
+{"error": null, "id": "k8s-017", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 12, "raw": "topk(3, container_memory_working_set_bytes)"}
+{"error": null, "id": "k8s-019", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 25, "raw": "sum by (namespace) (container_memory_working_set_bytes) / on () group_left sum(container_memory_working_set_bytes)"}
+{"error": null, "id": "k8s-025", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 16, "raw": "kube_pod_container_resource_limits{container=\"sidecar\"} == bool 0"}
+{"error": null, "id": "k8s-027", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 21, "raw": "container_memory_working_set_bytes{pod=\"web-7d9f-def\", container=\"app\"}"}
+{"error": null, "id": "node-001", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 41, "raw": "100 * sum by (instance) (rate(node_cpu_seconds_total{mode!=\"idle\"}[5m])) / sum by (instance) (rate(node_cpu_seconds_total[5m]))"}
+{"error": null, "id": "node-002", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 39, "raw": "sum by (instance) (rate(node_cpu_seconds_total{mode=\"iowait\"}[5m])) / sum by (instance) (rate(node_cpu_seconds_total[5m]))"}
+{"error": null, "id": "node-004", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 26, "raw": "node_memory_MemAvailable_bytes{instance=\"host-c:9100\"} / 1024^3"}
+{"error": null, "id": "node-006", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 34, "raw": "node_filesystem_avail_bytes{instance=\"host-a:9100\"} / node_filesystem_size_bytes{instance=\"host-a:9100\"}"}
+{"error": null, "id": "node-008", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 35, "raw": "predict_linear(node_filesystem_avail_bytes{instance=\"host-a:9100\",mountpoint=\"/\"}[1h], 4*3600)"}
+{"error": null, "id": "node-009", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 22, "raw": "predict_linear(node_filesystem_avail_bytes[1h], 86400) < 0"}
+{"error": null, "id": "node-010", "input_tokens": null, "latency_s": 0.5754, "output_tokens": 25, "raw": "sum by (instance) (rate(node_network_receive_bytes_total[5m])) * 8 / 1e6"}
+{"error": null, "id": "node-015", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 31, "raw": "max_over_time(sum by (instance) (rate(node_cpu_seconds_total{mode!=\"idle\"}[5m]))[1h:1m])"}
+{"error": null, "id": "node-016", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 52, "raw": "avg_over_time(node_cpu_seconds_total{instance=\"host-c:9100\",mode=\"iowait\"}[2h]) / avg_over_time(node_cpu_seconds_total{instance=\"host-c:9100\"}[2h])"}
+{"error": null, "id": "node-020", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 45, "raw": "100 * sum by (instance, cpu) (rate(node_cpu_seconds_total{mode=\"user\"}[5m])) / sum by (instance, cpu) (rate(node_cpu_seconds_total[5m]))"}
+{"error": null, "id": "node-021", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 17, "raw": "node_filesystem_size_bytes - ignoring (mountpoint) node_filesystem_avail_bytes"}
+{"error": null, "id": "node-023", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 41, "raw": "avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) / ignoring (mode) avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m]))"}
+{"error": null, "id": "orders-009", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 12, "raw": "max by (queue) (consumer_lag_seconds)"}
+{"error": null, "id": "orders-012", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 13, "raw": "absent(consumer_up{instance=\"consumer-3\"})"}
+{"error": null, "id": "orders-020", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 9, "raw": "topk(1, queue_depth)"}
+{"error": null, "id": "orders-023", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 13, "raw": "consumer_lag_seconds / max(consumer_lag_seconds)"}
+{"error": null, "id": "orders-026", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 17, "raw": "avg_over_time(max(consumer_lag_seconds)[1h:1m])"}
+{"error": null, "id": "payments-009", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 29, "raw": "sum(rate(job_duration_seconds_bucket{le=\"2.0\"}[5m])) / sum(rate(job_duration_seconds_count[5m]))"}
+{"error": null, "id": "payments-015", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 50, "raw": "sum by (job_type) (rate(jobs_processed_total{outcome=\"retry\"}[5m])) / sum by (job_type) (rate(jobs_processed_total{outcome=\"retry\"}[5m] offset 45m))"}
+{"error": null, "id": "payments-021", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 27, "raw": "count(sum by (job_type) (increase(jobs_processed_total{outcome=\"failed\"}[1h])) > 6)"}
+{"error": null, "id": "payments-026", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 21, "raw": "sort_desc(sum by (job_type, outcome) (increase(jobs_processed_total[1h])))"}
+{"error": null, "id": "payments-027", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 15, "raw": "max(time() - payments_last_success_timestamp_seconds) * 60"}
+{"error": null, "id": "pg-001", "input_tokens": null, "latency_s": 0.6288, "output_tokens": 10, "raw": "sum by (instance) (pg_connections)"}
+{"error": null, "id": "pg-002", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 10, "raw": "pg_connections / on(instance) pg_max_connections"}
+{"error": null, "id": "pg-003", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 13, "raw": "pg_connections / pg_max_connections > 0.25"}
+{"error": null, "id": "pg-004", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 15, "raw": "pg_connections{instance=\"pg-primary\",state=\"idle_in_transaction\"}"}
+{"error": null, "id": "pg-007", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 30, "raw": "sum(rate(pg_queries_total{kind=~\"insert|update|delete\"}[5m])) / sum(rate(pg_queries_total[5m]))"}
+{"error": null, "id": "pg-020", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 34, "raw": "sum by (instance) (rate(pg_queries_total{state=\"active\"}[5m])) / sum by (instance) (pg_connections{state=\"active\"})"}
+{"error": null, "id": "pg-021", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 12, "raw": "pg_replication_lag_seconds or vector(0)"}
+{"error": null, "id": "pg-022", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 17, "raw": "pg_up == 1 unless on (instance) pg_replication_lag_seconds"}
+{"error": null, "id": "search-003", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 10, "raw": "sum(rate(http_requests_total[5m]))"}
+{"error": null, "id": "search-006", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 32, "raw": "sum(rate(cache_hits_total[5m])) / (sum(rate(cache_hits_total[5m])) + sum(rate(cache_misses_total[5m])))"}
+{"error": null, "id": "search-015", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 69, "raw": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=\"/search\"}[5m]))) - histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=\"/search\"}[5m] offset 30m)))"}
+{"error": null, "id": "search-017", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 40, "raw": "min_over_time(sum(rate(cache_hits_total[5m])) / sum(rate(cache_hits_total[5m]) + rate(cache_misses_total[5m]))[2h:1m])"}
+{"error": null, "id": "search-020", "input_tokens": null, "latency_s": 0.8619, "output_tokens": 37, "raw": "sum by (instance) (rate(http_requests_total{status=\"500\"}[5m])) / sum by (instance) (rate(http_requests_total[5m]))"}
