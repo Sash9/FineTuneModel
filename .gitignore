@@ -24,3 +24,4 @@ train/data/*.jsonl
 # Downloaded training run outputs (adapters are large; selection summaries are committed)
 train/runs/*/step-*/
 train/runs/*.zip
+results/predictions/*.zip
