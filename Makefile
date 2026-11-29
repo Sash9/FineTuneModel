@@ -27,6 +27,7 @@ baseline-report:
 results:
 	uv run python -m eval.report baseline
 	uv run python -m eval.report final
+	uv run python -m eval.errors
 
 train-data:
 	uv run python -m generate.filter
