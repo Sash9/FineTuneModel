@@ -63,7 +63,7 @@ Same questions for both models: paired bootstrap over questions (95% percentile 
 - **Teacher (Claude Sonnet 5.5), test:** run `teacher_test`, Anthropic API, 2026-11-24, prompt `9c12ad635fb34859`. Cost basis: 236728 in + 8432 out tokens at list price (2026-11-24).
 - **Teacher (Claude Sonnet 5.5), dev:** run `teacher_dev`, Anthropic API, 2026-11-24, prompt `9c12ad635fb34859`. Cost basis: 68798 in + 2635 out tokens at list price (2026-11-24).
 - Fine-tuned dev numbers are the training-time checkpoint evaluations (4-bit base, batched generation) that chose each checkpoint, so they are biased upward and carry no cost or latency.
-- Fine-tuned test runs load the base in fp16 with the LoRA adapter unmerged, which adds latency; merging the adapter for deployment would remove most of it.
+- Fine-tuned test runs load the base in fp16 with the LoRA adapter unmerged, which adds latency; merging the adapter for deployment should remove most of it (not measured).
 - Reproducibility: `base_test_kaggle` matches `base_test` on 209/210 outcomes (207/210 identical outputs).
 - GPU cost uses the GPU-only on-demand rate from `results/prices.json`; it excludes the host VM. Teacher latency includes network round-trip and was measured with 4 concurrent requests.
 - Small models decode greedily. The teacher runs at API-default sampling (Sonnet 5.5 rejects temperature 0), so its runs are not bit-for-bit repeatable.

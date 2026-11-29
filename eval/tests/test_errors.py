@@ -39,3 +39,11 @@ def test_all_firing_categories_listed(parser):
 def test_overrides_use_known_categories():
     data = yaml.safe_load(OVERRIDES.read_text())
     assert data and all(v["category"] in CATEGORIES and v.get("note") for v in data.values())
+
+
+def test_spend_log_parses(tmp_path):
+    from eval.cost_latency import spend_by_run
+
+    log = tmp_path / "spend.log"
+    log.write_text("# header\n2026-11-24\tgen1\tbatch\t350 requests\t$1.50\n2026-11-25\tgen1\tbatch\t1 requests\t$0.25\n")
+    assert spend_by_run(log) == {"gen1": 1.75}

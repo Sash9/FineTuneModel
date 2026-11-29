@@ -50,7 +50,7 @@ REPORTS = {
             "Fine-tuned dev numbers are the training-time checkpoint evaluations (4-bit base, batched "
             "generation) that chose each checkpoint, so they are biased upward and carry no cost or latency.",
             "Fine-tuned test runs load the base in fp16 with the LoRA adapter unmerged, which adds latency; "
-            "merging the adapter for deployment would remove most of it.",
+            "merging the adapter for deployment should remove most of it (not measured).",
         ],
         "reproducibility": ("base_test", "base_test_kaggle"),
     },
