@@ -86,3 +86,39 @@ written to every output file's metadata.
   answers from the 4-bit training model; highest dev accuracy wins, ties go to the
   earlier step. Final test evaluation loads the chosen adapter on the fp16 base model
   (the standard QLoRA deployment), so test-time and selection-time numerics differ slightly.
+
+## Publishing and licenses (Phase 6, 2026-11-29)
+
+- **Base model:** Qwen2.5-Coder-1.5B-Instruct is Apache 2.0 (standard text, Copyright 2024 Alibaba
+  Cloud), so the adapter can be published with attribution and the license.
+- **Teacher terms:** Anthropic's Commercial Terms (effective 2025-06-17) give the customer ownership of
+  Outputs (section B) and restrict using the Services "to build a competing product or service, including
+  to train competing AI models" without approval (section D.4). The repo owner reviewed this and decided to
+  publish the code, results, the teacher-generated training data and the adapter.
+- **This repository:** Apache License 2.0, matching the base model.
+
+## Follow-up: longer training (2026-11-30)
+
+- **Why:** run B's dev accuracy was still rising at its last checkpoint (45.0 → 45.0 → 61.7 → 63.3%),
+  so 2 epochs likely undertrained it. Evidence is from dev only.
+- **Run `B3ep`:** run B's data and config with `--epochs 3`, nothing else changed. Free Kaggle T4
+  (about 3.8 h). Checkpoint chosen on dev by the same rule.
+- **Test set:** scored only if `B3ep` beats B on dev; that run is logged in `results/test_runs.log` and
+  reported as a separate follow-up row. The Phase 5 numbers stay the headline comparison.
+- **Result:** `B3ep` dev 39/60 (65.0%) vs B 38/60 (63.3%); 4 questions right only for `B3ep`, 3 only
+  for B. That is noise, so `B3ep` gets no test run.
+- **Rule, tightened:** a follow-up gets a test run only if its dev gain is clearly beyond noise
+  (dev n=60 can't resolve gains under about 10 pp).
+
+## Follow-up: 3B model (2026-11-30)
+
+- **Run `B3B`:** run B's data and config with `--model Qwen/Qwen2.5-Coder-3B-Instruct`, nothing else
+  changed. Free Kaggle T4. Checkpoint chosen on dev by the same rule.
+- **License:** check the 3B model card before publishing anything from this run; Qwen2.5's 3B models
+  may not be Apache 2.0 like the 1.5B.
+- **Result:** `B3B` dev 43/60 (71.7%) vs B 38/60 (63.3%). The 3B variant was planned in Phase 0, so it got
+  one logged test run: 78.1% vs B's 70.5% (paired +7.6 pp [+1.4, +13.8], McNemar p 0.02), all of it on
+  in-schema items (unseen-schema 54% for both). Reported in `results/followup_table.md` and the README as a
+  follow-up; B stays the main result.
+- **Next:** inference-time methods (retry, execution-guided voting) are tuned on top of `B3B` on dev only,
+  and get at most one more logged test run.

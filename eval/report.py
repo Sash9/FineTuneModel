@@ -30,6 +30,7 @@ PRICES = RESULTS / "prices.json"
 
 BASE, TEACHER = "Base small (Qwen2.5-Coder-1.5B-Instruct)", "Teacher (Claude Sonnet 5.5)"
 FT_A, FT_B, FT_C = "Fine-tuned A (1k filtered)", "Fine-tuned B (4.5k filtered)", "Fine-tuned C (4.5k unfiltered)"
+FT_B3B = "Follow-up B3B (3B base, B's data)"
 
 # name -> models as (label, run prefix[, {split: run} overrides]); comparisons as (label_a, label_b),
 # reported as b vs a (difference = b - a).
@@ -53,6 +54,18 @@ REPORTS = {
             "merging the adapter for deployment should remove most of it (not measured).",
         ],
         "reproducibility": ("base_test", "base_test_kaggle"),
+    },
+    "followup": {
+        "title": "Follow-up: 3B base model",
+        "models": [(FT_B, "ftB"), (FT_B3B, "ftB3B"), (TEACHER, "teacher")],
+        "comparisons": [(FT_B, FT_B3B), (FT_B3B, TEACHER)],
+        "notes": [
+            "B3B was trained and tested after the Phase 5 results were known, so it is reported here as a "
+            "follow-up; run B stays the main result. Same training data and settings as B, base model "
+            "Qwen2.5-Coder-3B-Instruct, checkpoint chosen on dev by the same rule (see DECISIONS.md).",
+            "Fine-tuned dev numbers are the training-time checkpoint evaluations that chose each checkpoint, "
+            "so they are biased upward and carry no cost or latency.",
+        ],
     },
 }
 

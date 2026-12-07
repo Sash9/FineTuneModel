@@ -1,0 +1,39 @@
+{
+  "run": "B3B",
+  "chosen": "step-554",
+  "chosen_step": 554,
+  "steps": [
+    {
+      "step": 138,
+      "dir": "step-138",
+      "dev_correct": 38,
+      "dev_n": 60,
+      "dev_accuracy": 0.6333333333333333
+    },
+    {
+      "step": 277,
+      "dir": "step-277",
+      "dev_correct": 37,
+      "dev_n": 60,
+      "dev_accuracy": 0.6166666666666667
+    },
+    {
+      "step": 416,
+      "dir": "step-416",
+      "dev_correct": 42,
+      "dev_n": 60,
+      "dev_accuracy": 0.7
+    },
+    {
+      "step": 554,
+      "dir": "step-554",
+      "dev_correct": 43,
+      "dev_n": 60,
+      "dev_accuracy": 0.7166666666666667
+    }
+  ],
+  "train_sha256": "8c09142b086ecfcb7eb50ec92ae2cf0a4ec593e3b1b33dda4a61868398a711f6",
+  "hardware": "Tesla T4",
+  "wall_clock_s": 17020.7,
+  "rule": "highest dev accuracy; ties -> earlier step"
+}

@@ -79,7 +79,7 @@ def log_compute(run: str, selection: dict, provider: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("run", choices=["A", "B", "C", "B2"])
+    ap.add_argument("run", choices=["A", "B", "C", "B3ep", "B3B"])
     ap.add_argument("--provider", default="Google Colab (free tier)", help="where it trained, for the compute log")
     a = ap.parse_args()
     run_dir = unpack(a.run)

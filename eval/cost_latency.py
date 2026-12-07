@@ -33,6 +33,24 @@ def spend_by_run(path: Path = RESULTS / "api_spend.log") -> dict[str, float]:
     return out
 
 
+def break_even(final: dict | None = None, run: str = MAIN) -> dict:
+    """One-time cost of a fine-tuned run and the query count where it beats the teacher."""
+    final = final or json.loads((RESULTS / "final.json").read_text())
+    prices = json.loads((RESULTS / "prices.json").read_text())
+    spend = spend_by_run()
+    data_usd = sum(spend.get(r, 0.0) for r in DATA_GEN_RUNS)
+    meta = json.loads((RUNS_DIR / f"run_{run}" / "train_meta.json").read_text())
+    hours = meta["wall_clock_s"] / 3600
+    train_usd = hours * prices["gpu"]["Tesla T4"]["usd_per_hour"]
+    teacher = final["models"][TEACHER]["test"]["cost_per_1k"]["usd"]
+    small = final["models"][TRAIN_RUNS[run]]["test"]["cost_per_1k"]["usd"]
+    one_time = data_usd + train_usd
+    return {"data_usd": data_usd, "train_hours": hours, "train_usd": train_usd, "one_time_usd": one_time,
+            "teacher_per_1k": teacher, "small_per_1k": small,
+            "queries": one_time / ((teacher - small) / 1000),
+            "queries_vs_batch": one_time / ((teacher * BATCH_DISCOUNT - small) / 1000)}
+
+
 def build() -> str:
     final = json.loads((RESULTS / "final.json").read_text())
     prices = json.loads((RESULTS / "prices.json").read_text())
@@ -69,14 +87,13 @@ def build() -> str:
     lines.append("")
 
     b = models[TRAIN_RUNS[MAIN]]
-    saving_per_q = (teacher["cost_per_1k"]["usd"] - b["cost_per_1k"]["usd"]) / 1000
-    one_time = data_usd + train_ref[MAIN]
+    be = break_even(final)
     lines += ["## Break-even", "",
-              f"Run {MAIN}'s one-time cost (training data ${data_usd:.2f} + training ${train_ref[MAIN]:.2f} at the "
-              f"reference GPU rate) is ${one_time:.2f}. Each query then saves "
-              f"${saving_per_q * 1000:.3f} per 1,000 against the teacher at list price, so the fine-tuned model "
-              f"pays for itself after about **{one_time / saving_per_q:,.0f} queries** "
-              f"({one_time / ((t_batch - b['cost_per_1k']['usd']) / 1000):,.0f} against the Batch API price). "
+              f"Run {MAIN}'s one-time cost (training data ${be['data_usd']:.2f} + training ${be['train_usd']:.2f} at "
+              f"the reference GPU rate) is ${be['one_time_usd']:.2f}. Each query then saves "
+              f"${be['teacher_per_1k'] - be['small_per_1k']:.3f} per 1,000 against the teacher at list price, so the "
+              f"fine-tuned model pays for itself after about **{be['queries']:,.0f} queries** "
+              f"({be['queries_vs_batch']:,.0f} against the Batch API price). "
               f"It answers {b['accuracy']['fmt']} correctly vs the teacher's {teacher['accuracy']['fmt']}.", "",
               "## Notes", "",
               "- Small-model cost is the GPU-only on-demand rate x generation wall-clock time / queries "

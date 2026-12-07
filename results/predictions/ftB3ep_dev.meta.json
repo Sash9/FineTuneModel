@@ -1,0 +1,15 @@
+{
+  "adapter": "train/runs/run_B3ep/step-831",
+  "backend": "hf",
+  "date": "2026-11-30",
+  "hardware": "Tesla T4",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "n": 60,
+  "prompt_hash": "9c12ad635fb34859",
+  "run": "ftB3ep_dev",
+  "settings": {
+    "4bit": true,
+    "decoding": "greedy"
+  },
+  "split": "dev"
+}

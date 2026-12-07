@@ -84,7 +84,10 @@ def build_kaggle() -> dict:
         _md("## 1. Check the GPU"),
         _code("!nvidia-smi --query-gpu=name,memory.total --format=csv"),
         _md("## 2. Settings\n\nRuns train one after another; the training config is fixed in the script."),
-        _code('RUNS = ["B", "C"]   # any of "A", "B", "C"'),
+        _code('# run name -> (training set "A"/"B"/"C", extra train_lora.py flags)\n'
+              '# Phase 4 used {"A": ("A", ""), "B": ("B", ""), "C": ("C", "")}.\n'
+              '# Follow-up B3ep was ("B", "--epochs 3").\n'
+              'RUNS = {"B3B": ("B", "--model Qwen/Qwen2.5-Coder-3B-Instruct")}'),
         _md("## 3. Install dependencies"),
         _code("!pip install -q -U transformers accelerate peft bitsandbytes"),
         _md("## 4. Find the input files"),
@@ -97,7 +100,7 @@ def find(name):
     return hits[0]
 
 DEV = find("prompts_dev.jsonl")
-TRAIN = {r: find(f"train_{r}.jsonl") for r in RUNS}
+TRAIN = {r: find(f"train_{s}.jsonl") for r, (s, _) in RUNS.items()}
 print(DEV, TRAIN)
 """),
         _md("## 5. Training code (copied verbatim from `train/train_lora.py`)"),
@@ -107,9 +110,9 @@ print(DEV, TRAIN)
         _code("""
 import os, shutil
 
-for r in RUNS:
+for r, (_, extra) in RUNS.items():
     path = TRAIN[r]
-    !CUDA_VISIBLE_DEVICES=0 python train_lora.py --train {path} --dev {DEV} --out run_{r} --label "run {r}"
+    !CUDA_VISIBLE_DEVICES=0 python train_lora.py --train {path} --dev {DEV} --out run_{r} --label "run {r}" {extra}
     assert os.path.exists(f"run_{r}/train_meta.json"), f"run {r} failed: see the log above"
     shutil.rmtree(f"run_{r}/trainer", ignore_errors=True)
     shutil.make_archive(f"run_{r}", "zip", ".", f"run_{r}")

@@ -47,3 +47,13 @@ def test_spend_log_parses(tmp_path):
     log = tmp_path / "spend.log"
     log.write_text("# header\n2026-11-24\tgen1\tbatch\t350 requests\t$1.50\n2026-11-25\tgen1\tbatch\t1 requests\t$0.25\n")
     assert spend_by_run(log) == {"gen1": 1.75}
+
+
+def test_readme_matches_results():
+    import json
+
+    from eval.readme import README, RESULTS, SECTIONS, render
+
+    data = {src: json.loads((RESULTS / f"{src}.json").read_text()) for src, _ in SECTIONS.values()}
+    assert render(README.read_text(), data) == README.read_text(), \
+        "rebuild: python -m eval.readme"
